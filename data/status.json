@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-04T10:25:49Z",
+ "last_run": "2026-12-04T19:26:21Z",
  "sources": {
   "gn": {
    "fetched": 20,
@@ -15,7 +15,7 @@
    "kept": 0
   },
   "feeds": {
-   "fetched": 69,
+   "fetched": 60,
    "kept": 4
   },
   "websearch": {
@@ -24,19 +24,18 @@
    "kept": 0
   },
   "threads": {
-   "fetched": 10,
-   "note": "프로필 6곳 중 6곳 읽음 · 새 글 10건",
-   "kept": 1
+   "fetched": 0,
+   "kept": 0
   }
  },
  "threads_searched_at": "2026-12-04T10:25:49Z",
  "run": {
-  "candidates": 129,
-  "ai_filtered": 67,
+  "candidates": 110,
+  "ai_filtered": 46,
   "new": 40,
-  "labeled": 25,
-  "added": 10,
-  "total": 137,
-  "skip_memory": 159
+  "labeled": 28,
+  "added": 9,
+  "total": 136,
+  "skip_memory": 172
  }
 }
