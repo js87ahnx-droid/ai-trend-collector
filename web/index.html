@@ -57,7 +57,16 @@ nav .n{font-size:12px;opacity:.7;margin-left:4px}
 .sec h2{font-size:14px;font-weight:700;margin:0;padding:10px 14px;background:var(--tint);display:flex;justify-content:space-between;align-items:baseline}
 .sec h2 small{color:var(--accent);font-weight:600;font-size:13px}
 .row{display:flex;gap:12px;align-items:baseline;padding:10px 14px;border-top:1px solid var(--line)}
-.sec h2+.row{border-top:0}
+.rw{display:flex;align-items:stretch;border-top:1px solid var(--line)}
+.sec h2+.rw{border-top:0}
+.rw .row{flex:1;min-width:0;border-top:0;padding-right:4px}
+.star{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;width:44px;flex:none;font-size:19px;line-height:1;color:var(--faint)}
+.star:hover{color:var(--text);background:var(--hover)}
+.star[aria-pressed="true"]{color:#e8a400}
+.star:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dtop .star{width:auto;padding:6px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-weight:600;background:var(--surface)}
+.dtop .star[aria-pressed="true"]{border-color:#e8a400}
 .row:hover{background:var(--hover)}
 .row .h{flex:1;min-width:0;overflow-wrap:anywhere}
 .row .m{font-size:12px;color:var(--faint);white-space:nowrap}
@@ -122,21 +131,49 @@ const CATS = [["tip", "활용 팁"], ["tool", "써볼 만한 도구"], ["biz", "
 const CAT = Object.fromEntries(CATS);
 const SRC = {gn: "긱뉴스", gnp: "GN⁺", hn: "Hacker News", reddit: "Reddit", threads: "Threads", gpters: "GPTERS",
              web: "웹", pod: "팟캐스트", ph: "Product Hunt", nl: "뉴스레터", news: "뉴스"};
-const LATE_MS = 2 * 3600e3, POLL_MS = 5 * 60e3, PICK_WINDOW_MS = 48 * 3600e3, CAT_KEY = "ai-trend-cat";
+const LATE_MS = 2 * 3600e3, POLL_MS = 5 * 60e3, PICK_WINDOW_MS = 48 * 3600e3, CAT_KEY = "ai-trend-cat", SAVED_KEY = "ai-trend-saved";
 const state = {items: [], status: null, loaded: false, error: null, cat: "all"};
-try { const c = localStorage.getItem(CAT_KEY); if (c === "all" || CAT[c]) state.cat = c; } catch (_) {}
+try { const c = localStorage.getItem(CAT_KEY); if (c === "all" || c === "saved" || CAT[c]) state.cat = c; } catch (_) {}
+// 별표 저장: 이 기기 브라우저에 글 내용째 보관 — 수집함에서 보관 기간이 지나 지워져도 다시 볼 수 있게
+let saved = {};
+const readSaved = () => { try { const v = JSON.parse(localStorage.getItem(SAVED_KEY)); saved = v && typeof v === "object" ? v : {}; } catch (_) { saved = {}; } };
+const writeSaved = () => { try { localStorage.setItem(SAVED_KEY, JSON.stringify(saved)); return true; } catch (_) { return false; } };
+readSaved();
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const num = s => esc(s).replace(/\d[\d,.]*/g, d => `<span class="mono">${d}</span>`);
 const rich = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");   // 단계 속 `명령어`만 코드로
 const safeUrl = u => /^https:\/\//i.test(u || "") ? u : null;
 const itemHref = id => `#/item/${encodeURIComponent(id)}`;
-const byId = id => state.items.find(i => i.id === id);
+const byId = id => state.items.find(i => i.id === id) || saved[id]?.item;
 const live = () => state.items.filter(i => CAT[i.cat] && !i.superseded_by);
 const visibleAll = () => state.items.filter(i => CAT[i.cat]);
 const t = s => Date.parse(s) || 0;
 const HOT = '<span class="hot">화제</span>';
 const hot = it => it.buzz === true ? HOT : "";
+const isSaved = id => !!saved[id];
+const star = (id, big) => `<button class="star" data-star="${esc(id)}" aria-pressed="${isSaved(id)}" aria-label="${isSaved(id) ? "저장 취소" : "저장"}" title="${isSaved(id) ? "저장 취소" : "저장"}">` +
+  (big ? (isSaved(id) ? "★ 저장됨" : "☆ 저장") : (isSaved(id) ? "★" : "☆")) + `</button>`;
+
+function toggleSave(id) {
+  readSaved();   // 다른 탭에서 바꾼 것을 덮어쓰지 않게 최신 값부터 읽음
+  if (saved[id]) {
+    if (!state.items.some(i => i.id === id) && !confirm("수집함에서 이미 지워진 글이에요. 저장을 취소하면 다시 볼 수 없어요. 취소할까요?")) return;
+    delete saved[id];
+  }
+  else { const it = byId(id); if (!it) return; saved[id] = {saved_at: new Date().toISOString(), item: it}; }
+  if (!writeSaved()) { alert("저장 공간이 부족해 저장하지 못했어요."); readSaved(); }
+  render();
+}
+// 수집함에 아직 있는 글은 보관본을 최신 내용으로 갱신
+function refreshSaved() {
+  let changed = false;
+  for (const id of Object.keys(saved)) {
+    const it = state.items.find(i => i.id === id);
+    if (it && JSON.stringify(it) !== JSON.stringify(saved[id].item)) { saved[id].item = it; changed = true; }
+  }
+  if (changed) writeSaved();
+}
 
 function ago(iso, now = Date.now()) {
   const ms = t(iso); if (!ms) return "-";
@@ -164,16 +201,16 @@ const sortItems = list => list.slice().sort((a, b) => ((b.buzz === true) - (a.bu
 function row(it) {
   if (it.superseded_by) {
     const to = byId(it.superseded_by);
-    return `<a class="row old" href="${itemHref(it.id)}"><div class="h"><s>${esc(it.headline)}</s>` +
-      (to ? `<span class="to">→ ${esc(to.headline)}</span>` : "") + `</div></a>`;
+    return `<div class="rw"><a class="row old" href="${itemHref(it.id)}"><div class="h"><s>${esc(it.headline)}</s>` +
+      (to ? `<span class="to">→ ${esc(to.headline)}</span>` : "") + `</div></a>${star(it.id)}</div>`;
   }
   const meta = [it.tag, SRC[it.source] || it.source].filter(Boolean).map(esc).join(" · ");
-  return `<a class="row" href="${itemHref(it.id)}"><div class="h">${isNew(it) ? '<span class="newdot" title="새로 들어옴"></span>' : ""}${hot(it)}${esc(it.headline)}</div><span class="m">${meta}</span></a>`;
+  return `<div class="rw"><a class="row" href="${itemHref(it.id)}"><div class="h">${isNew(it) ? '<span class="newdot" title="새로 들어옴"></span>' : ""}${hot(it)}${esc(it.headline)}</div><span class="m">${meta}</span></a>${star(it.id)}</div>`;
 }
 
 function renderNav() {
-  const counts = c => c === "all" ? live().length : live().filter(i => i.cat === c).length;
-  return `<nav aria-label="카테고리">${[["all", "전체"], ...CATS].map(([k, n]) =>
+  const counts = c => c === "all" ? live().length : c === "saved" ? Object.keys(saved).length : live().filter(i => i.cat === c).length;
+  return `<nav aria-label="카테고리">${[["all", "전체"], ...CATS, ["saved", "★ 저장"]].map(([k, n]) =>
     `<button data-cat="${k}" aria-current="${state.cat === k}">${esc(n)}<span class="n mono">${counts(k)}</span></button>`).join("")}</nav>`;
 }
 
@@ -196,7 +233,15 @@ function section(name, list, showCount) {
   return `<section class="sec" aria-label="${esc(name)}"><h2>${esc(name)}${showCount ? `<small class="mono">${n}</small>` : ""}</h2>${list.map(row).join("")}</section>`;
 }
 
+function renderSaved() {
+  const list = Object.entries(saved).sort((a, b) => t(b[1].saved_at) - t(a[1].saved_at))
+    .map(([id, s]) => state.items.find(i => i.id === id) || s.item).filter(Boolean);
+  return renderNav() + (list.length ? section("저장한 글", list, true)
+    : `<div class="empty">글 옆의 ☆를 누르면 여기에 모여요.<br>이 기기의 브라우저에만 저장되고, 수집함에서 지워진 뒤에도 계속 볼 수 있어요.</div>`);
+}
+
 function renderIndex() {
+  if (state.cat === "saved") return renderSaved();
   if (!state.items.length) return renderNav() + `<div class="empty">아직 정리된 글이 없어요. 수집이 돌면 바로 쓸 수 있는 팁·도구·전문가 이야기가 여기에 쌓입니다.</div>`;
   if (state.cat === "all") {
     return renderNav() + renderPicks() + CATS.map(([k, n]) => {
@@ -240,7 +285,7 @@ function renderDetail(id) {
   const to = it.superseded_by && byId(it.superseded_by);
   const was = it.replaces && byId(it.replaces);
   const meta = [it.tag, SRC[it.source] || it.source].filter(Boolean).map(esc).join(" · ");
-  return `<a class="back" href="#/">← 목록으로</a>
+  return `<div class="dtop"><a class="back" href="#/">← 목록으로</a>${star(it.id, true)}</div>
 <div class="dk">${esc(CAT[it.cat])}${it.buzz === true ? ` · ${HOT}` : ""}</div>
 <h2 class="dh">${it.superseded_by ? `<s>${esc(it.headline)}</s>` : esc(it.headline)}</h2>
 <div class="dm">${meta} · ${num(ago(it.collected_at))} 수집</div>
@@ -302,13 +347,14 @@ async function load() {
     const [items, status] = await Promise.all([getJson("items.json"), getJson("status.json")]);
     state.items = items.schema === 2 && Array.isArray(items.items) ? items.items : [];
     state.status = status; state.loaded = true; state.error = null;
+    refreshSaved();
   } catch (e) {
     state.error = "데이터를 불러오지 못했어요. 잠시 후 다시 시도합니다.";
   }
   render();
 }
 
-const TABS = ["all", ...CATS.map(([k]) => k)];
+const TABS = ["all", ...CATS.map(([k]) => k), "saved"];
 function setCat(c, fromSwipe) {
   state.cat = c;
   try { localStorage.setItem(CAT_KEY, c); } catch (_) {}
@@ -320,6 +366,8 @@ function setCat(c, fromSwipe) {
   if (fromSwipe && nav.getBoundingClientRect().top < 0) nav.scrollIntoView({block: "start"});
 }
 document.getElementById("app").addEventListener("click", e => {
+  const s = e.target.closest("button[data-star]");
+  if (s) { e.preventDefault(); toggleSave(s.dataset.star); return; }
   const b = e.target.closest("nav button"); if (!b) return;
   setCat(b.dataset.cat);
 });
@@ -338,6 +386,7 @@ document.addEventListener("touchend", e => {
   if (i >= 0 && i < TABS.length) setCat(TABS[i], true);
 });
 window.addEventListener("hashchange", render);
+window.addEventListener("storage", e => { if (e.key === SAVED_KEY) { readSaved(); render(); } });
 render(); load();
 setInterval(renderStatus, 60e3);
 setInterval(load, POLL_MS);
