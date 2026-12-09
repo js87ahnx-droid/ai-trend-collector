@@ -7495,6 +7495,538 @@
    "origin": "threads.com",
    "why": "정상 도구를 사칭한 악성 파일이라 설치했다면 비밀번호·키가 샐 수 있어요.",
    "pick": 4
+  },
+  {
+   "id": "hn-50806994",
+   "title": "Local LLM development is here?",
+   "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/",
+   "source": "hn",
+   "cat": "voice",
+   "headline": "내 노트북 AI vs 클라우드 AI, 실제 개발 업무로 비교해 보니",
+   "tag": "토론",
+   "detail": {
+    "points": [
+     "노트북에서 돌린 Qwen4 35B A3B와 클라우드의 GPT Terra 6.1에 같은 실무 개발 과제를 맡겼어요.",
+     "구현 시간은 Qwen4가 89분(수정 10번), GPT가 58분(수정 4번)으로 GPT가 앞섰어요.",
+     "작성자는 계획은 GPT, 구현은 로컬 AI에 맡기면 비용을 약 80% 줄일 수 있다고 봐요."
+    ],
+    "steps": [
+     "평소 6~8시간 걸리던 실제 업무처럼, 직접 결과를 평가할 수 있는 과제를 하나 고릅니다.",
+     "먼저 클라우드 AI에게 작업 계획을 세우게 하고, 보안 같은 빠진 고려사항이 없는지 확인합니다.",
+     "확정된 계획을 내 컴퓨터에서 돌리는 AI에게 넘겨 실제 작업을 맡깁니다.",
+     "로컬 AI에는 원하는 조건을 빠짐없이 글로 적어 줍니다. 말하지 않은 의도는 잘 짐작하지 못합니다.",
+     "완성된 결과물은 보안 문제를 중심으로 꼭 다시 검토합니다."
+    ],
+    "extra": "작성자는 약 6,000달러짜리 노트북을 썼어요. 일반 사무용 PC로는 같은 결과를 기대하기 어려워요. 로컬 AI가 코드를 못 짠 게 아니라, 계획 단계에서 보안 고려사항을 빠뜨려 문제가 2건 생겼다는 점이 핵심이에요. 비용은 GPT가 약 2달러였고 로컬은 무료였어요. 헤드라인의 '300여 개 의견'은 원문에서 확인되지 않아 뺐어요.",
+    "figure": {
+     "type": "bars",
+     "title": "구현 단계 소요 시간",
+     "unit": "분",
+     "bars": [
+      {
+       "label": "Qwen4 (로컬)",
+       "value": 89
+      },
+      {
+       "label": "GPT Terra 6.1",
+       "value": 58
+      }
+     ]
+    },
+    "terms": [
+     {
+      "term": "로컬 AI",
+      "meaning": "인터넷 서버 대신 내 컴퓨터 안에서 돌아가는 AI예요. 집에 둔 개인 비서 같은 거예요."
+     },
+     {
+      "term": "35B A3B",
+      "meaning": "전체 350억 개 부품 중 질문마다 30억 개만 꺼내 쓰는 구조예요. 큰 공구함에서 필요한 공구만 꺼내는 셈이에요."
+     }
+    ]
+   },
+   "collected_at": "2026-12-09T07:09:39Z",
+   "score": 333,
+   "comments": 317,
+   "origin": "blog.klabbet.com",
+   "why": "요금 없이 내 PC로 AI를 쓰는 게 어디까지 왔는지 실사용자 의견을 볼 수 있어요.",
+   "pick": 5,
+   "buzz": true
+  },
+  {
+   "id": "news-04e2093493",
+   "title": "Quiver debuts a newsreader that uses AI to organize articles by topic",
+   "url": "https://techcrunch.com/2026/12/08/quiver-debuts-a-newsreader-that-uses-ai-to-organize-articles-by-topic/",
+   "source": "news",
+   "cat": "tool",
+   "headline": "뉴스·팟캐스트·영상·SNS를 한곳에 모아 주제별로 정리하는 Quiver",
+   "tag": "뉴스 앱",
+   "detail": {
+    "points": [
+     "Quiver는 뉴스, 블로그, 팟캐스트, 유튜브 영상, SNS 글을 한 화면에 모아 보여주는 앱이에요.",
+     "기기 안에서 도는 작은 AI가 글의 주제를 파악해 내가 정한 분류대로 걸러줍니다.",
+     "무료로 피드 12개까지 쓸 수 있고, 유료 Quiver+는 월 1.99달러부터예요."
+    ],
+    "steps": [
+     "애플 앱스토어에서 Quiver를 내려받아요. 지금은 iPhone·iPad용이고 Mac 버전은 곧 나옵니다.",
+     "자주 보는 언론사·블로그의 RSS 주소를 추가하고, 유튜브·Vimeo 채널, 팟캐스트, Bluesky·Mastodon 계정도 넣어요.",
+     "다른 RSS 앱을 쓰고 있었다면 OPML 파일로 구독 목록을 한 번에 옮겨옵니다.",
+     "관심 분야별로 나만의 주제 분류를 만들어, AI가 글을 알아서 나눠 담게 해요.",
+     "피드가 12개를 넘거나 알림·오프라인 읽기·숨김 기능이 필요하면 Quiver+ 구독을 고려해요."
+    ],
+    "extra": "개발자 Freddie Carthy가 1년 동안 혼자 만든 앱이에요. 유명 RSS 앱 Reeder가 구독제로 바뀐 것이 계기였어요. AI가 기기 안에서만 작동해 읽은 글 정보가 외부 서버로 나가지 않습니다. FreshRSS·Miniflux·Feedbin 같은 동기화 서비스를 연결하면 무료로도 피드 수 제한이 없어요.",
+    "figure": {
+     "type": "bars",
+     "title": "Quiver+ 요금제",
+     "unit": "달러",
+     "bars": [
+      {
+       "label": "월 구독",
+       "value": 1.99
+      },
+      {
+       "label": "연 구독",
+       "value": 14.99
+      },
+      {
+       "label": "평생 이용(1회 결제)",
+       "value": 39.99
+      }
+     ]
+    },
+    "terms": [
+     {
+      "term": "RSS",
+      "meaning": "사이트의 새 글을 자동으로 받아오는 구독 통로예요. 신문 정기배달 같은 거죠."
+     },
+     {
+      "term": "OPML",
+      "meaning": "구독 목록을 담은 파일이에요. 이사할 때 쓰는 주소록 같은 역할을 해요."
+     },
+     {
+      "term": "온디바이스 AI",
+      "meaning": "인터넷 서버가 아니라 내 폰 안에서 도는 AI예요. 집에서 혼자 처리하는 비서 같아요."
+     }
+    ]
+   },
+   "collected_at": "2026-12-09T07:09:39Z",
+   "origin": "techcrunch.com",
+   "why": "흩어진 정보를 기기 안 AI가 주제별로 걸러 줘 읽을 거리 정리가 쉬워요.",
+   "pick": 5
+  },
+  {
+   "id": "gn-38658",
+   "title": "Show GN: 하루치 - Claude Code 세션, 커밋, 브라우저 기록을 모아 일일 보고로 정리하는 로컬 도구",
+   "url": "https://news.hada.io/topic?id=38658&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "gn",
+   "cat": "tool",
+   "headline": "내 PC 속 AI 작업·커밋·방문 기록을 모아 일일 보고로 정리하는 하루치",
+   "tag": "오픈소스",
+   "detail": {
+    "points": [
+     "Claude Code 대화, git 커밋, 크롬 방문 기록을 날짜별로 모아 캘린더에 쌓아요.",
+     "날짜를 누르면 프로젝트별 정리본과 그 근거가 된 요청·커밋·검색어·사이트가 보여요.",
+     "내 컴퓨터에서만 돌고, AI 정리할 때만 그날 기록을 고른 AI로 보내요."
+    ],
+    "steps": [
+     "Node 22.13 이상이 설치돼 있는지 확인해요.",
+     "터미널에 `npx -y github:Mode1221/haruchi install`을 입력해 설치해요.",
+     "Node가 없거나 터미널이 낯설면 README의 안내 글을 Claude Code에 붙여 넣어 대신 설치하게 해요.",
+     "기록을 가져올 크롬 계열 브라우저 계정을 골라요.",
+     "캘린더에서 날짜를 눌러 프로젝트별 정리본과 근거 기록을 확인해요."
+    ],
+    "extra": "AI 작업 기록은 Claude Code만, 브라우저는 크롬 계열만 지원해요. Windows는 완전히 지원하고, macOS와 Linux는 자동 테스트로 확인된 수준이에요. 로그인·결제·은행 화면은 기록하지 않는다고 하지만, AI 정리 시 그날 기록이 외부 AI로 전송되니 회사 보안 규정을 먼저 확인하세요.",
+    "figure": {
+     "type": "flow",
+     "title": "하루치가 일일 보고를 만드는 흐름",
+     "steps": [
+      "기록 수집",
+      "날짜별 캘린더",
+      "AI 정리",
+      "프로젝트별 보고"
+     ]
+    },
+    "terms": [
+     {
+      "term": "Claude Code",
+      "meaning": "터미널에서 대화로 코드 작업을 맡기는 Anthropic의 AI 비서예요."
+     },
+     {
+      "term": "git 커밋",
+      "meaning": "작업한 파일의 변경 내용을 저장해 두는 기록으로, 게임의 세이브 포인트와 비슷해요."
+     },
+     {
+      "term": "Node",
+      "meaning": "자바스크립트 프로그램을 내 컴퓨터에서 실행해 주는 기본 엔진이에요."
+     }
+    ]
+   },
+   "collected_at": "2026-12-09T07:09:39Z",
+   "origin": "news.hada.io",
+   "why": "매일 쓰는 업무 보고를 자동으로 정리해 줘요. 설치도 Claude에게 맡길 수 있어요.",
+   "pick": 4
+  },
+  {
+   "id": "gn-38646",
+   "title": "업스테이지 Solar Mini 4.5 (34B-A3B) AA 종합점수 24.45점, 150B 이하 최상위권",
+   "url": "https://news.hada.io/topic?id=38646&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "gn",
+   "cat": "tool",
+   "headline": "업스테이지 Solar Mini 4.5, 비슷한 크기 모델 중 최상위권 성능",
+   "tag": "국산 모델",
+   "detail": {
+    "points": [
+     "업스테이지의 340억 파라미터 모델인데, 단어 하나를 처리할 때는 30억 개만 써서 가볍게 돌아가요.",
+     "AI 종합 성능 지표에서 24.45점을 받았어요. 같은 체급인 Qwen4-35B-A3B(24.7점)와 0.25점 차이예요.",
+     "한국어 시험 5종 평균 83.8점을 받았고, 문서 기반 업무 질문 평가(OfficeQA Pro)에서는 비교 모델 중 1위였어요."
+    ],
+    "steps": [
+     "Upstage Console이나 OpenRouter에 접속해서 Solar Mini 4.5를 골라요.",
+     "가격을 확인해요. 입력 100만 토큰당 0.10달러, 출력 100만 토큰당 0.40달러예요.",
+     "12월 15일(UTC)까지는 90% 할인이 적용되니, 이 기간에 내 업무 문서로 먼저 시험해 보세요.",
+     "Hermes Agent를 쓴다면 1월 6일까지 무료로 써 볼 수 있어요.",
+     "한국어 문서 요약이나 사내 자료 질의응답처럼 자주 하는 작업을 지금 쓰는 모델과 같은 질문으로 비교해 보세요."
+    ],
+    "extra": "A100 80GB 그래픽카드 한 장으로 돌릴 수 있을 만큼 가벼워서, 회사 서버에 직접 올리는 것도 검토할 만해요. 다만 원문에서는 모델 파일을 공개해 누구나 받을 수 있는지까지는 확인하지 못했어요. 120B 규모인 Nemotron 3.5 Super(13.6점)보다도 점수가 높았어요.",
+    "figure": {
+     "type": "bars",
+     "title": "Artificial Analysis 종합 지능 점수(v5.0.2)",
+     "unit": "점",
+     "bars": [
+      {
+       "label": "Qwen4-35B-A3B",
+       "value": 24.7
+      },
+      {
+       "label": "Solar Mini 4.5",
+       "value": 24.45
+      },
+      {
+       "label": "Inkling 2 Mini",
+       "value": 20.1
+      },
+      {
+       "label": "Nemotron 3.5 Super",
+       "value": 13.6
+      }
+     ]
+    },
+    "terms": [
+     {
+      "term": "파라미터",
+      "meaning": "AI가 배운 지식을 담는 숫자 칸이에요. 뇌세포 연결 수와 비슷하게 보면 돼요."
+     },
+     {
+      "term": "토큰",
+      "meaning": "AI가 글을 잘라 읽는 단위예요. 낱말 조각 하나쯤으로 생각하면 돼요."
+     }
+    ]
+   },
+   "collected_at": "2026-12-09T07:09:39Z",
+   "origin": "news.hada.io",
+   "why": "그래픽카드 한 장으로 돌릴 수 있는 국산 AI가 중국 모델과 비슷한 점수를 냈어요.",
+   "pick": 4
+  },
+  {
+   "id": "news-2539737451",
+   "title": "See what worked in 2026 before you plan 2027, with Ask Advisor in Google Analytics.",
+   "url": "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/",
+   "source": "news",
+   "cat": "tool",
+   "headline": "구글 애널리틱스에 말로 물으면 올해 성과를 진단해 주는 Ask Advisor",
+   "tag": "마케팅",
+   "detail": {
+    "points": [
+     "Ask Advisor는 구글 애널리틱스 안에서 대화로 데이터를 묻는 제미나이 기반 AI 기능이에요.",
+     "숫자만 보여 주지 않고, 전환율이 왜 떨어졌는지 같은 원인까지 따라 물을 수 있어요.",
+     "현재 베타 단계이고, 영어로 설정된 속성에서만 쓸 수 있어요."
+    ],
+    "steps": [
+     "구글 애널리틱스에 접속해 영어 언어로 설정된 속성을 열고 Ask Advisor를 찾습니다.",
+     "먼저 큰 그림을 물어봅니다. 예: `Show me 2026 revenue by month and which age groups convert best`",
+     "이상한 구간이 보이면 원인을 이어서 묻습니다. 예: `Why did our full-funnel conversion rate fall during Cyber Week, and where did shoppers drop off?`",
+     "설정 방법도 물을 수 있습니다. 예: `How do I create an audience?`, `How many data streams do I have?`",
+     "답에서 얻은 교훈을 정리해 2027년 계획에 반영합니다. 더 좋은 질문 요령은 고객센터의 프롬프트 팁을 참고합니다."
+    ],
+    "extra": "2026년 12월 8일 공개된 베타 기능이라 결과가 완벽하지 않을 수 있어요. 한국어 속성에서는 아직 쓸 수 없으니, 영어 속성이 없다면 기다려야 해요. 원문에 요금 정보는 나와 있지 않아요.",
+    "figure": {
+     "type": "flow",
+     "title": "Ask Advisor로 연말 성과 돌아보기",
+     "steps": [
+      "성과 질문하기",
+      "이상 구간 찾기",
+      "원인 따라 묻기",
+      "내년 계획 반영"
+     ]
+    },
+    "terms": [
+     {
+      "term": "전환율",
+      "meaning": "가게에 들어온 손님 중 실제로 산 사람의 비율처럼, 방문자가 목표 행동을 한 비율이에요."
+     },
+     {
+      "term": "속성",
+      "meaning": "구글 애널리틱스에서 웹사이트·앱 하나의 데이터를 모아 두는 단위로, 장부 한 권 같은 거예요."
+     },
+     {
+      "term": "베타",
+      "meaning": "정식 출시 전 시험판으로, 쓸 수는 있지만 아직 다듬는 중인 단계예요."
+     }
+    ]
+   },
+   "collected_at": "2026-12-09T07:09:39Z",
+   "origin": "blog.google",
+   "why": "내년 계획 전 사이트 성과를 복잡한 보고서 없이 질문만으로 돌아볼 수 있어요.",
+   "pick": 4
+  },
+  {
+   "id": "gnp-38639",
+   "title": "AGI 이후 데이터 분석은 어떻게 될까?",
+   "url": "https://news.hada.io/topic?id=38639&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "gnp",
+   "cat": "voice",
+   "headline": "AI가 분석을 맡을수록 사람은 기준·검증·방향 설정으로 옮겨간다",
+   "tag": "에세이",
+   "detail": {
+    "points": [
+     "AI가 맡는 일은 분석 실행, 실험·의사결정, 탐구할 질문 고르기의 3단계로 넓어진다고 봅니다.",
+     "1단계에서 사람은 팀마다 다른 지표 기준을 맞추고, AI가 만든 분석이 맞는지 검증합니다.",
+     "마지막 단계에서 사람은 조직의 목표와 지켜야 할 선을 정하고, AI가 못 찾는 새 질문을 찾습니다."
+    ],
+    "steps": [
+     "우리 팀이 쓰는 핵심 지표(가입자 수, 매출 등)의 정의와 집계 기준을 문서로 정리해 다른 팀과 맞춰 보세요.",
+     "지표 기준이 바뀌면 날짜와 내용을 기록해 두세요. 예: 8월 12일부터 우수 잠재고객 점수 기준을 70점에서 80점으로 올림.",
+     "숫자가 갑자기 변하면 실제 변화인지, 집계 방식이 바뀐 탓인지부터 확인하는 습관을 들이세요.",
+     "AI가 낸 결론은 기간이나 조건을 조금 바꿔도 그대로 유지되는지 다시 돌려 보며 검증하세요.",
+     "AI에 맡길 일과 사람 승인이 필요한 일을 위험도에 따라 나누세요. 예: 소액 광고 집행은 자동, 가격 변경은 승인 필요.",
+     "고객을 직접 만나는 등 AI 밖의 경험을 쌓아, AI가 떠올리지 못하는 질문을 찾으세요."
+    ],
+    "extra": "이 글은 AI가 대부분의 지식 업무를 사람보다 잘한다는 가정 위에서 쓴 전망입니다. 실제로 Anthropic의 내부 분석 AI는 배경 정보를 꾸준히 보강해 정확도를 21%에서 95% 이상으로 높였습니다. 하지만 한 달간 관리하지 않자 95%에서 65%로 떨어졌다고 합니다. 기준 정리와 관리가 꾸준히 필요하다는 뜻입니다.",
+    "figure": {
+     "type": "flow",
+     "title": "AI가 맡는 일이 넓어지는 3단계",
+     "steps": [
+      "분석 실행",
+      "실험·의사결정",
+      "탐구할 질문 선택"
+     ]
+    },
+    "terms": [
+     {
+      "term": "지표 정의",
+      "meaning": "'가입자'를 누구까지 셀지 정한 규칙으로, 경기 규칙집처럼 팀마다 같아야 합니다."
+     },
+     {
+      "term": "집계 기준",
+      "meaning": "숫자를 세는 방법으로, 저울 영점이 바뀌면 몸무게가 달라 보이는 것과 같아요."
+     }
+    ]
+   },
+   "collected_at": "2026-12-09T07:09:39Z",
+   "origin": "news.hada.io",
+   "why": "데이터 다루는 직장인의 역할이 어떻게 바뀔지 미리 그려 볼 수 있어요.",
+   "pick": 3
+  },
+  {
+   "id": "hn-50812260",
+   "title": "I am curious about the anti-AI motivations",
+   "url": "https://twitter.com/ID_AA_Carmack/status/2130364067005251907",
+   "source": "hn",
+   "cat": "voice",
+   "headline": "존 카맥 \"AI 반대는 진영 논리…새 도구는 늘 진보의 대가\"",
+   "tag": "토론",
+   "detail": {
+    "points": [
+     "카맥은 AI 반대가 일자리 불안보다 '같은 편' 분위기에 휩쓸린 영향이 크다고 봐요.",
+     "글쓰기·사진·고급 프로그래밍 언어처럼 새 도구는 늘 반발을 샀지만 결국 문명을 키웠다고 말해요.",
+     "누구나 카메라를 쥐어도 사진은 망하지 않았다며, 저품질 콘텐츠 범람 우려도 과하다고 봐요."
+    ],
+    "steps": [
+     "AI에 대한 내 생각이 직접 따져본 결과인지, 주변 분위기를 따라간 것인지 먼저 구분해 보세요.",
+     "'AI는 쓰면 안 된다'고 미리 정하지 말고, 실제 업무 하나에서 기존 방식과 결과물 품질을 나란히 비교해 보세요.",
+     "결과의 질만 따지는 업무라면 AI 활용 여부보다 최종 결과가 더 나은지로 판단하세요.",
+     "AI로 빨라지고 싸진 부분이 있다면, 그만큼 품질 기준을 더 높이는 데 시간을 써 보세요."
+    ],
+    "extra": "이 글은 댓글 분석이 아니라 게임 개발자 출신 존 카맥이 X에 올린 개인 의견이에요. 본인도 지금은 강화학습 연구자라 AI 쪽 사람이지만, 경제적 이해에 휘둘리지 않으려 노력한다고 밝혔어요. 새 도구가 기존 기술을 가진 사람에게 손해를 준다는 점은 그도 인정하니, 반대 측 입장과 함께 읽는 것이 좋아요.",
+    "figure": {
+     "type": "quote",
+     "title": "카맥의 핵심 주장",
+     "text": "새 도구는 늘 일부 기술의 가치를 떨어뜨렸지만, 전체로 보면 충분히 남는 거래였다. 기술이 발전하면 더 좋고, 빠르고, 싸게를 모두 얻을 수 있다.",
+     "speaker": "존 카맥(John Carmack)"
+    },
+    "terms": [
+     {
+      "term": "강화학습",
+      "meaning": "칭찬과 벌점을 주며 반복 연습시키듯, AI가 시행착오로 스스로 배우게 하는 방법이에요."
+     },
+     {
+      "term": "슬롭(slop)",
+      "meaning": "공장에서 마구 찍어낸 듯 대충 만든 저품질 AI 콘텐츠를 낮춰 부르는 말이에요."
+     }
+    ]
+   },
+   "collected_at": "2026-12-09T07:09:39Z",
+   "score": 100,
+   "comments": 163,
+   "origin": "twitter.com",
+   "why": "주변의 AI 반감이 어디서 오는지 이해하는 데 도움이 돼요.",
+   "pick": 3
+  },
+  {
+   "id": "ph-1348678",
+   "title": "MagicOS by Magic Patterns",
+   "url": "https://www.producthunt.com/products/magicpatterns",
+   "source": "ph",
+   "cat": "tool",
+   "headline": "말로 설명하면 화면 디자인을 만들어 주는 Claude Design 대안 MagicOS",
+   "tag": "디자인",
+   "detail": {
+    "points": [
+     "Magic Patterns의 MagicOS는 AI가 앱·웹 화면 디자인을 만들어 주는 협업 도구예요.",
+     "무한 캔버스에서 여러 시안을 나란히 놓고 비교하고, 팀원과 동시에 작업할 수 있어요.",
+     "Figma로 내보내고 Claude Code·Cursor·Codex와 연결해 실제 개발로 넘길 수 있어요."
+    ],
+    "steps": [
+     "Product Hunt의 MagicOS 페이지에서 Magic Patterns 사이트로 들어가 무료로 가입해요.",
+     "만들고 싶은 화면을 말로 설명하고, 기획서·화면 캡처·디자인 규칙 같은 참고 자료를 함께 넣어요.",
+     "무한 캔버스에 여러 시안을 띄워 나란히 비교하고, 팀원을 불러 함께 고쳐요.",
+     "마음에 드는 시안은 Figma로 내보내 디자이너가 다듬게 해요.",
+     "개발 단계라면 Claude Code·Cursor·Codex를 연결해 디자인을 코드로 넘겨요.",
+     "Claude Design을 써 왔다면 가져오기 기능으로 기존 작업을 옮겨요."
+    ],
+    "extra": "만든 쪽은 Claude Design이 12월 14일 독립 제품으로서 종료되고 Claude Artifacts로 합쳐지면서 일부 기능이 빠진다고 설명해요. 이는 경쟁사의 설명이니 Anthropic 공지로 직접 확인하세요. 무료로 쓸 수 있고, 조건이 맞는 창업자에게는 7,200달러 상당의 크레딧을 주는 스타트업 프로그램도 있어요.",
+    "figure": {
+     "type": "flow",
+     "title": "MagicOS로 아이디어에서 개발까지",
+     "steps": [
+      "말로 화면 설명",
+      "캔버스에서 시안 비교",
+      "팀과 함께 수정",
+      "Figma·코드로 전달"
+     ]
+    },
+    "terms": [
+     {
+      "term": "무한 캔버스",
+      "meaning": "끝없이 넓은 화이트보드처럼 시안을 마음껏 펼쳐 놓는 작업 공간이에요."
+     },
+     {
+      "term": "Figma",
+      "meaning": "디자이너들이 많이 쓰는 화면 디자인 도구로, 디자인계의 파워포인트 같은 프로그램이에요."
+     },
+     {
+      "term": "Claude Code·Cursor·C",
+      "meaning": "코드를 대신 짜 주는 AI 개발 도구들로, 디자인을 실제 프로그램으로 바꿔 줘요."
+     }
+    ]
+   },
+   "collected_at": "2026-12-09T07:09:39Z",
+   "origin": "producthunt.com",
+   "why": "디자인 도구를 몰라도 앱·웹 화면 시안을 빠르게 만들 수 있어요.",
+   "pick": 3
+  },
+  {
+   "id": "ph-1348467",
+   "title": "Supermux Applets",
+   "url": "https://www.producthunt.com/products/supermux-the-mobile-first-ade",
+   "source": "ph",
+   "cat": "tool",
+   "headline": "AI에게 부탁하면 내 모든 기기에서 쓰는 작은 앱을 만들어 주는 Supermux",
+   "tag": "신규",
+   "detail": {
+    "points": [
+     "Supermux는 컴퓨터에서 AI에게 맡긴 코딩 작업을 휴대폰·태블릿에서 이어서 보게 해 주는 도구예요.",
+     "새 기능 '애플릿'은 채팅으로 부탁하면 AI가 구직 기록표, 습관 목록 같은 작은 앱을 만들어 줍니다.",
+     "무료 공개 소프트웨어이고 내 컴퓨터에서 돌아가며, 계정 없이 연결한 내 기기에서만 열립니다."
+    ],
+    "steps": [
+     "내 컴퓨터(Mac·Windows·Linux)에 Supermux를 설치하고, 휴대폰(iPhone·Android)을 짝지어 연결해요.",
+     "이미 쓰고 있는 AI 코딩 도구(Claude Code, Codex, Cursor, OpenCode, Grok 중 하나)를 연결합니다. 별도 요금은 없어요.",
+     "채팅 창에서 필요한 앱을 말로 부탁해요. 예를 들어 지원한 회사를 정리하는 구직 기록표나 매일 체크하는 습관 목록을 만들어 달라고 하면 됩니다.",
+     "만들어진 앱은 연결된 모든 기기에 자동으로 나타나요. 휴대폰 위젯 버튼으로 바로 체크할 수 있습니다.",
+     "정해진 시간에 할 일을 돌리거나 알림을 보내도록 설정해 두면, 앱이 알아서 알려 줘요."
+    ],
+    "extra": "Supermux는 AI 코딩 도구를 이미 구독하고 있는 사람을 위한 도구예요. 업체 서버가 아니라 내 컴퓨터에서 돌아가므로, 기기에서 쓰려면 그 컴퓨터가 켜져 있어야 할 가능성이 큽니다. 같은 팀이 2026년 7월 22일에 처음 출시했고, 애플릿은 두 번째로 내놓은 기능이에요.",
+    "figure": {
+     "type": "flow",
+     "title": "애플릿이 만들어지는 과정",
+     "steps": [
+      "채팅으로 부탁",
+      "AI가 앱 제작",
+      "모든 기기에 표시",
+      "알림·위젯 사용"
+     ]
+    },
+    "terms": [
+     {
+      "term": "애플릿",
+      "meaning": "한 가지 일만 하는 작은 앱이에요. 메모지처럼 가볍게 쓰는 도구라고 보면 됩니다."
+     },
+     {
+      "term": "공개 소프트웨어",
+      "meaning": "설계도를 누구나 볼 수 있게 공개한 프로그램이에요. 공개된 레시피처럼 무료로 쓸 수 있어요."
+     },
+     {
+      "term": "위젯",
+      "meaning": "앱을 열지 않고 휴대폰 홈 화면에서 바로 쓰는 작은 창이에요. 냉장고에 붙인 메모판 같아요."
+     }
+    ]
+   },
+   "collected_at": "2026-12-09T07:09:39Z",
+   "origin": "producthunt.com",
+   "why": "코딩 없이 나만의 간단한 앱을 만들어 폰·PC에서 쓸 수 있어요.",
+   "pick": 3
+  },
+  {
+   "id": "hn-50813415",
+   "title": "Show HN: Hotline – Text or call local Claude Code and Codex from your phone",
+   "url": "https://github.com/1broseidon/hotline",
+   "source": "hn",
+   "cat": "tool",
+   "headline": "폰 앱으로 내 PC의 Claude Code·Codex와 대화하는 Hotline",
+   "tag": "원격",
+   "detail": {
+    "points": [
+     "Hotline은 여러 AI 에이전트를 팀원처럼 한곳에 모아 일을 시키는 무료 공개 프로그램이에요.",
+     "Claude Code·Codex·opencode를 붙일 수 있고, 각 에이전트가 서로 메시지를 주고받아요.",
+     "베타 휴대폰 앱을 PC와 연결하면 밖에서도 글이나 음성으로 지시하고 진행 상황을 볼 수 있어요."
+    ],
+    "steps": [
+     "macOS·Linux PC라면 터미널에서 `curl -fsSL https://hotline.dev/install | sh` 를 실행해 설치합니다.",
+     "Windows나 .deb·.rpm 패키지가 필요하면 GitHub의 최신 릴리스 파일을 내려받아 설치합니다.",
+     "화면 없는 리눅스 서버에 둘 때는 `curl -fsSL https://hotline.dev/install | sh -s -- --server` 로 설치합니다.",
+     "Anthropic, OpenAI, Google, OpenRouter, Ollama 중 쓸 AI 모델을 고르고 Claude Code·Codex 같은 에이전트를 연결합니다.",
+     "안내 문서대로 베타 휴대폰 앱을 PC와 연결(페어링)한 뒤 글이나 음성으로 일을 시킵니다."
+    ],
+    "extra": "원래 헤드라인처럼 일반 문자메시지나 전화번호로 거는 방식은 아니에요. 전용 휴대폰 앱으로 채팅하거나 음성으로 말을 거는 방식이고, 그 앱은 아직 베타예요. 대화 기록과 파일은 내 컴퓨터에만 저장되고, 에이전트마다 Docker 같은 컨테이너 안에 따로 리눅스 작업 공간이 주어져요.",
+    "figure": {
+     "type": "flow",
+     "title": "Hotline 사용 흐름",
+     "steps": [
+      "PC에 설치",
+      "에이전트 연결",
+      "폰 앱 페어링",
+      "글·음성 지시"
+     ]
+    },
+    "terms": [
+     {
+      "term": "에이전트",
+      "meaning": "지시만 하면 스스로 파일을 고치고 명령을 실행하는 AI 비서예요. 일을 맡길 수 있는 디지털 직원과 비슷해요."
+     },
+     {
+      "term": "컨테이너",
+      "meaning": "컴퓨터 안에 따로 칸막이를 친 작은 방이에요. 그 안에서 한 일은 바깥에 영향을 주지 않아요."
+     },
+     {
+      "term": "페어링",
+      "meaning": "블루투스 이어폰처럼 휴대폰 앱과 PC를 서로 짝지어 연결하는 과정이에요."
+     }
+    ]
+   },
+   "collected_at": "2026-12-09T07:09:39Z",
+   "origin": "github.com",
+   "why": "밖에 있어도 폰 문자·통화로 컴퓨터 속 AI에게 작업을 맡길 수 있어요.",
+   "pick": 3
   }
  ]
 }
