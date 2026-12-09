@@ -135,8 +135,16 @@ const LATE_MS = 2 * 3600e3, POLL_MS = 5 * 60e3, PICK_WINDOW_MS = 48 * 3600e3, CA
 const state = {items: [], status: null, loaded: false, error: null, cat: "all"};
 try { const c = localStorage.getItem(CAT_KEY); if (c === "all" || c === "saved" || CAT[c]) state.cat = c; } catch (_) {}
 // 별표 저장: 이 기기 브라우저에 글 내용째 보관 — 수집함에서 보관 기간이 지나 지워져도 다시 볼 수 있게
-let saved = {};
-const readSaved = () => { try { const v = JSON.parse(localStorage.getItem(SAVED_KEY)); saved = v && typeof v === "object" ? v : {}; } catch (_) { saved = {}; } };
+// 모양: {id: {saved_at, item, rel: {대체 글·이전 글 id: 글}}} — rel은 저장한 글이 가리키는 글이 지워져도 링크가 살아 있게
+let saved = Object.create(null);
+const isObj = v => v && typeof v === "object" && !Array.isArray(v);
+function readSaved() {
+  saved = Object.create(null);
+  try {
+    const v = JSON.parse(localStorage.getItem(SAVED_KEY));
+    if (isObj(v)) for (const [id, e] of Object.entries(v)) if (isObj(e) && isObj(e.item)) saved[id] = e;
+  } catch (_) {}
+}
 const writeSaved = () => { try { localStorage.setItem(SAVED_KEY, JSON.stringify(saved)); return true; } catch (_) { return false; } };
 readSaved();
 
@@ -145,13 +153,14 @@ const num = s => esc(s).replace(/\d[\d,.]*/g, d => `<span class="mono">${d}</spa
 const rich = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");   // 단계 속 `명령어`만 코드로
 const safeUrl = u => /^https:\/\//i.test(u || "") ? u : null;
 const itemHref = id => `#/item/${encodeURIComponent(id)}`;
-const byId = id => state.items.find(i => i.id === id) || saved[id]?.item;
+const savedRel = id => { for (const e of Object.values(saved)) if (isObj(e.rel) && isObj(e.rel[id])) return e.rel[id]; };
+const byId = id => state.items.find(i => i.id === id) || saved[id]?.item || savedRel(id);
 const live = () => state.items.filter(i => CAT[i.cat] && !i.superseded_by);
 const visibleAll = () => state.items.filter(i => CAT[i.cat]);
 const t = s => Date.parse(s) || 0;
 const HOT = '<span class="hot">화제</span>';
 const hot = it => it.buzz === true ? HOT : "";
-const isSaved = id => !!saved[id];
+const isSaved = id => Object.hasOwn(saved, id);
 const star = (id, big) => `<button class="star" data-star="${esc(id)}" aria-pressed="${isSaved(id)}" aria-label="${isSaved(id) ? "저장 취소" : "저장"}" title="${isSaved(id) ? "저장 취소" : "저장"}">` +
   (big ? (isSaved(id) ? "★ 저장됨" : "☆ 저장") : (isSaved(id) ? "★" : "☆")) + `</button>`;
 
@@ -161,16 +170,30 @@ function toggleSave(id) {
     if (!state.items.some(i => i.id === id) && !confirm("수집함에서 이미 지워진 글이에요. 저장을 취소하면 다시 볼 수 없어요. 취소할까요?")) return;
     delete saved[id];
   }
-  else { const it = byId(id); if (!it) return; saved[id] = {saved_at: new Date().toISOString(), item: it}; }
-  if (!writeSaved()) { alert("저장 공간이 부족해 저장하지 못했어요."); readSaved(); }
+  else { const it = byId(id); if (!it) return; saved[id] = {saved_at: new Date().toISOString(), item: it, rel: relOf(it, {})}; }
+  if (!writeSaved()) { alert("저장하지 못했어요. 브라우저 저장 공간이 꽉 찼거나 저장이 막혀 있어요."); readSaved(); }
   render();
+  centerNav();
+  document.querySelector(`#app button[data-star="${CSS.escape(id)}"]`)?.focus();   // 다시 그려도 키보드 위치 유지
+}
+// 저장한 글이 가리키는 대체 글·이전 글도 같이 보관 (수집함에 있으면 최신으로, 없으면 이전 보관본 유지)
+function relOf(it, old) {
+  const rel = {};
+  for (const r of [it.superseded_by, it.replaces]) {
+    const x = r && (state.items.find(i => i.id === r) || (isObj(old) && old[r]));
+    if (x) rel[r] = x;
+  }
+  return rel;
 }
 // 수집함에 아직 있는 글은 보관본을 최신 내용으로 갱신
 function refreshSaved() {
   let changed = false;
   for (const id of Object.keys(saved)) {
     const it = state.items.find(i => i.id === id);
-    if (it && JSON.stringify(it) !== JSON.stringify(saved[id].item)) { saved[id].item = it; changed = true; }
+    const e = saved[id], cur = it || e.item, rel = relOf(cur, e.rel);
+    if ((it && JSON.stringify(it) !== JSON.stringify(e.item)) || JSON.stringify(rel) !== JSON.stringify(e.rel || {})) {
+      e.item = cur; e.rel = rel; changed = true;
+    }
   }
   if (changed) writeSaved();
 }
@@ -209,7 +232,7 @@ function row(it) {
 }
 
 function renderNav() {
-  const counts = c => c === "all" ? live().length : c === "saved" ? Object.keys(saved).length : live().filter(i => i.cat === c).length;
+  const counts = c => c === "all" ? live().length : c === "saved" ? savedList().filter(i => !i.superseded_by).length : live().filter(i => i.cat === c).length;
   return `<nav aria-label="카테고리">${[["all", "전체"], ...CATS, ["saved", "★ 저장"]].map(([k, n]) =>
     `<button data-cat="${k}" aria-current="${state.cat === k}">${esc(n)}<span class="n mono">${counts(k)}</span></button>`).join("")}</nav>`;
 }
@@ -233,9 +256,10 @@ function section(name, list, showCount) {
   return `<section class="sec" aria-label="${esc(name)}"><h2>${esc(name)}${showCount ? `<small class="mono">${n}</small>` : ""}</h2>${list.map(row).join("")}</section>`;
 }
 
+const savedList = () => Object.entries(saved).sort((a, b) => t(b[1].saved_at) - t(a[1].saved_at))
+  .map(([id, e]) => state.items.find(i => i.id === id) || e.item).filter(i => CAT[i.cat]);
 function renderSaved() {
-  const list = Object.entries(saved).sort((a, b) => t(b[1].saved_at) - t(a[1].saved_at))
-    .map(([id, s]) => state.items.find(i => i.id === id) || s.item).filter(Boolean);
+  const list = savedList();
   return renderNav() + (list.length ? section("저장한 글", list, true)
     : `<div class="empty">글 옆의 ☆를 누르면 여기에 모여요.<br>이 기기의 브라우저에만 저장되고, 수집함에서 지워진 뒤에도 계속 볼 수 있어요.</div>`);
 }
@@ -318,8 +342,10 @@ let lastView = null, indexScroll = 0;
 function render() {
   renderStatus(); renderHealth();
   const app = document.getElementById("app");
-  if (!state.loaded) { app.innerHTML = state.error ? `<div class="empty">${esc(state.error)}</div>` : ""; return; }
   const r = route();
+  // 데이터를 못 불러와도(오프라인 등) 저장한 글은 이 기기 보관본으로 보여 줌
+  const savedOnly = r.view === "item" ? !!byId(r.id) : state.cat === "saved";
+  if (!state.loaded && !savedOnly) { app.innerHTML = state.error ? `<div class="empty">${esc(state.error)}</div>` : ""; return; }
   const key = r.view === "item" ? `item:${r.id}` : "index";
   if (lastView === "index" && key !== "index") indexScroll = window.scrollY;
   app.innerHTML = r.view === "item" ? renderDetail(r.id) : renderIndex();
@@ -359,11 +385,15 @@ function setCat(c, fromSwipe) {
   state.cat = c;
   try { localStorage.setItem(CAT_KEY, c); } catch (_) {}
   render();
+  const nav = centerNav();
+  if (fromSwipe && nav && nav.getBoundingClientRect().top < 0) nav.scrollIntoView({block: "start"});
+}
+function centerNav() {
   const nav = document.querySelector("#app nav"), b = nav?.querySelector("button[aria-current=true]");
-  if (!nav || !b) return;
+  if (!nav || !b) return nav;
   const nr = nav.getBoundingClientRect(), br = b.getBoundingClientRect();   // 고른 탭이 탭 줄 가운데 오게
   nav.scrollLeft += br.left + br.width / 2 - (nr.left + nr.width / 2);
-  if (fromSwipe && nav.getBoundingClientRect().top < 0) nav.scrollIntoView({block: "start"});
+  return nav;
 }
 document.getElementById("app").addEventListener("click", e => {
   const s = e.target.closest("button[data-star]");
