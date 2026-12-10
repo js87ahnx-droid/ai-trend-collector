@@ -7,7 +7,7 @@ import re
 
 from .store import CATS
 
-MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-opus-5-5")
+MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5")
 MAX_TO_CLASSIFY = 40
 MAX_STORED = 300
 
