@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -22,14 +23,29 @@ class ClaudeCodeError(Exception):
     pass
 
 
+DOMAIN_RE = re.compile(r"^[a-z0-9-]+(\.[a-z0-9-]+)+$")
+
+
+def webfetch_rules(tools) -> str:
+    """API 도구의 allowed_domains → Claude Code 권한 규칙 `WebFetch(domain:호스트)`. 도메인이 없으면 제한 없는 WebFetch."""
+    domains = [d for t in tools or [] for d in t.get("allowed_domains") or []]
+    if not domains:
+        return "WebFetch"
+    bad = [d for d in domains if not DOMAIN_RE.match(d)]
+    if bad:
+        raise ClaudeCodeError(f"열 수 없는 도메인 모양: {bad[:3]}")
+    return ",".join(f"WebFetch(domain:{d})" for d in domains)
+
+
 def build_args(*, model: str, schema: dict | None, tools: list[dict] | None) -> list[str]:
     names = [SERVER_TOOLS[t["name"]] for t in tools or [] if t.get("name") in SERVER_TOOLS]
     uses = sum(t.get("max_uses", 2) for t in tools or [] if t.get("name") in SERVER_TOOLS)
     args = [shutil.which("claude") or "claude", "-p", "--model", model, "--safe-mode", "--no-session-persistence",
             "--permission-prompts", "none", "--output-format", "json",
+            "--setting-sources", "",   # 사용자·프로젝트 설정(전체 허용 규칙 등)을 읽지 않는다 — 어디서 돌려도 아래 규칙만
             "--tools", ",".join(names), "--max-turns", str(uses + 5)]
     if names:
-        args += ["--allowedTools", ",".join(names)]
+        args += ["--allowedTools", ",".join(webfetch_rules(tools) if n == "WebFetch" else n for n in names)]
     if schema is not None:
         args += ["--json-schema", json.dumps(schema, ensure_ascii=False)]
     return args

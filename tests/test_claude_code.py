@@ -40,10 +40,17 @@ def test_structured_output_becomes_text_block():
 
 def test_web_fetch_maps_to_webfetch_only():
     run, calls = fake(ok({"a": 1}))
-    create(cc.ClaudeCodeClient(run), output_config={"format": {"schema": SCHEMA}}, tools=[detail.WEB_FETCH])
+    create(cc.ClaudeCodeClient(run), output_config={"format": {"schema": SCHEMA}}, tools=[detail.fetch_tool("https://openai.com/news/x")])
     args = calls[0][0]
     assert args[args.index("--tools") + 1] == "WebFetch"
-    assert args[args.index("--allowedTools") + 1] == "WebFetch"
+    assert args[args.index("--allowedTools") + 1] == "WebFetch(domain:openai.com),WebFetch(domain:www.openai.com)"   # 원문 호스트만
+    assert args[args.index("--setting-sources") + 1] == ""                                                         # 개인 설정의 전체 허용을 안 읽음
+
+
+def test_webfetch_rules_reject_odd_domains():
+    assert cc.webfetch_rules([detail.WEB_FETCH]) == "WebFetch"
+    with pytest.raises(cc.ClaudeCodeError):
+        cc.webfetch_rules([{"allowed_domains": ["evil.com),Bash(*"]}])
 
 
 @pytest.mark.parametrize("stdout", [

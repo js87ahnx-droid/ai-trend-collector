@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from urllib.parse import urlparse
 import logging
 from concurrent.futures import ThreadPoolExecutor
 
@@ -11,6 +12,13 @@ log = logging.getLogger("collector")
 
 WORKERS = 4
 WEB_FETCH = {"type": "web_fetch_20260209", "name": "web_fetch", "max_uses": 2, "max_content_tokens": 5000}
+
+
+def fetch_tool(url: str) -> dict:
+    """원문 호스트(와 www를 붙이거나 뗀 주소)만 열 수 있는 web fetch 도구 — 글 속 문장이 다른 사이트를 열게 꾀어도 막힌다(2026-12-14 보안 점검)."""
+    host = (urlparse(url).hostname or "").lower()
+    alt = host[4:] if host.startswith("www.") else "www." + host
+    return WEB_FETCH | {"allowed_domains": [host, alt]}
 MAX_CONTINUE = 3
 
 STYLE = """문체:
@@ -109,7 +117,7 @@ def write(item: dict, client) -> dict:
     prompt = classify.GUARD + "\n" + PROMPT.format(style=STYLE, title=json.dumps(item["title"], ensure_ascii=False), headline=item["headline"], cat=item["cat"],
                            url=item["url"], body=json.dumps((item.get("body") or item.get("excerpt") or "(없음)")[:3000], ensure_ascii=False))
     messages = [{"role": "user", "content": prompt}]
-    tools = {} if item.get("source") == "threads" else {"tools": [WEB_FETCH]}   # 스레드 글은 페이지를 열지 않는다
+    tools = {} if item.get("source") == "threads" else {"tools": [fetch_tool(item["url"])]}   # 스레드 글은 페이지를 열지 않는다
     for _ in range(MAX_CONTINUE):
         resp = client.beta.messages.create(
             model=classify.MODEL,

@@ -75,7 +75,7 @@ def test_detail_uses_collected_text_for_threads():
     base = {"title": "t", "headline": "h", "cat": "tip", "url": "https://x", "excerpt": "e"}
     detail.write(base | {"source": "threads"}, client)
     detail.write(base | {"source": "nl"}, client)
-    assert "tools" not in client.calls[0] and client.calls[1]["tools"] == [detail.WEB_FETCH]
+    assert "tools" not in client.calls[0] and client.calls[1]["tools"] == [detail.fetch_tool("https://x")]
 
 
 def test_feed_without_timezone_uses_feed_tz():
