@@ -45,7 +45,7 @@ SCHEMA = {
 
 def rewrite_one(item: dict, client) -> dict:
     src = {k: item.get(k) for k in ("title", "cat", "headline", "tag", "why", "score", "comments")} | {"detail": item["detail"]}
-    data = classify.ask(client, PROMPT.format(style=detail.STYLE, item=json.dumps(src, ensure_ascii=False)), SCHEMA, 6000)
+    data = classify.ask(client, classify.GUARD + "\n" + PROMPT.format(style=detail.STYLE, item=json.dumps(src, ensure_ascii=False)), SCHEMA, 6000)
     new_detail = store.clean_detail(data)
     headline = (data.get("headline") or "").strip()[:60]
     if not new_detail or not headline:
