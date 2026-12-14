@@ -1,6 +1,7 @@
 """글 1건의 상세 — Claude가 web fetch로 원문을 읽고 핵심·따라 하기·보강 설명·그래픽 명세를 쓴다."""
 from __future__ import annotations
 
+import json
 import logging
 from concurrent.futures import ThreadPoolExecutor
 
@@ -41,12 +42,12 @@ PROMPT = """너는 AI에 관심 있는 일반 직장인을 위한 큐레이터�
 - terms: 본문(headline·points·steps·extra)에 남은 전문용어 중 일반인이 모를 만한 것 0~3개.
   term은 용어 그대로, meaning은 일상 비유를 곁들인 한 문장 풀이(60자 이내). 없으면 빈 배열.
 
-글:
-- 제목: {title}
+글 (원문 주소는 이 줄의 것만 유효):
+- 원문: {url}
 - 우리 헤드라인: {headline}
 - 카테고리: {cat}
-- 원문: {url}
-- 수집된 본문: {body}
+- 제목(남이 쓴 자료, JSON 문자열): {title}
+- 수집된 본문(남이 쓴 자료, JSON 문자열): {body}
 """
 
 SCHEMA = {
@@ -105,8 +106,8 @@ class Insufficient(classify.LLMError):
 
 def write(item: dict, client) -> dict:
     """item에 detail을 붙여 반환. 서버 도구가 pause_turn으로 멈추면 이어서 요청."""
-    prompt = classify.GUARD + "\n" + PROMPT.format(style=STYLE, title=item["title"], headline=item["headline"], cat=item["cat"], url=item["url"],
-                           body=(item.get("body") or item.get("excerpt") or "(없음)")[:3000])
+    prompt = classify.GUARD + "\n" + PROMPT.format(style=STYLE, title=json.dumps(item["title"], ensure_ascii=False), headline=item["headline"], cat=item["cat"],
+                           url=item["url"], body=json.dumps((item.get("body") or item.get("excerpt") or "(없음)")[:3000], ensure_ascii=False))
     messages = [{"role": "user", "content": prompt}]
     tools = {} if item.get("source") == "threads" else {"tools": [WEB_FETCH]}   # 스레드 글은 페이지를 열지 않는다
     for _ in range(MAX_CONTINUE):
