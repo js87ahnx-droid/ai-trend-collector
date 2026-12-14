@@ -72,10 +72,10 @@ class Client:
 def test_detail_uses_collected_text_for_threads():
     text = '{"insufficient": false, "headline": "h", "points": ["a", "b", "c"], "steps": [], "extra": "", "figure": {"type": "none"}, "terms": []}'
     client = Client(*[NS(stop_reason="end_turn", content=[NS(type="text", text=text)]) for _ in range(2)])
-    base = {"title": "t", "headline": "h", "cat": "tip", "url": "https://x", "excerpt": "e"}
+    base = {"title": "t", "headline": "h", "cat": "tip", "url": "https://x.com/p", "excerpt": "e"}
     detail.write(base | {"source": "threads"}, client)
     detail.write(base | {"source": "nl"}, client)
-    assert "tools" not in client.calls[0] and client.calls[1]["tools"] == [detail.fetch_tool("https://x")]
+    assert "tools" not in client.calls[0] and client.calls[1]["tools"] == [detail.fetch_tool("https://x.com/p")]
 
 
 def test_feed_without_timezone_uses_feed_tz():

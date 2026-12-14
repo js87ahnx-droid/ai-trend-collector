@@ -27,10 +27,10 @@ DOMAIN_RE = re.compile(r"^[a-z0-9-]+(\.[a-z0-9-]+)+$")
 
 
 def webfetch_rules(tools) -> str:
-    """API 도구의 allowed_domains → Claude Code 권한 규칙 `WebFetch(domain:호스트)`. 도메인이 없으면 제한 없는 WebFetch."""
+    """API 도구의 allowed_domains → Claude Code 권한 규칙 `WebFetch(domain:호스트)`. 도메인이 없거나 모양이 이상하면 오류."""
     domains = [d for t in tools or [] for d in t.get("allowed_domains") or []]
-    if not domains:
-        return "WebFetch"
+    if not domains:   # 기본은 거부 — 제한 없는 WebFetch는 만들지 않는다
+        raise ClaudeCodeError("web fetch 도구에 allowed_domains가 없음 — detail.fetch_tool(url)로 만들 것")
     bad = [d for d in domains if not DOMAIN_RE.match(d)]
     if bad:
         raise ClaudeCodeError(f"열 수 없는 도메인 모양: {bad[:3]}")

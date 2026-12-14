@@ -48,7 +48,10 @@ def test_web_fetch_maps_to_webfetch_only():
 
 
 def test_webfetch_rules_reject_odd_domains():
-    assert cc.webfetch_rules([detail.WEB_FETCH]) == "WebFetch"
+    with pytest.raises(cc.ClaudeCodeError):
+        cc.webfetch_rules([detail.WEB_FETCH])          # 허용 도메인이 없으면 기본 거부
+    assert detail.fetch_tool("https://한겨레.kr/a")["allowed_domains"][0] == "xn--h89at9srwx.kr"
+    assert detail.fetch_tool("https://localhost/a") is None
     with pytest.raises(cc.ClaudeCodeError):
         cc.webfetch_rules([{"allowed_domains": ["evil.com),Bash(*"]}])
 
