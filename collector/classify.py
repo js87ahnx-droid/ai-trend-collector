@@ -52,6 +52,7 @@ skip=true (cat="none"):
 - 활용 포인트도 없고 세계적 화제도 아닌 단순 뉴스: 투자·인수·소송·주가·인사·정책 동향·일반 업계 소식
 - 같은 소식을 다룬 글이 목록에 여럿이면 score가 가장 높은 하나만 남기고(없으면 먼저 나온 글) 나머지
 - 아래 '저장된 글'과 같은 소식 (단, 더 나은 방법·새 버전이면 skip 대신 replaces)
+  저장된 글에 '일부 공개' 표시가 있으면 원문을 다 못 읽은 글이다. 같은 소식의 새 글이 오면 skip하지 말고 replaces에 그 id를 적는다.
 
 skip=false이면:
 - headline: 한국어 45자 이내. 원제목 번역이 아니라 독자가 얻을 것을 한 줄로, 비전문가도 바로 이해할 말로.
@@ -163,7 +164,8 @@ def classify(cands: list[dict], client, stored: list[dict] = ()) -> tuple[list[d
         return [], []
     live = [s for s in stored if not s.get("superseded_by")][-MAX_STORED:]
     stored_ids = {s["id"] for s in live}
-    stored_txt = "\n".join(f"{s['id']} | {s['cat']} | {s['headline']}" for s in live) or "(없음)"
+    partial_ids = {s["id"] for s in live if (s.get("detail") or {}).get("seen")}
+    stored_txt = "\n".join(f"{s['id']} | {s['cat']} | {s['headline']}" + (" | 일부 공개" if s["id"] in partial_ids else "") for s in live) or "(없음)"
     lines = [
         json.dumps({k: c.get(k) for k in ("id", "title", "source", "score", "comments")}
                    | {"excerpt": (c.get("excerpt") or "")[:300]}, ensure_ascii=False)
@@ -192,5 +194,6 @@ def classify(cands: list[dict], client, stored: list[dict] = ()) -> tuple[list[d
             "pick": max(0, min(10, int(r.get("pick") or 0))),
             "buzz": r.get("buzz") is True,
             "replaces": rep if rep in stored_ids else None,
+            "replaces_partial": rep in partial_ids,
         })
     return sorted(out, key=lambda c: -c["pick"]), skipped   # 안정 정렬 — 같은 점수는 입력 우선순위 유지

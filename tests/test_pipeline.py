@@ -139,29 +139,70 @@ def test_detail_unsafe_reported_separately():
     assert not {"unsafe", "access"} & set(ok[0]["detail"]) and ok[0]["detail"]["extra"] == ""
 
 
-@pytest.mark.parametrize("access", ["partial", "title"])
-def test_blocked_page_still_provided(tmp_path, access):
-    """원문이 막혀도 버리지 않는다. 안내가 앞에 붙고, 핵심이 비어도 헤드라인으로 채우고, 기존 글을 대체하지 않는다."""
+class Newer:
+    @staticmethod
+    def fetch(ctx):
+        return [r("hn-20", "Better Claude agent memory approach")]
+
+
+def blocked(access="partial", **kw):
+    return msg(DETAIL | {"unsafe": False, "access": access, "headline": "", "extra": "덧붙임",
+                         "seen": {"title": "더 나은 기억 방식", "summary": "요약", "body": "본문"}} | kw)
+
+
+def run_newer(tmp_path, reply, replaces="hn-10", hours=1):
+    main.run(NOW + timedelta(hours=hours), tmp_path, FakeClient(label_all(replaces=replaces), lambda kw: reply), sources=[("hn", Newer)])
+    return {i["id"]: i for i in store.load_items(tmp_path / "items.json")}
+
+
+@pytest.mark.parametrize("access,body", [("partial", "본문"), ("title", "")])
+def test_blocked_page_still_provided(tmp_path, access, body):
+    """원문이 막혀도 버리지 않고 칸별로 남긴다. 핵심·그림은 비우고, 온전한 기존 글을 대체하지 않는다."""
     main.run(NOW, tmp_path, FakeClient(label_all()), sources=[("hn", Good)])
-
-    class Newer:
-        @staticmethod
-        def fetch(ctx):
-            return [r("hn-20", "Better Claude agent memory approach")]
-
-    thin = msg(DETAIL | {"unsafe": False, "access": access, "points": [], "steps": [], "extra": "덧붙임", "headline": ""})
-    main.run(NOW + timedelta(hours=1), tmp_path, FakeClient(label_all(replaces="hn-10"), lambda kw: thin), sources=[("hn", Newer)])
-    items = {i["id"]: i for i in store.load_items(tmp_path / "items.json")}
-    assert items["hn-20"]["detail"]["points"] == ["hn-20 헤드라인"]
-    assert items["hn-20"]["detail"]["extra"] == detail.NOTICE[access] + " 덧붙임"
+    items = run_newer(tmp_path, blocked(access))
+    d = items["hn-20"]["detail"]
+    assert d["seen"] == {"title": "더 나은 기억 방식", "summary": "요약", "body": body}
+    assert d["points"] == [] and d["figure"] is None and d["extra"] == "덧붙임" and "access" not in d
     assert "replaces" not in items["hn-20"] and "superseded_by" not in items["hn-10"]
+    assert "seen" not in items["hn-10"]["detail"]
+
+
+@pytest.mark.parametrize("seen", [None, "문자열", [], {}, {"title": None, "summary": 3, "body": ["x"]}])
+def test_blocked_page_with_broken_seen_is_saved_with_headline(tmp_path, seen):
+    items = run_newer(tmp_path, blocked(seen=seen, points=[]), replaces="")
+    assert items["hn-20"]["detail"]["seen"] == {"title": "hn-20 헤드라인", "summary": "", "body": ""}
+
+
+def test_korean_title_is_kept_as_is():
+    item = r("gn-1", "클로드로 회의록 정리", source="gn") | {"headline": "h", "cat": "tip"}
+    out = detail.write(item, FakeClient(detail_fn=lambda kw: blocked()))
+    assert out["detail"]["seen"]["title"] == "클로드로 회의록 정리"
+
+
+def test_full_story_replaces_partial_one(tmp_path):
+    """일부만 본 글이 먼저 저장돼도 같은 소식의 다른 글이 대체할 수 있다 — 새 글도 막혔으면 이때만 대체를 허용."""
+    for reply in (msg(DETAIL), blocked()):
+        path = tmp_path / str(id(reply))
+        main.run(NOW, path, FakeClient(label_all(), lambda kw: blocked()), sources=[("hn", Good)])
+        client = FakeClient(label_all(replaces="hn-10"), lambda kw: reply)
+        main.run(NOW + timedelta(hours=1), path, client, sources=[("hn", Newer)])
+        items = {i["id"]: i for i in store.load_items(path / "items.json")}
+        assert items["hn-10"]["superseded_by"] == "hn-20" and "replaces_partial" not in items["hn-20"]
+        assert "hn-10 | tip | hn-10 헤드라인 | 일부 공개" in client.classify_calls()[0]["messages"][0]["content"]
+
+
+def test_prompt_says_whether_feed_text_is_intro_or_body():
+    for excerpt, kind in (("짧은 소개", "소개글"), ("본문 " * 300, "글 본문")):
+        client = FakeClient()
+        detail.write(r("hn-1", "t", excerpt=excerpt) | {"headline": "h", "cat": "tip"}, client)
+        assert f"수집된 본문({kind}" in client.calls[0]["messages"][0]["content"]
 
 
 def test_threads_post_is_never_marked_blocked(monkeypatch):
     monkeypatch.setattr(preview, "read", lambda url: pytest.fail("스레드 글은 열지 않는다"))
     data = DETAIL | {"unsafe": False, "access": "partial"}
     item = r("threads-1", "t", source="threads") | {"headline": "h", "cat": "tip"}
-    assert detail.settle(item, dict(data))["detail"]["extra"] == ""
+    assert "seen" not in detail.settle(item, dict(data))["detail"]
     client = SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(create=lambda **kw: msg(data))))
     assert detail.write(item, client)["detail"]["points"]
 

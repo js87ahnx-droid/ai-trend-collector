@@ -96,10 +96,18 @@ def clean_detail(d) -> dict | None:
         return None
     points = [p for p in (_short(x, 200) for x in d.get("points") or []) if p][:3]
     steps = [s for s in (_short(x, 320) for x in d.get("steps") or []) if s][:6]
-    if not points:   # 원문이 막힌 글은 1개일 수 있다
+    seen = clean_seen(d.get("seen"))
+    if not points and not seen:
         return None
-    return {"points": points, "steps": steps, "extra": _short(d.get("extra"), 900) or "",
+    return ({"seen": seen} if seen else {}) | {"points": points, "steps": steps, "extra": _short(d.get("extra"), 900) or "",
             "figure": clean_figure(d.get("figure")), "terms": clean_terms(d.get("terms"))}
+
+
+def clean_seen(seen) -> dict | None:
+    """원문이 막힌 글에서 확인한 내용 — 제목은 꼭 있어야 하고, 확인 못 한 칸은 빈 문자열."""
+    if not isinstance(seen, dict) or not _short(seen.get("title"), 120):
+        return None
+    return {k: _short(seen.get(k), n) or "" for k, n in (("title", 120), ("summary", 400), ("body", 500))}
 
 
 def clean_terms(terms) -> list[dict]:

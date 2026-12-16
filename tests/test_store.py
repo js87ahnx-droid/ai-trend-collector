@@ -123,3 +123,10 @@ def test_terms_cleaned():
     assert len(d["terms"]) == 3 and d["terms"][0]["term"] == "MCP"
     assert len(d["terms"][1]["term"]) == 20 and len(d["terms"][1]["meaning"]) == 80
     assert store.clean_detail(DETAIL)["terms"] == []
+
+
+def test_seen_lengths_capped_and_points_optional():
+    d = store.clean_detail({"points": [], "seen": {"title": "가" * 200, "summary": "나" * 900, "body": "다" * 900}})
+    assert [len(d["seen"][k]) for k in ("title", "summary", "body")] == [120, 400, 500]
+    assert store.clean_detail({"points": [], "seen": {"title": " ", "summary": "요약"}}) is None
+    assert "seen" not in store.clean_detail({"points": ["하나"], "seen": None})
