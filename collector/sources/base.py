@@ -20,7 +20,7 @@ class Context:
     notes: dict = field(default_factory=dict)   # 소스가 남기는 부분 실패 메모 (status에 기록)
 
 
-def raw(*, id, title, url, source, score=None, comments=None, excerpt="", published_at=None) -> dict:
+def raw(*, id, title, url, source, score=None, comments=None, excerpt="", body="", published_at=None) -> dict:
     return {
         "id": id,
         "title": clean(title),
@@ -30,12 +30,12 @@ def raw(*, id, title, url, source, score=None, comments=None, excerpt="", publis
         "comments": comments,
         "origin": urlparse(url).hostname.removeprefix("www.") if url else None,
         "excerpt": clean(excerpt)[:300],
-        "body": clean(excerpt)[:3000],   # 상세 작성 때 원문을 못 읽으면 쓰는 대체 본문 (저장하지 않음)
+        "body": max(clean(body), clean(excerpt), key=len)[:3000],   # 상세 작성 때 원문을 못 읽으면 쓰는 대체 본문 (저장하지 않음)
         "published_at": published_at,
     }
 
 
-TAG = re.compile(r"<[^>]+>")
+TAG = re.compile(r"<(script|style)\b.*?</\1\s*>|<[^>]+>", re.S | re.I)
 
 
 def clean(s: str | None) -> str:

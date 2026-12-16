@@ -58,3 +58,12 @@ def test_all_feeds_failing_raises(monkeypatch):
     monkeypatch.setattr(http, "get_text", lambda url, **kw: (_ for _ in ()).throw(http.FetchError("down")))
     with pytest.raises(http.FetchError):
         feeds.fetch(Context(now=NOW))
+
+
+def test_body_uses_public_content_but_excerpt_stays_short():
+    tpl = ('<rss xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><item><title>t</title><link>https://x.dev/a</link>'
+           '<description>%s</description><content:encoded><![CDATA[<style>p{}</style><p>%s</p>]]></content:encoded></item></channel></rss>')
+    r = feeds.to_raw(feeds.parse(tpl % ("짧은 소개", "공개 본문 " * 600))[0], POD)
+    assert r["excerpt"] == "짧은 소개" and r["body"].startswith("공개 본문") and len(r["body"]) == 3000
+    r = feeds.to_raw(feeds.parse(tpl % ("충분히 긴 소개 글", "더"))[0], POD)
+    assert r["body"] == "충분히 긴 소개 글"
