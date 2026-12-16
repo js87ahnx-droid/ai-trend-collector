@@ -60,6 +60,11 @@ nav .n{font-size:12px;opacity:.7;margin-left:4px}
 .rw{display:flex;align-items:stretch;border-top:1px solid var(--line)}
 .sec h2+.rw{border-top:0}
 .rw .row{flex:1;min-width:0;border-top:0;padding-right:4px}
+.part{display:inline-block;font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-right:6px;vertical-align:1px;white-space:nowrap}
+.seen{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:0;padding:4px 14px}
+.seen div{padding:9px 0;border-top:1px solid var(--line)}.seen div:first-child{border-top:0}
+.seen dt{font-size:12px;font-weight:700;color:var(--accent)}.seen dd{margin:2px 0 0;overflow-wrap:anywhere}
+.seen+p{font-size:13px;color:var(--muted);margin:8px 2px 0}
 .star{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;width:44px;flex:none;font-size:19px;line-height:1;color:var(--faint)}
 .star:hover{color:var(--text);background:var(--hover)}
 .star[aria-pressed="true"]{color:#e8a400}
@@ -152,6 +157,8 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "
 const num = s => esc(s).replace(/\d[\d,.]*/g, d => `<span class="mono">${d}</span>`);
 const rich = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");   // 단계 속 `명령어`만 코드로
 const safeUrl = u => /^https:\/\//i.test(u || "") ? u : null;
+const seenOf = it => isObj(it.detail) && isObj(it.detail.seen) && it.detail.seen.title ? it.detail.seen : null;
+const part = it => seenOf(it) ? '<span class="part">일부 공개</span>' : "";
 const itemHref = id => `#/item/${encodeURIComponent(id)}`;
 const savedRel = id => { for (const e of Object.values(saved)) if (isObj(e.rel) && isObj(e.rel[id])) return e.rel[id]; };
 const byId = id => state.items.find(i => i.id === id) || saved[id]?.item || savedRel(id);
@@ -228,7 +235,7 @@ function row(it) {
       (to ? `<span class="to">→ ${esc(to.headline)}</span>` : "") + `</div></a>${star(it.id)}</div>`;
   }
   const meta = [it.tag, SRC[it.source] || it.source].filter(Boolean).map(esc).join(" · ");
-  return `<div class="rw"><a class="row" href="${itemHref(it.id)}"><div class="h">${isNew(it) ? '<span class="newdot" title="새로 들어옴"></span>' : ""}${hot(it)}${esc(it.headline)}</div><span class="m">${meta}</span></a>${star(it.id)}</div>`;
+  return `<div class="rw"><a class="row" href="${itemHref(it.id)}"><div class="h">${isNew(it) ? '<span class="newdot" title="새로 들어옴"></span>' : ""}${hot(it)}${part(it)}${esc(it.headline)}</div><span class="m">${meta}</span></a>${star(it.id)}</div>`;
 }
 
 function renderNav() {
@@ -246,9 +253,9 @@ function renderPicks() {
   if (!picks.length) return "";
   const [a, ...rest] = picks;
   return `<a class="hero" href="${itemHref(a.id)}"><div class="k">오늘 먼저 볼 것 · ${esc(CAT[a.cat])}${a.buzz === true ? ` · ${HOT}` : ""}</div>` +
-    `<div class="h">${esc(a.headline)}</div>${a.why ? `<div class="w">${esc(a.why)}</div>` : ""}</a>` +
+    `<div class="h">${part(a)}${esc(a.headline)}</div>${a.why ? `<div class="w">${esc(a.why)}</div>` : ""}</a>` +
     (rest.length ? `<div class="subs">${rest.map((it, i) => `<a href="${itemHref(it.id)}"><span class="no mono">${i + 2}</span>` +
-      `<span class="h">${hot(it)}${esc(it.headline)}</span><span class="c">${esc(CAT[it.cat])}</span></a>`).join("")}</div>` : `<div class="subs"></div>`);
+      `<span class="h">${hot(it)}${part(it)}${esc(it.headline)}</span><span class="c">${esc(CAT[it.cat])}</span></a>`).join("")}</div>` : `<div class="subs"></div>`);
 }
 
 function section(name, list, showCount) {
@@ -296,6 +303,12 @@ function figure(f) {
   return `<section class="blk"><h3>그림으로 보기</h3><div class="fig">${title}${body}</div></section>`;
 }
 
+// 원문이 막힌 글: 확인한 데까지를 제목·요약·보이는 본문 칸으로 (확인 못 한 칸은 뺌)
+function seenBlock(s) {
+  const rows = [["제목", s.title], ["요약", s.summary], ["보이는 본문", s.body]].filter(r => r[1]);
+  return `<section class="blk"><h3>공개된 부분만 정리했어요</h3><dl class="seen">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl><p>나머지는 원문에서 볼 수 있어요.</p></section>`;
+}
+
 function terms(list) {
   const ok = (list || []).filter(x => x && x.term && x.meaning);
   return ok.length ? `<section class="blk"><h3>모르는 말 풀이</h3><dl class="terms">${ok.map(x => `<dt>${esc(x.term)}</dt><dd>${esc(x.meaning)}</dd>`).join("")}</dl></section>` : "";
@@ -305,17 +318,18 @@ function renderDetail(id) {
   const it = byId(id);
   if (!it) return `<a class="back" href="#/">← 목록으로</a><div class="empty" style="margin-top:16px">이 글은 보관 기간이 지나 삭제됐어요.</div>`;
   const d = it.detail || {points: []};
+  const seen = seenOf(it);
   const url = safeUrl(it.url);
   const to = it.superseded_by && byId(it.superseded_by);
   const was = it.replaces && byId(it.replaces);
   const meta = [it.tag, SRC[it.source] || it.source].filter(Boolean).map(esc).join(" · ");
   return `<div class="dtop"><a class="back" href="#/">← 목록으로</a>${star(it.id, true)}</div>
-<div class="dk">${esc(CAT[it.cat])}${it.buzz === true ? ` · ${HOT}` : ""}</div>
+<div class="dk">${esc(CAT[it.cat])}${it.buzz === true ? ` · ${HOT}` : ""} ${part(it)}</div>
 <h2 class="dh">${it.superseded_by ? `<s>${esc(it.headline)}</s>` : esc(it.headline)}</h2>
 <div class="dm">${meta} · ${num(ago(it.collected_at))} 수집</div>
-<div class="orig">원래 제목: ${esc(it.title)}</div>
+${seen && seen.title === it.title ? "" : `<div class="orig">원래 제목: ${esc(it.title)}</div>`}
 ${it.superseded_by ? `<div class="notice">더 나은 내용으로 대체됐어요${to ? ` → <a href="${itemHref(to.id)}">${esc(to.headline)}</a>` : ""}</div>` : ""}
-<section class="blk"><h3>한 줄로 말하면</h3><ul class="sum">${d.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></section>
+${seen ? seenBlock(seen) : `<section class="blk"><h3>한 줄로 말하면</h3><ul class="sum">${d.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></section>`}
 ${figure(d.figure)}
 ${d.steps?.length ? `<section class="blk"><h3>${it.cat === "voice" ? "나에게 적용하면" : "따라 해보기"}</h3><ol class="steps">${d.steps.map(s => `<li>${rich(s)}</li>`).join("")}</ol></section>` : ""}
 ${d.extra ? `<section class="blk"><h3>알아두면 좋은 점</h3><div class="extra">${esc(d.extra)}</div></section>` : ""}
