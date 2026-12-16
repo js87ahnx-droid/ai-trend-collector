@@ -5234,6 +5234,501 @@
    "origin": "producthunt.com",
    "why": "면허 물리치료사가 검수한 짧은 운동을 따라 할 수 있어요.",
    "pick": 4
+  },
+  {
+   "id": "hn-50921547",
+   "title": "Gemini Titanium",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "source": "hn",
+   "cat": "tool",
+   "headline": "구글 보안 전용 AI 티타늄 공개, 검증된 파트너만 사용",
+   "tag": "보안 AI",
+   "detail": {
+    "points": [
+     "Gemini Titanium은 사이버 방어에 특화된 구글의 최상위 보안 AI 모델입니다.",
+     "취약점 발견, 패치, 보안 운영 등 일곱 가지 보안 업무에서 높은 성능을 냈다고 합니다.",
+     "오남용 위험 때문에 별도 심사를 통과한 Fairwind Beacon 파트너만 쓸 수 있습니다."
+    ],
+    "steps": [
+     "우리 조직이 핵심 기반시설 운영사, 동맹국 정부, 공인 보안 연구자에 해당하는지 확인하세요.",
+     "해당한다면 Google Cloud 담당 팀에 Fairwind Beacon 등급 신청을 문의하세요.",
+     "추가 심사와 보안 통제 기준을 통과하면 API나 CodeMender로 쓸 수 있습니다.",
+     "비용은 입력 100만 토큰당 6달러, 출력 100만 토큰당 30달러로 미리 계산해 두세요.",
+     "해당하지 않는다면 다른 기업에도 점차 확대된다니 공지를 지켜보세요."
+    ],
+    "extra": "성능 수치는 구글이 밝힌 자체 발표 기준이라 독립 검증은 별도로 필요합니다. 공격 능력도 갖춘 모델이라 일반 공개 없이 제한적으로 제공됩니다.",
+    "figure": {
+     "type": "bars",
+     "title": "구글이 밝힌 주요 성능 수치",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "리버스 엔지니어링 성공률",
+       "value": 99.2
+      },
+      {
+       "label": "취약점 발견(SEC-Bench Pro)",
+       "value": 92.2
+      },
+      {
+       "label": "보안 경보 정확도",
+       "value": 85.2
+      },
+      {
+       "label": "익스플로잇 성공률",
+       "value": 63.5
+      }
+     ]
+    },
+    "terms": [
+     {
+      "term": "취약점",
+      "meaning": "건물로 치면 잠금장치가 허술한 문처럼, 해킹에 뚫릴 수 있는 소프트웨어의 약점입니다."
+     },
+     {
+      "term": "제로데이",
+      "meaning": "개발사가 아직 모르는 약점으로, 막을 준비 시간이 하루도 없는 보안 구멍입니다."
+     },
+     {
+      "term": "토큰",
+      "meaning": "AI가 글을 처리하는 단위로, 사용료를 매기는 기준입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-16T22:45:33Z",
+   "score": 597,
+   "comments": 287,
+   "origin": "blog.google",
+   "why": "클로드 미소스까지 앞섰다는 구글의 보안 AI예요. 일반인은 못 쓰지만 화제예요.",
+   "pick": 7,
+   "buzz": true
+  },
+  {
+   "id": "hn-50920909",
+   "title": "Opensky – Open-source alternative to OpenAI Skydive",
+   "url": "https://github.com/saadkamal/opensky",
+   "source": "hn",
+   "cat": "tool",
+   "headline": "말로 컴퓨터를 조작하는 무료 AI, 인터넷 없이도 가능",
+   "tag": "오픈소스",
+   "detail": {
+    "points": [
+     "Opensky는 음성이나 글로 PC를 조작하는 무료 오픈소스 AI 도구입니다.",
+     "macOS, Windows, Linux에서 쓰고 MIT 라이선스라 자유롭게 쓸 수 있습니다.",
+     "Ollama와 Whisper를 연결하면 인터넷 없이 내 PC에서만 돌릴 수도 있습니다."
+    ],
+    "steps": [
+     "저장소의 릴리스(v0.8.0)에서 내 운영체제용 설치 파일을 내려받아 설치합니다.",
+     "처음 실행하면 쓸 AI 모델(ChatGPT, Gemini 등)을 고릅니다.",
+     "접근성, 화면 녹화, 마이크 권한을 허용합니다.",
+     "음성 모드나 텍스트 모드를 고르고 `Ctrl + Space`(맥은 `Cmd + Space`)로 호출합니다.",
+     "`open downloads`, `scroll down`, `screenshot` 같은 명령을 말하거나 입력해 봅니다.",
+     "인터넷 없이 쓰려면 Ollama를 깔고 `ollama pull qwen3-vl:2b-instruct`로 모델을 받은 뒤 Whisper를 추가합니다."
+    ],
+    "extra": "소스에서 직접 빌드하려면 Node.js 24 이상이 필요합니다. 화면 녹화와 접근성 권한을 주는 도구라서, 출처가 공식 저장소인지 꼭 확인하고 설치하세요. 로컬 모델은 응답에 1초 남짓 걸립니다.",
+    "figure": {
+     "type": "bars",
+     "title": "로컬 모델 응답 속도",
+     "unit": "초",
+     "bars": [
+      {
+       "label": "Qwen3-VL 2B",
+       "value": 1.14
+      },
+      {
+       "label": "MiniCPM Live",
+       "value": 1.31
+      }
+     ]
+    },
+    "terms": [
+     {
+      "term": "Ollama",
+      "meaning": "AI 모델을 내 컴퓨터에서 돌려 주는 프로그램이에요. 집에 작은 AI 서버를 두는 셈이에요."
+     },
+     {
+      "term": "Whisper",
+      "meaning": "말소리를 글자로 바꿔 주는 음성 인식 도구예요."
+     },
+     {
+      "term": "오픈소스",
+      "meaning": "설계도가 공개돼 누구나 보고 고쳐 쓸 수 있는 소프트웨어예요."
+     }
+    ]
+   },
+   "collected_at": "2026-12-16T22:45:33Z",
+   "score": 374,
+   "comments": 101,
+   "origin": "github.com",
+   "why": "오픈AI Skydive 같은 기능을 무료로, 내 PC 안에서 쓸 수 있어요.",
+   "pick": 7,
+   "buzz": true
+  },
+  {
+   "id": "hn-50921804",
+   "title": "AI undermines decades of research on effective problem solving",
+   "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
+   "source": "hn",
+   "cat": "voice",
+   "headline": "AI는 '무엇이 문제인지 찾는 일'에 약하다는 주장",
+   "tag": "에세이",
+   "detail": {
+    "points": [
+     "문제 해결에서 가장 어려운 일은 풀 문제를 제대로 찾는 것이라는 연구가 오래 쌓여 있어요.",
+     "지금의 AI는 정해진 문제를 대신 풀어 주는 자동화에 맞춰 만들어졌어요.",
+     "글쓴이는 맡기는 AI보다 함께 탐색하는 협업형 AI가 필요하다고 봅니다."
+    ],
+    "steps": [
+     "AI에 일을 맡기기 전에, 해결하려는 문제가 맞는지 먼저 스스로 따져 보세요.",
+     "처음부터 답을 요구하지 말고, AI와 문제를 여러 방식으로 다시 표현해 보세요.",
+     "이상한 현상이나 예외를 발견하면, 바로 답을 구하기보다 왜 그런지 AI와 넓게 탐색하세요.",
+     "한 번에 완성본을 맡기지 말고 작은 단계로 나눠 결과를 보며 목표를 고치세요.",
+     "최종 판단과 문제 정의는 사람이 쥐고, AI는 탐색 파트너로 쓰세요."
+    ],
+    "extra": "이 글은 연구 소개와 함께 글쓴이의 의견을 담은 칼럼입니다. 'AI가 문제 찾기를 못 한다'는 주장은 글쓴이의 해석이며, 모든 AI 도구에 똑같이 적용된다고 단정하기는 어렵습니다.",
+    "figure": {
+     "type": "compare",
+     "title": "AI를 쓰는 두 가지 방식",
+     "before": "문제를 정해 AI에 넘기고 결과만 받는다(맡기기)",
+     "after": "AI와 문제를 함께 탐색하며 목표를 고쳐 간다(협업)",
+     "before_label": "맡기는 방식",
+     "after_label": "협업 방식"
+    },
+    "terms": [
+     {
+      "term": "문제 찾기",
+      "meaning": "무엇을 풀지 정하는 일로, 요리 전에 무슨 요리를 할지 정하는 단계예요."
+     },
+     {
+      "term": "협업형 AI",
+      "meaning": "일을 통째로 넘기지 않고 함께 생각을 주고받는 동료 같은 AI예요."
+     }
+    ]
+   },
+   "collected_at": "2026-12-16T22:45:33Z",
+   "score": 305,
+   "comments": 122,
+   "origin": "fast.ai",
+   "why": "AI에 일을 맡길 때 문제부터 직접 정의해야 하는 이유를 알려 줘요.",
+   "pick": 7,
+   "buzz": true
+  },
+  {
+   "id": "hn-50925298",
+   "title": "Gemini Live 1 and Gemini Live Duplex 1",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+   "source": "hn",
+   "cat": "tool",
+   "headline": "구글, 끼어들기 가능한 음성 AI 두 종 공개",
+   "tag": "음성 AI",
+   "detail": {
+    "points": [
+     "Gemini Live Duplex 1은 듣고 말하고 보는 일을 동시에 하며, 서로 말을 끊을 수 있습니다.",
+     "Gemini Live 1은 70개 이상 언어와 2000개 이상 목소리를 지원하는 실서비스용 모델입니다.",
+     "두 모델 모두 Google AI Studio와 개발자용 API에서 바로 쓸 수 있습니다."
+    ],
+    "steps": [
+     "Google AI Studio에 접속해 두 모델을 직접 시험해 봅니다.",
+     "Duplex 1로 아이디어 토론이나 브레인스토밍 대화를 해 보고 끼어들기가 자연스러운지 확인합니다.",
+     "여러 나라 말이 필요한 음성 안내를 만든다면 Live 1로 언어별 품질을 비교합니다.",
+     "개발팀이 있다면 Live Interactions API와 LiveKit 같은 연동 도구 사용 여부를 검토하게 합니다.",
+     "휴대폰에서는 Gemini 앱에서 Live 1 기반 대화를 써 봅니다."
+    ],
+    "extra": "Duplex 1은 주로 영어에 맞춰져 있습니다. 호환성과 제공 범위는 기기와 구독에 따라 다르고, 18세 이상 이용 안내가 붙어 있습니다. AI 음성에는 SynthID 워터마크가 들어갑니다.",
+    "figure": {
+     "type": "compare",
+     "title": "두 모델의 쓰임새",
+     "before": "Live 1: 70개 이상 언어, 안정적인 대규모 음성 에이전트용",
+     "after": "Duplex 1: 동시에 듣고 말하는 자연스러운 토론·협업용",
+     "before_label": "Gemini Live 1",
+     "after_label": "Duplex 1"
+    },
+    "terms": [
+     {
+      "term": "풀 듀플렉스",
+      "meaning": "전화처럼 양쪽이 동시에 말하고 들을 수 있는 방식입니다."
+     },
+     {
+      "term": "API",
+      "meaning": "다른 프로그램이 이 AI를 불러다 쓰게 해 주는 연결 창구입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-16T22:45:33Z",
+   "score": 162,
+   "comments": 65,
+   "origin": "blog.google",
+   "why": "AI와 더 자연스럽게 말로 대화할 수 있는 새 모델이 나왔어요.",
+   "pick": 6
+  },
+  {
+   "id": "news-3234257a61",
+   "title": "The judgement bubble",
+   "url": "https://openai.com/index/the-judgement-bubble",
+   "source": "news",
+   "cat": "voice",
+   "headline": "초지능 AI 시대에도 사람의 판단이 필요한 이유",
+   "tag": "에세이",
+   "detail": {
+    "points": [
+     "조언을 받아 쓰는 데에도 비용이 들기 때문에 AI가 아무리 똑똑해도 모든 일을 맡길 수는 없어요.",
+     "'판단 버블'은 AI에게 묻는 비용이 이득보다 커서 내가 직접 판단하는 편이 나은 영역입니다.",
+     "버블의 크기는 일에 따라 다르며, 실시간 대응이 필요한 일일수록 버블이 유지돼요."
+    ],
+    "steps": [
+     "내 업무를 보고서·신고서처럼 미리 정리해 맡길 수 있는 일과 현장에서 바로 결정할 일로 나눠 보세요.",
+     "정리해 맡길 수 있는 일은 AI에게 넘기고, 설명하는 데 드는 수고가 줄었는지 확인하세요.",
+     "회의·협상·상담처럼 순간 판단이 필요한 일은 직접 하되, AI를 사전 준비용으로 쓰세요.",
+     "AI에게 지시를 설명하는 시간이 직접 하는 시간보다 길면, 그 일은 내가 하는 편이 낫습니다.",
+     "넓은 배경지식을 꾸준히 쌓으세요. 내 판단 영역을 더 빠르고 정확하게 만들어 줍니다."
+    ],
+    "extra": "OpenAI 글에서 두 저자가 편 경제학적 주장입니다. 실증 연구가 아니라 논리 전개 중심이니, 일의 성격에 따라 달라질 수 있다는 점을 감안해 읽으세요.",
+    "figure": {
+     "type": "compare",
+     "title": "판단 버블이 작은 일 vs 큰 일",
+     "before": "보고서, 세금 신고처럼 미리 정리해 맡길 수 있는 일",
+     "after": "법정 변론, 수업, 진료처럼 현장에서 즉시 판단할 일",
+     "before_label": "버블 작음",
+     "after_label": "버블 큼"
+    },
+    "terms": [
+     {
+      "term": "판단 버블",
+      "meaning": "AI 조언을 받는 수고가 이득보다 커서, 내가 직접 정하는 편이 나은 영역이에요."
+     },
+     {
+      "term": "초지능",
+      "meaning": "거의 모든 면에서 사람보다 훨씬 똑똑한 AI를 말해요."
+     }
+    ]
+   },
+   "collected_at": "2026-12-16T22:45:33Z",
+   "origin": "openai.com",
+   "why": "조언을 받아들이는 데 드는 비용으로 사람 판단의 역할을 설명해요.",
+   "pick": 4
+  },
+  {
+   "id": "hn-50923482",
+   "title": "Show HN: Media Search – Offline semantic search for Android (EmbeddingGemma 2)",
+   "url": "https://github.com/sohamw03/media-search",
+   "source": "hn",
+   "cat": "tool",
+   "headline": "인터넷 없이 폰 속 사진·영상·문서를 뜻으로 찾는 앱",
+   "tag": "오프라인",
+   "detail": {
+    "points": [
+     "Media Search는 폰 안의 사진·영상·오디오·문서를 인터넷 없이 문장으로 찾는 안드로이드 앱입니다.",
+     "검색과 분석은 모두 폰 안에서 처리되고, 약 462MB 모델(EmbeddingGemma 2)을 처음 한 번 내려받습니다.",
+     "'일몰이 보이는 해변' 같은 문장, 음성, 이미지 첨부, 카메라로 검색할 수 있습니다."
+    ],
+    "steps": [
+     "Android 12 이상 폰과 모델용 여유 공간 약 500MB를 준비합니다.",
+     "GitHub 저장소(sohamw03/media-search)에서 앱을 직접 빌드합니다. 명령은 `./gradlew :app:assembleRelease`입니다.",
+     "처음 실행하면 모델이 자동으로 내려받아지니, 와이파이에서 켭니다.",
+     "모든 파일 접근 권한을 허용하고, 검색 대상 폴더를 켭니다.",
+     "인덱싱 중에도 검색할 수 있으니 '영수증', '해변 일몰' 같은 문장으로 찾아봅니다."
+    ],
+    "extra": "빌드하려면 JDK 21과 Android SDK 37이 필요해서 개발자가 아니면 진입 장벽이 있습니다. 스캔 문서의 글자 인식(OCR)과 영상 속 음성 검색은 지원하지 않습니다. 모든 파일 접근 권한이 필요하니 설치 전에 확인하세요.",
+    "figure": {
+     "type": "flow",
+     "title": "검색이 이뤄지는 과정",
+     "steps": [
+      "파일 읽기",
+      "벡터로 변환",
+      "폰에 저장",
+      "문장으로 검색"
+     ]
+    },
+    "terms": [
+     {
+      "term": "EmbeddingGemma 2",
+      "meaning": "글과 사진의 뜻을 숫자 묶음으로 바꿔, 비슷한 것끼리 찾게 해 주는 AI 모델입니다."
+     },
+     {
+      "term": "인덱싱",
+      "meaning": "책의 색인을 만들듯, 찾기 쉽게 파일 정보를 미리 정리해 두는 작업입니다."
+     },
+     {
+      "term": "벡터",
+      "meaning": "내용의 뜻을 나타내는 숫자 묶음으로, 숫자가 비슷하면 뜻도 비슷합니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-16T22:45:33Z",
+   "origin": "github.com",
+   "why": "'바닷가 일몰'처럼 말로 검색하고, 자료는 폰 밖으로 안 나가요.",
+   "pick": 4
+  },
+  {
+   "id": "news-cfa097ca47",
+   "title": "A more helpful creative agent in Google Flow",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+   "source": "news",
+   "cat": "tool",
+   "headline": "구글 Flow 에이전트, 대화로 60초 영상까지 만들어 줘요",
+   "tag": "영상 제작",
+   "detail": {
+    "points": [
+     "Flow의 새 에이전트가 채팅 한 곳에서 기획부터 완성 영상까지 맡아요.",
+     "최대 60초 길이의 여러 장면 영상에 음성, 음악, 로고 애니메이션을 넣을 수 있어요.",
+     "현재는 Google AI Ultra 구독자 대상 시험 공개이고, 데스크톱 웹에서만 써요."
+    ],
+    "steps": [
+     "Google AI Ultra 구독 중인 만 18세 이상 계정으로 flow.google.com에 접속해요.",
+     "만들고 싶은 영상을 평소 말투로 설명해요. 제품 소개나 캠페인 영상이 대표 예시예요.",
+     "참고 이미지와 로고를 올리고, 필요하면 웹 조사나 지도 자료도 쓰게 해요.",
+     "에이전트가 내놓은 장면 목록과 줄거리를 확인하고 원하는 방향으로 고쳐요.",
+     "제목 문구나 내레이션 타이밍처럼 일부만 수정하고, 16:9·9:16·1:1 중 원하는 비율로 내보내요."
+    ],
+    "extra": "에이전트의 기획과 코드 실행은 미리보기 기간에 무료예요. 이미지와 영상 생성에는 기존 Flow 크레딧이 들어가요. 더 많은 사용자에게는 2027년 초에 열릴 전망이고, 설정에서 기존 Flow 화면으로 돌아갈 수 있어요.",
+    "figure": {
+     "type": "flow",
+     "title": "Flow 에이전트 작업 흐름",
+     "steps": [
+      "아이디어 설명",
+      "장면 목록 기획",
+      "영상·음성 생성",
+      "부분 수정",
+      "내보내기"
+     ]
+    },
+    "terms": [
+     {
+      "term": "에이전트",
+      "meaning": "지시를 받으면 여러 단계를 알아서 처리하는 AI 비서예요."
+     },
+     {
+      "term": "Lyria",
+      "meaning": "구글의 AI 음악 생성 모델로, 영상 배경음악을 만들어요."
+     }
+    ]
+   },
+   "collected_at": "2026-12-16T22:45:33Z",
+   "origin": "blog.google",
+   "why": "AI Ultra 구독자가 체험할 수 있는 영상 제작 도우미예요.",
+   "pick": 4
+  },
+  {
+   "id": "news-a4534d5435",
+   "title": "How scientists really use AI, according to new data",
+   "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+   "source": "news",
+   "cat": "voice",
+   "headline": "과학자 5명 중 4명 시간 절약, 주 8시간 번다",
+   "tag": "조사",
+   "detail": {
+    "points": [
+     "과학자 약 5명 중 4명이 AI로 시간을 크게 아끼고, 평균 주 8시간을 번다고 답했어요.",
+     "AI를 쓰는 과학자의 3분의 2는 전엔 불가능하다고 본 질문에 도전하고 있어요.",
+     "분야별 편차가 커서 컴퓨터과학은 최대 80%, 약리학 같은 실험 분야는 약 30%예요."
+    ],
+    "steps": [
+     "내 업무 중 자료 조사, 초안 작성, 코드·표 정리처럼 반복적인 일을 먼저 골라 보세요.",
+     "범용 AI 챗봇에 가설·아이디어 정리나 글쓰기를 맡겨 보세요.",
+     "분야 전용 도구가 있다면 범용 AI와 함께 쓰세요. 과학자의 약 12%가 이 방식을 써요.",
+     "아낀 시간을 새로운 질문이나 더 넓은 범위의 일에 투자해 보세요.",
+     "AI 결과는 반드시 직접 검증하세요. 절약한 시간의 4분의 1 이상을 검증에 쓰는 과학자가 절반이에요."
+    ],
+    "extra": "구글·구글 딥마인드·MIT FutureTech가 낸 조사라서 구글 제품 이용 데이터가 중심이에요. 과학자 1,600여 명 설문과 Gemini 대화 100만 건 이상을 분석했어요. 검증 부담과 결과물 품질 우려는 여전히 큰 과제예요.",
+    "figure": {
+     "type": "bars",
+     "title": "AI 덕분에 달라졌다는 과학자 비율",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "분야 넘나드는 통찰",
+       "value": 74
+      },
+      {
+       "label": "더 야심찬 목표",
+       "value": 69
+      },
+      {
+       "label": "연구 범위 확대",
+       "value": 66
+      }
+     ]
+    },
+    "terms": [
+     {
+      "term": "AlphaFold",
+      "meaning": "단백질 구조를 예측하는 구글 딥마인드의 전문 AI예요."
+     },
+     {
+      "term": "Google Antigravity",
+      "meaning": "구글의 AI 에이전트 작업 도구로, 일을 단계별로 맡길 수 있어요."
+     }
+    ]
+   },
+   "collected_at": "2026-12-16T22:45:33Z",
+   "origin": "blog.google",
+   "why": "시간을 아끼고 새 질문을 푸는 실제 활용 방식을 볼 수 있어요.",
+   "pick": 4
+  },
+  {
+   "id": "news-6276ecf027",
+   "title": "AI use is accelerating. So is the gap between companies.",
+   "url": "https://openai.com/index/enterprise-ai-in-2027",
+   "source": "news",
+   "cat": "voice",
+   "headline": "기업 AI 활용 격차 확대, 앞선 회사는 에이전트 중심으로",
+   "tag": "보고서",
+   "detail": {
+    "points": [
+     "상위 10% 기업은 사용자당 AI 출력량이 일반 기업의 8.1배로, 5월 4.9배에서 벌어졌어요.",
+     "11월 기업 AI 출력의 76%가 에이전트 제품에서 나왔고, 6개월 전 38%에서 두 배가 됐어요.",
+     "앞선 기업은 일하는 방식 자체를 에이전트 중심으로 다시 짜서 성과를 냈어요."
+    ],
+    "steps": [
+     "업무 흐름을 AI 에이전트가 주 협업자라고 가정하고 다시 설계해 보세요.",
+     "계속 맡길 수 있는 상시 에이전트에 반복 업무를 넘겨 보세요.",
+     "에이전트가 쓸 도구, 문서, 정보 접근 권한을 미리 갖춰 주세요.",
+     "직원에게 에이전트와 협업하고 일을 맡기는 법을 교육하세요.",
+     "에이전트가 어디까지 스스로 해도 되는지, 책임은 누구에게 있는지 규칙을 정하세요."
+    ],
+    "extra": "이 글은 OpenAI가 자사 서비스 이용 데이터를 바탕으로 쓴 것입니다. 수치는 OpenAI 고객 기준이라 시장 전체와 다를 수 있어요. 사례 속 시간 단축 효과도 각 회사가 밝힌 값입니다.",
+    "figure": {
+     "type": "bars",
+     "title": "에이전트 제품의 기업 AI 출력 비중",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "6개월 전",
+       "value": 38
+      },
+      {
+       "label": "2026년 11월",
+       "value": 76
+      },
+      {
+       "label": "제조업(11월)",
+       "value": 82
+      },
+      {
+       "label": "금융·보험(11월)",
+       "value": 62
+      }
+     ]
+    },
+    "terms": [
+     {
+      "term": "에이전트",
+      "meaning": "사람이 목표만 주면 여러 단계를 스스로 처리하는 AI 비서예요."
+     },
+     {
+      "term": "출력 토큰",
+      "meaning": "AI가 만들어 낸 글의 양을 재는 단위로, 작업량 눈금과 비슷해요."
+     },
+     {
+      "term": "Codex",
+      "meaning": "OpenAI의 코딩용 AI 에이전트예요."
+     }
+    ]
+   },
+   "collected_at": "2026-12-16T22:45:33Z",
+   "origin": "openai.com",
+   "why": "회사들이 AI를 어떻게 쓰는지, 격차가 어디서 벌어지는지 보여 줘요.",
+   "pick": 4
   }
  ]
 }
