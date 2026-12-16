@@ -5729,6 +5729,31 @@
    "origin": "openai.com",
    "why": "회사들이 AI를 어떻게 쓰는지, 격차가 어디서 벌어지는지 보여 줘요.",
    "pick": 4
+  },
+  {
+   "id": "pod-f3b9150808",
+   "title": "A grounding conversation on what AI is not changing | Jeff Patton",
+   "url": "https://www.lennysnewsletter.com/p/a-grounding-conversation-on-what",
+   "source": "pod",
+   "cat": "voice",
+   "headline": "AI 시대에도 변하지 않는 제품 만들기의 기본",
+   "tag": "팟캐스트",
+   "detail": {
+    "seen": {
+     "title": "AI가 바꾸지 않는 것에 대한 차분한 대화 | 제프 패턴",
+     "summary": "『User Story Mapping』 저자 제프 패턴이 제품 만들기의 기본은 그대로라고 말하는 77분 대화입니다. 사용자 스토리 틀을 버려야 하는 이유와 좋은 제품팀의 공통점을 다룹니다.",
+     "body": "본문 전체나 대화 기록은 확인하지 못했습니다. 소개된 주제는 산출물·성과·영향의 차이, 대부분의 팀이 놓인 미성숙한 제품 문화, 겉만 화려한 AI 제품, 애자일 선언과 폭포수 논문의 실제 이야기입니다."
+    },
+    "points": [],
+    "steps": [],
+    "extra": "좋은 제품팀이 공통으로 하는 두 가지가 무엇인지는 확인한 자료에 나오지 않습니다. 자세한 내용은 원문 영상이나 팟캐스트에서 확인해야 합니다.",
+    "figure": null,
+    "terms": []
+   },
+   "collected_at": "2026-12-16T23:11:38Z",
+   "origin": "lennysnewsletter.com",
+   "why": "AI가 바꾸지 못하는 일의 기본기를 제프 패튼의 77분 대담으로 들을 수 있어요.",
+   "pick": 3
   }
  ]
 }
