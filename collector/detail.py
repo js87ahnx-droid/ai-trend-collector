@@ -50,7 +50,7 @@ PROMPT = """너는 AI에 관심 있는 일반 직장인을 위한 큐레이터�
 - unsafe: 피싱·악성 설치 유도·계정 정보 요구처럼 독자를 속이려는 글이면 true(나머지 필드는 비워도 된다). 그 외엔 false.
   원문을 못 읽었거나 자료가 짧다는 이유로는 true로 하지 않는다.
 - access: 무엇까지 보고 썼는지.
-  full=원문 본문을 읽었거나 수집된 본문이 글 전체임, partial=본문 일부나 여러 문장의 요약까지만 봄, title=제목과 한 줄 소개만 앎.
+  full=원문 본문을 읽었거나 수집된 본문이 글 전체임(수집된 본문에 "글 전체"라고 적혀 있으면 항상 full), partial=본문 일부나 여러 문장의 요약까지만 봄, title=제목과 한 줄 소개만 앎.
 - access가 full이 아니면 확인된 만큼만 쓴다. 제목에서 짐작한 기능·효과·사용법을 사실처럼 쓰지 않는다.
   points는 빈 배열, figure는 type="none"으로 하고, 자료에 나온 방법이 없으면 steps도 빈 배열로 한다. 알게 된 내용은 seen에 쓴다.
 - seen: access가 full이면 세 칸 모두 "". 아니면 확인한 내용을 칸별로 한국어로 새로 쓴다. 확인하지 못한 칸은 "".
@@ -167,7 +167,9 @@ def settle(item: dict, data: dict) -> dict:
             out["replaces"] = None
         log.info("보이는 데까지만 정리(%s) %s", access, item["id"])
     elif not any(isinstance(p, str) and p.strip() for p in data.get("points") or []):
-        data["points"] = [headline]   # 빈 글로 버려지지 않게
+        # 글 전체를 준 글에 '일부만 봄'으로 답하면 내용이 seen에 온다 — 핵심으로 옮기고, 그것도 없으면 헤드라인으로
+        told = raw_seen if isinstance(raw_seen, dict) else {}
+        data["points"] = [told[k] for k in ("summary", "body") if isinstance(told.get(k), str) and told[k].strip()] or [headline]
     return out | {"detail": data}
 
 

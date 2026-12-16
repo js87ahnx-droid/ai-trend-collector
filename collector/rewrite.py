@@ -53,8 +53,8 @@ def rewrite_one(item: dict, client) -> dict:
         new = new if isinstance(new, dict) else {}
         data |= {"seen": seen | {k: new[k].strip() if isinstance(new.get(k), str) and new[k].strip() else seen[k] for k in ("summary", "body") if seen.get(k)}, "points": [], "figure": None}
     new_detail = store.clean_detail(data)
-    if new_detail and not seen and len(new_detail["points"]) < len(old.get("points") or []):
-        raise classify.LLMError("핵심 개수가 줄어듦")
+    if new_detail and not seen and len(new_detail["points"]) != len(old.get("points") or []):
+        raise classify.LLMError("핵심 개수가 달라짐")
     headline = (data.get("headline") or "").strip()[:60]
     if not new_detail or not headline:
         raise classify.LLMError("다시 쓴 결과가 비어 있음")

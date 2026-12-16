@@ -66,9 +66,27 @@ def _is_public(ip) -> bool:
     return ip.is_global and not ip.is_multicast and (ip.version == 4 or ip in V6_PUBLIC)
 
 
-def public_ip(host: str) -> str:
+def _lookup(host: str, timeout: float) -> list[str]:
+    """이름 풀이에는 제한 시간을 줄 수 없어, 따로 돌리고 기다리는 시간을 제한한다."""
+    ips: list[str] = []
+
+    def work():
+        try:
+            ips.extend(i[4][0] for i in socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM))
+        except (OSError, UnicodeError):
+            pass
+
+    t = threading.Thread(target=work, daemon=True)
+    t.start()
+    t.join(timeout)
+    if t.is_alive():
+        raise Blocked("이름 풀이 시간 초과")
+    return ips
+
+
+def public_ip(host: str, timeout: float = TIMEOUT) -> str:
     """이름을 푼 주소가 모두 공인 IP일 때 첫 주소. 하나라도 내부 주소면 Blocked."""
-    ips = [i[4][0] for i in socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)]
+    ips = _lookup(host, timeout)
     if not ips or not all(_is_public(ipaddress.ip_address(ip)) for ip in ips):
         raise Blocked("공인 IP가 아님")
     return ips[0]
@@ -81,7 +99,7 @@ class _Pinned(http.client.HTTPSConnection):
     link = None   # 응답을 받으면 self.sock이 비워지므로 끊을 연결을 따로 들고 있는다
 
     def connect(self):
-        sock = socket.create_connection((public_ip(self.host), 443), self.timeout)
+        sock = socket.create_connection((public_ip(self.host, self.timeout), 443), self.timeout)
         try:
             self.sock = self._context.wrap_socket(sock, server_hostname=self.host, do_handshake_on_connect=False)
         except BaseException:
@@ -104,12 +122,12 @@ class _Pinned(http.client.HTTPSConnection):
 
 def request(url: str, deadline: float) -> tuple[int, dict, bytes]:
     """리다이렉트를 따라가지 않는 요청 한 번: (상태, 소문자 헤더, 본문 최대 1MB)."""
-    left = deadline - time.monotonic()
+    left = min(TIMEOUT, deadline - time.monotonic())
     if left <= 0:
         raise Blocked("시간 초과")
     u = urlsplit(url)
     path = re.sub(r"[^\x21-\x7e]", lambda m: "".join(f"%{b:02X}" for b in m[0].encode()), (u.path or "/") + (f"?{u.query}" if u.query else ""))
-    conn = _Pinned(_host(url), timeout=min(TIMEOUT, left), context=ssl.create_default_context())
+    conn = _Pinned(_host(url), timeout=left, context=ssl.create_default_context())
     timer = threading.Timer(left, conn.expire)
     timer.daemon = True
     timer.start()
@@ -140,6 +158,8 @@ def _open(url: str, deadline: float, check=lambda url: None) -> tuple[int, dict,
             raise Blocked("다른 사이트로 넘어감")
         check(url)
         status, headers, body = request(url, deadline)
+        if headers.get("content-encoding", "identity").strip().lower() not in ("", "identity"):
+            raise Blocked("압축된 응답")   # 압축하지 말라고 요청했는데도 온 것 — 규칙 없음으로 잘못 읽지 않게
         if status not in (301, 302, 303, 307, 308):
             return status, headers, body
         url = urljoin(url, headers.get("location", ""))
@@ -173,7 +193,6 @@ class _Page(HTMLParser):
         self.meta: dict[str, str] = {}
         self.title = ""
         self.blocks: list[str] = []
-        self.locked = False
         self._size = 0
         self._stack: list[tuple[str, bool]] = []   # (태그, 이 태그부터 안 보이는지)
         self._hidden = 0                           # 스택에서 안 보이는 태그 수
@@ -202,8 +221,6 @@ class _Page(HTMLParser):
             key = (a.get("property") or a.get("name") or "").lower()
             if key and a.get("content"):
                 self.meta.setdefault(key, a["content"])
-            if a.get("itemprop", "").lower() == "isaccessibleforfree" and "false" in a.get("content", "").lower():
-                self.locked = True
         if tag in VOID:
             if tag == "br" and self._buf is not None:
                 self._buf.append(" ")
@@ -240,6 +257,19 @@ class _Page(HTMLParser):
             self._buf.append(data)
 
 
+def _marked_paid(html_text: str) -> bool:
+    """태그에 붙은 유료 표시: <meta|link|span itemprop="isAccessibleForFree" content|href="…False">, <span itemprop=…>False</span>."""
+    for m in re.finditer("isAccessibleForFree", html_text, re.I):
+        start = html_text.rfind("<", max(0, m.start() - 300), m.start())
+        end = html_text.find(">", m.end(), m.end() + 300)
+        if start < 0 or end < 0:
+            continue
+        tag = html_text[start:end].lower()
+        if "itemprop" in tag and ("false" in tag or html_text[end + 1:end + 40].strip().lower().startswith("false")):
+            return True
+    return False
+
+
 def extract(html_text: str, deadline: float = float("inf")) -> dict:
     """{title, summary, text} — 화면에 보이는 것만. 유료 글이라고 밝힌 페이지는 문단을 쓰지 않는다."""
     p = _Page()
@@ -256,7 +286,7 @@ def extract(html_text: str, deadline: float = float("inf")) -> dict:
         pass
     title = clean(p.meta.get("og:title") or p.title)[:300]
     summary = clean(p.meta.get("og:description") or p.meta.get("description") or p.meta.get("twitter:description"))[:1000]
-    locked = p.locked or PAYWALLED.search(html_text) or p.meta.get("article:content_tier", "").lower() in ("locked", "metered")
+    locked = PAYWALLED.search(html_text) or _marked_paid(html_text) or p.meta.get("article:content_tier", "").lower() in ("locked", "metered")
     text = "" if locked else "\n".join(p.blocks)[:MAX_CHARS]
     return {k: v for k, v in (("title", title), ("summary", summary), ("text", text)) if v}
 

@@ -36,7 +36,7 @@ def raw(*, id, title, url, source, score=None, comments=None, excerpt="", body="
     }
 
 
-DROP_OPEN = re.compile(r"<(script|style)\b", re.I)
+DROP_OPEN = re.compile(r"<(script|style)(?=[\s/>])", re.I)
 DROP_CLOSE = {t: re.compile(rf"</{t}\s*>", re.I) for t in ("script", "style")}
 
 

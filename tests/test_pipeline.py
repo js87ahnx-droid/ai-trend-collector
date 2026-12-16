@@ -203,6 +203,8 @@ def test_threads_post_is_never_marked_blocked(monkeypatch):
     data = DETAIL | {"unsafe": False, "access": "partial"}
     item = r("threads-1", "t", source="threads", complete=True) | {"headline": "h", "cat": "tip"}
     assert "seen" not in detail.settle(item, dict(data))["detail"]
+    told = detail.settle(item, dict(data) | {"points": [], "seen": {"title": "t", "summary": "요약", "body": "본문"}})
+    assert told["detail"]["points"] == ["요약", "본문"]
     assert detail.settle(item | {"complete": False}, dict(data))["detail"]["seen"]["title"] == "h"   # 검색 조각만 있는 스레드 글
     client = SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(create=lambda **kw: msg(data))))
     assert detail.write(item, client)["detail"]["points"]

@@ -161,7 +161,8 @@ def test_mismatched_tags_do_not_reveal_hidden_text(body):
 @pytest.mark.parametrize("mark", [
     '<meta itemprop="isAccessibleForFree" content="False">', '<meta content="false" itemprop="isAccessibleForFree">',
     '<script>{"isAccessibleForFree":"http://schema.org/False"}</script>', r'<script>"{\"isAccessibleForFree\":false}"</script>',
-    '<meta property="article:content_tier" content="locked">',
+    '<meta property="article:content_tier" content="locked">', '<link itemprop="isAccessibleForFree" href="https://schema.org/False">',
+    '<span itemprop="isAccessibleForFree" content="false">x</span>', '<span itemprop="isAccessibleForFree">False</span>',
 ])
 def test_paywall_marks(mark):
     assert "text" not in preview.extract(f"{mark}<p>{LONG}</p>")
@@ -175,7 +176,47 @@ def test_paywall_marks(mark):
     ("User-agent: ai-trend-collector\nAllow: /\n\nUser-agent: *\nDisallow: /", True),
     ("User-agent: Other\nUser-agent: AI-Trend-Collector\nDisallow: /premium", False),
     ("User-agent: Other\nDisallow: /", True), ("User-agent: *\nDisallow: /*a*a*a*a*a*a*a*a*b$", True),
-    ("User-agent: *\nDisallow: /*?q=", False), ("", True),
+    ("User-agent: *\nDisallow: /*?q=", False), ("", True), ("User-agent: *\nDisallow: /%70remium", False),
+    ("User-agent: *\nDisallow: /x\n" * 5001 + "User-agent: ai-trend-collector\nDisallow: /", False),
 ])
 def test_robots_rules(rules, ok):
     assert robots.allowed(robots.parse(rules, preview.AGENT), "https://ex.com/premium/a.html" + ("?q=1" if "?" in rules else "")) is ok
+
+
+def test_robots_percent_encoding():
+    assert not robots.allowed(robots.parse("User-agent: *\nDisallow: /%ed%95%9c", "a"), "https://ex.com/한글")
+    assert not robots.allowed(robots.parse("User-agent: *\nDisallow: /한", "a"), "https://ex.com/%ED%95%9C%EA%B8%80")
+    assert not robots.allowed(robots.parse("User-agent: *\nDisallow: /%7Ejoe", "a"), "https://ex.com/~joe")
+    assert robots.allowed(robots.parse("User-agent: *\nDisallow: /a%2Fb", "a"), "https://ex.com/a/b")
+
+
+def test_paywall_mark_after_long_text():
+    body = "".join(f"<p>{i} {LONG}</p>" for i in range(100))
+    assert "text" not in preview.extract(body + '<meta itemprop="isAccessibleForFree" content="false">')
+
+
+def test_compressed_robots_is_not_read_as_no_rules(monkeypatch):
+    seen = serve(monkeypatch, {"https://ex.com/robots.txt": (200, {"content-encoding": "gzip"}, b"\x1f\x8b"), "https://ex.com/a": html(PAGE)})
+    assert preview.read("https://ex.com/a") == {} and "https://ex.com/a" not in seen
+
+
+def test_slow_name_lookup_is_cut(monkeypatch):
+    monkeypatch.setattr(socket, "getaddrinfo", lambda *a, **k: time.sleep(3) or [])
+    start = time.monotonic()
+    with pytest.raises(preview.Blocked):
+        preview.public_ip("ex.com", 0.3)
+    assert time.monotonic() - start < 1.5
+
+
+def test_one_request_cannot_use_whole_budget(monkeypatch):
+    monkeypatch.undo()
+    monkeypatch.setattr(preview, "TIMEOUT", 0.5)
+    monkeypatch.setattr(socket, "getaddrinfo", lambda *a, **k: time.sleep(3) or [])
+    start = time.monotonic()
+    with pytest.raises(preview.Blocked):
+        preview.request("https://ex.com/a", start + 20)
+    assert time.monotonic() - start < 2
+
+
+def test_clean_keeps_text_in_style_like_tags():
+    assert clean("<style-guide>본문</style-guide> 뒤 <style>p{}</style>") == "본문 뒤"

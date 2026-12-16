@@ -2,13 +2,22 @@
 표준 라이브러리 RobotFileParser는 이 셋을 처리하지 못해 막힌 주소를 허용으로 본다."""
 from __future__ import annotations
 
+import re
 from urllib.parse import quote, urlsplit
 
 MAX_RULES = 5000
 
 
+UNRESERVED = re.compile(r"[A-Za-z0-9._~-]")
+
+
 def _norm(path: str) -> str:
-    return quote(path, safe="/%?&=*$;:@!'(),+~#[]-._")
+    """같은 주소는 같은 글자로: 안 바꿔도 될 글자는 풀고, 나머지 %xx는 대문자로."""
+    def one(m):
+        ch = chr(int(m[1], 16))
+        return ch if UNRESERVED.match(ch) else "%" + m[1].upper()
+
+    return re.sub(r"%([0-9A-Fa-f]{2})", one, quote(path, safe="/%?&=*$;:@!'(),+~#[]-._"))
 
 
 def _match(pattern: str, path: str) -> bool:
@@ -47,11 +56,11 @@ def parse(text: str, agent: str) -> list[tuple[bool, str]]:
             named = named or agent in current
         elif key in ("allow", "disallow"):
             in_rules = True
-            if value and len(mine) + len(common) < MAX_RULES:
+            if value:
                 rule = (key == "allow", _norm(value))
-                if agent in current:
+                if agent in current and len(mine) < MAX_RULES:
                     mine.append(rule)
-                if "*" in current:
+                if "*" in current and len(common) < MAX_RULES:
                     common.append(rule)
     return mine if named else common
 
