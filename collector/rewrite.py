@@ -20,7 +20,7 @@ PROMPT = """너는 AI에 관심 있는 일반 직장인을 위한 큐레이터�
 필드:
 - headline: 한국어 45자 이내, 독자가 얻을 것을 한 줄로, 비전문가도 바로 이해할 말로.
 - why: 60자 이내, 왜 지금 볼 만한지.
-- points 3개(각 80자 이내), steps(원래 개수 그대로, 각 120자 이내, `백틱` 속 명령어는 그대로), extra(300자 이내, 없으면 "").
+- points(원래 개수 그대로, 각 80자 이내), steps(원래 개수 그대로, 각 120자 이내, `백틱` 속 명령어는 그대로), extra(300자 이내, 없으면 "").
 - figure: 원래 그래픽의 type·수치는 그대로, 글자만 쉬운 말로 (원래 없으면 type="none").
 - terms: 다시 쓴 본문에 남은 전문용어 중 일반인이 모를 만한 것 0~3개, meaning은 일상 비유를 곁들인 한 문장(60자 이내).
 - buzz: 세계적으로 크게 화제인 소식(주요 AI 회사의 큰 발표·사고, 여러 매체가 다룬 이야기)이면 true.
@@ -44,8 +44,13 @@ SCHEMA = {
 
 
 def rewrite_one(item: dict, client) -> dict:
-    src = {k: item.get(k) for k in ("title", "cat", "headline", "tag", "why", "score", "comments")} | {"detail": item["detail"]}
+    old = item["detail"]
+    notice = next((n for n in detail.NOTICE.values() if (old.get("extra") or "").startswith(n)), "")
+    old = old | {"extra": (old.get("extra") or "")[len(notice):].strip()}   # 안내 문장은 떼었다가 그대로 다시 붙인다
+    src = {k: item.get(k) for k in ("title", "cat", "headline", "tag", "why", "score", "comments")} | {"detail": old}
     data = classify.ask(client, classify.GUARD + "\n" + PROMPT.format(style=detail.STYLE, item=json.dumps(src, ensure_ascii=False)), SCHEMA, 6000)
+    if notice:
+        data["extra"] = f"{notice} {data.get('extra') or ''}".strip()
     new_detail = store.clean_detail(data)
     headline = (data.get("headline") or "").strip()[:60]
     if not new_detail or not headline:

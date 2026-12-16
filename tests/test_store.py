@@ -47,9 +47,14 @@ def test_run_cap():
 
 def test_rejects_missing_v2_fields_and_bad_values():
     bad = [item(1, url="http://x.com"), item(2, cat="model"), item(3, headline=""),
-           item(4, detail={"points": ["하나뿐"]}), item(5, detail=None)]
+           item(4, detail={"points": [" "]}), item(5, detail=None)]
     _, added = store.add_items([], bad + [item(6)], NOW)
     assert [a["id"] for a in added] == ["hn-6"]
+
+
+def test_single_point_is_kept():
+    _, added = store.add_items([], [item(1, detail={"points": ["하나뿐"]})], NOW)
+    assert added[0]["detail"]["points"] == ["하나뿐"]
 
 
 def test_added_items_get_run_stamp_and_drop_none():

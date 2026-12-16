@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from collector import rewrite, store
+from collector import detail, rewrite, store
 from tests.test_pipeline import DETAIL, FakeClient, msg
 
 NOW = datetime(2026, 10, 31, 9, 0, tzinfo=timezone.utc)
@@ -37,3 +37,12 @@ def test_rewrite_changes_text_only_and_keeps_failures(tmp_path):
 def test_rewrite_all_failed_returns_error(tmp_path):
     store.save_json(tmp_path / "items.json", store.items_doc([stored(1)]))
     assert rewrite.main(tmp_path, FakeClient(lambda kw: msg({}, stop_reason="refusal"))) == 1
+
+
+def test_rewrite_keeps_blocked_notice():
+    notice = detail.NOTICE["partial"]
+    it = stored(1, detail=DETAIL | {"points": ["하나"], "extra": f"{notice} 어려운 설명"})
+    client = FakeClient(lambda kw: DETAIL | {"headline": "h", "why": "w", "buzz": False, "pick": 1, "points": ["하나"], "extra": "쉬운 설명"})
+    out = rewrite.rewrite_one(it, client)
+    assert out["detail"]["extra"] == f"{notice} 쉬운 설명" and out["detail"]["points"] == ["하나"]
+    assert notice not in client.calls[0]["messages"][0]["content"]

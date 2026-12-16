@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from collector import classify, detail, main, store
+from collector import classify, detail, main, preview, store
 from collector.sources.base import raw
 
 NOW = datetime(2026, 10, 30, 12, 37, tzinfo=timezone.utc)
@@ -125,20 +125,53 @@ def test_detail_failure_isolated():
         return msg(DETAIL)
 
     items = [r(f"hn-{i}", "t") | {"headline": "h", "cat": "tip"} for i in (1, 2, 3)]
-    ok, errs, thin = detail.write_all(items, FakeClient(detail_fn=det))
-    assert [o["id"] for o in ok] == ["hn-1", "hn-3"] and "hn-2" in errs[0] and thin == []
+    ok, errs, unsafe = detail.write_all(items, FakeClient(detail_fn=det))
+    assert [o["id"] for o in ok] == ["hn-1", "hn-3"] and "hn-2" in errs[0] and unsafe == []
 
 
-def test_detail_insufficient_reported_separately():
+def test_detail_unsafe_reported_separately():
     def det(kw):
-        if "hn-2" in kw["messages"][0]["content"]:
-            return msg(DETAIL | {"insufficient": True})
-        return msg(DETAIL | {"insufficient": False})
+        return msg(DETAIL | {"unsafe": "hn-2" in kw["messages"][0]["content"], "access": "full"})
 
     items = [r(f"hn-{i}", "t") | {"headline": "h", "cat": "tip"} for i in (1, 2)]
-    ok, errs, thin = detail.write_all(items, FakeClient(detail_fn=det))
-    assert [o["id"] for o in ok] == ["hn-1"] and errs == [] and thin == ["hn-2"]
-    assert "insufficient" not in ok[0]["detail"]
+    ok, errs, unsafe = detail.write_all(items, FakeClient(detail_fn=det))
+    assert [o["id"] for o in ok] == ["hn-1"] and errs == [] and unsafe == ["hn-2"]
+    assert not {"unsafe", "access"} & set(ok[0]["detail"]) and ok[0]["detail"]["extra"] == ""
+
+
+@pytest.mark.parametrize("access", ["partial", "title"])
+def test_blocked_page_still_provided(tmp_path, access):
+    """원문이 막혀도 버리지 않는다. 안내가 앞에 붙고, 핵심이 비어도 헤드라인으로 채우고, 기존 글을 대체하지 않는다."""
+    main.run(NOW, tmp_path, FakeClient(label_all()), sources=[("hn", Good)])
+
+    class Newer:
+        @staticmethod
+        def fetch(ctx):
+            return [r("hn-20", "Better Claude agent memory approach")]
+
+    thin = msg(DETAIL | {"unsafe": False, "access": access, "points": [], "steps": [], "extra": "덧붙임", "headline": ""})
+    main.run(NOW + timedelta(hours=1), tmp_path, FakeClient(label_all(replaces="hn-10"), lambda kw: thin), sources=[("hn", Newer)])
+    items = {i["id"]: i for i in store.load_items(tmp_path / "items.json")}
+    assert items["hn-20"]["detail"]["points"] == ["hn-20 헤드라인"]
+    assert items["hn-20"]["detail"]["extra"] == detail.NOTICE[access] + " 덧붙임"
+    assert "replaces" not in items["hn-20"] and "superseded_by" not in items["hn-10"]
+
+
+def test_threads_post_is_never_marked_blocked(monkeypatch):
+    monkeypatch.setattr(preview, "read", lambda url: pytest.fail("스레드 글은 열지 않는다"))
+    data = DETAIL | {"unsafe": False, "access": "partial"}
+    item = r("threads-1", "t", source="threads") | {"headline": "h", "cat": "tip"}
+    assert detail.settle(item, dict(data))["detail"]["extra"] == ""
+    client = SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(create=lambda **kw: msg(data))))
+    assert detail.write(item, client)["detail"]["points"]
+
+
+def test_public_part_goes_into_prompt_as_json(monkeypatch):
+    monkeypatch.setattr(preview, "read", lambda url: {"title": "공개 \"제목\"", "text": "첫 줄\n둘째 줄"})
+    client = FakeClient()
+    detail.write(r("hn-1", "t") | {"headline": "h", "cat": "tip"}, client)
+    prompt = client.calls[0]["messages"][0]["content"]
+    assert json.dumps({"title": "공개 \"제목\"", "text": "첫 줄\n둘째 줄"}, ensure_ascii=False) in prompt
 
 
 class Boom:

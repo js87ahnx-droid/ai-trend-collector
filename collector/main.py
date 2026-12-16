@@ -25,7 +25,7 @@ def run(now: datetime | None = None, data_dir: Path = DATA, client=None, sources
     now = now or datetime.now(timezone.utc)
     items_path, status_path, skipped_path = data_dir / "items.json", data_dir / "status.json", data_dir / "skipped.json"
     items = store.load_items(items_path)
-    # 분류에서 빠졌거나 근거가 부족했던 글 — 다시 보내지 않는다 (화면이 읽지 않는 별도 파일)
+    # 분류에서 빠졌거나 독자를 속이려는 글 — 다시 보내지 않는다 (화면이 읽지 않는 별도 파일)
     prev_skipped = json.loads(skipped_path.read_text(encoding="utf-8")) if skipped_path.exists() else {}
     skipped = {k: v for k, v in prev_skipped.items() if now - store.parse_iso(v) < SKIP_MEMORY}
     prev_status = store.load_status(status_path)
@@ -77,8 +77,8 @@ def run(now: datetime | None = None, data_dir: Path = DATA, client=None, sources
         try:
             labeled, judged_out = classify.classify(fresh, client, store.recent(items, now, 24 * 7))
             labeled_n = len(labeled)
-            written, errors, thin = detail.write_all(labeled[: store.MAX_PER_RUN], client)
-            for sid in judged_out + thin:
+            written, errors, unsafe = detail.write_all(labeled[: store.MAX_PER_RUN], client)
+            for sid in judged_out + unsafe:
                 skipped[sid] = store.iso(now)
             if errors:
                 notes.append(f"상세 실패 {len(errors)}건: " + "; ".join(errors)[:300])

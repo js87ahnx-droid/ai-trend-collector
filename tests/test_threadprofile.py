@@ -70,7 +70,7 @@ class Client:
 
 
 def test_detail_uses_collected_text_for_threads():
-    text = '{"insufficient": false, "headline": "h", "points": ["a", "b", "c"], "steps": [], "extra": "", "figure": {"type": "none"}, "terms": []}'
+    text = '{"unsafe": false, "access": "full", "headline": "h", "points": ["a", "b", "c"], "steps": [], "extra": "", "figure": {"type": "none"}, "terms": []}'
     client = Client(*[NS(stop_reason="end_turn", content=[NS(type="text", text=text)]) for _ in range(2)])
     base = {"title": "t", "headline": "h", "cat": "tip", "url": "https://x.com/p", "excerpt": "e"}
     detail.write(base | {"source": "threads"}, client)

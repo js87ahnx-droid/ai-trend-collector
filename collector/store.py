@@ -96,7 +96,7 @@ def clean_detail(d) -> dict | None:
         return None
     points = [p for p in (_short(x, 200) for x in d.get("points") or []) if p][:3]
     steps = [s for s in (_short(x, 320) for x in d.get("steps") or []) if s][:6]
-    if len(points) < 2:
+    if not points:   # 원문이 막힌 글은 1개일 수 있다
         return None
     return {"points": points, "steps": steps, "extra": _short(d.get("extra"), 900) or "",
             "figure": clean_figure(d.get("figure")), "terms": clean_terms(d.get("terms"))}
