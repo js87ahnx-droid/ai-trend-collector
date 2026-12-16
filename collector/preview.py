@@ -31,6 +31,8 @@ TOTAL = 20           # 글 하나에 쓰는 총시간
 MIN_PARAGRAPH = 40   # 메뉴·버튼 같은 짧은 글자는 뺀다
 
 MAX_DEPTH = 300
+# 사이트가 적은 이름을 그대로 믿지 않는다 — 파이썬에는 아주 느린 변환기(punycode 등)도 있다
+CHARSETS = {"utf-8", "utf8", "euc-kr", "ks_c_5601-1987", "cp949", "iso-8859-1", "latin-1", "windows-1252", "shift_jis", "euc-jp", "gb2312", "gbk", "big5"}
 CHUNK = 16_384
 
 # JSON-LD(따옴표가 \\" 로 이스케이프된 것 포함)의 false·"False"·schema.org/False
@@ -99,7 +101,9 @@ class _Pinned(http.client.HTTPSConnection):
     link = None   # 응답을 받으면 self.sock이 비워지므로 끊을 연결을 따로 들고 있는다
 
     def connect(self):
-        sock = socket.create_connection((public_ip(self.host, self.timeout), 443), self.timeout)
+        end = time.monotonic() + self.timeout
+        ip = public_ip(self.host, self.timeout)
+        sock = socket.create_connection((ip, 443), max(0.1, end - time.monotonic()))   # 이름 풀이에 쓴 시간은 뺀다
         try:
             self.sock = self._context.wrap_socket(sock, server_hostname=self.host, do_handshake_on_connect=False)
         except BaseException:
@@ -162,7 +166,12 @@ def _open(url: str, deadline: float, check=lambda url: None) -> tuple[int, dict,
             raise Blocked("압축된 응답")   # 압축하지 말라고 요청했는데도 온 것 — 규칙 없음으로 잘못 읽지 않게
         if status not in (301, 302, 303, 307, 308):
             return status, headers, body
-        url = urljoin(url, headers.get("location", ""))
+        to = headers.get("location", "")
+        try:
+            to = to.encode("latin-1").decode("utf-8")   # 한글이 그대로 든 주소
+        except UnicodeError:
+            pass
+        url = urljoin(url, to)
     raise Blocked("리다이렉트가 너무 많음")
 
 
@@ -301,10 +310,7 @@ def read(url: str) -> dict:
             raise Blocked(f"HTTP {status} {kind[:40]}")
         m = re.search(r"charset=[\"']?([\w-]+)", kind) or re.search(rb"<meta[^>]+charset=[\"']?([\w-]+)", body[:4096], re.I)
         charset = (m[1] if isinstance(m[1], str) else m[1].decode()) if m else "utf-8"
-        try:
-            text = body.decode(charset, "replace")
-        except LookupError:
-            text = body.decode("utf-8", "replace")
+        text = body.decode(charset if charset.lower() in CHARSETS else "utf-8", "replace")
         return extract(text, deadline)
     except Exception as e:
         log.info("공개된 부분을 읽지 못함 %s: %s", url[:120], e)

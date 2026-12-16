@@ -220,3 +220,32 @@ def test_one_request_cannot_use_whole_budget(monkeypatch):
 
 def test_clean_keeps_text_in_style_like_tags():
     assert clean("<style-guide>본문</style-guide> 뒤 <style>p{}</style>") == "본문 뒤"
+
+
+def test_unknown_charset_is_read_as_utf8(monkeypatch):
+    big = PAGE + "a" * 900_000
+    serve(monkeypatch, {"https://ex.com/a": html(big, kind="text/html; charset=punycode"),
+                        "https://ex.com/k": (200, {"content-type": "text/html; charset=EUC-KR"}, PAGE.encode("euc-kr"))})
+    start = time.monotonic()
+    assert preview.read("https://ex.com/a")["title"] == "기사 & 제목" and time.monotonic() - start < 5
+    assert preview.read("https://ex.com/k")["title"] == "기사 & 제목"
+
+
+def test_redirect_to_raw_korean_path(monkeypatch):
+    raw_location = "/글/1".encode().decode("latin-1")   # http.client가 헤더를 읽는 방식
+    serve(monkeypatch, {"https://ex.com/a": (302, {"location": raw_location}, b""), "https://ex.com/글/1": html(PAGE)})
+    assert preview.read("https://ex.com/a")["title"] == "기사 & 제목"
+
+
+def test_lookup_and_connect_share_the_limit(monkeypatch):
+    waits = []
+    monkeypatch.setattr(preview, "public_ip", lambda host, timeout: time.sleep(0.4) or "93.184.216.34")
+
+    def refuse(addr, timeout):
+        waits.append(timeout)
+        raise OSError("응답 없음")
+
+    monkeypatch.setattr(socket, "create_connection", refuse)
+    with pytest.raises(OSError):
+        preview._Pinned("ex.com", timeout=1).connect()
+    assert waits[0] < 0.7
