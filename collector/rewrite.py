@@ -51,8 +51,10 @@ def rewrite_one(item: dict, client) -> dict:
     seen, new = old.get("seen"), data.pop("seen", None)
     if seen:   # 원문이 막힌 글: 제목과 빈 칸은 그대로, 나머지 칸만 새 문체로
         new = new if isinstance(new, dict) else {}
-        data |= {"seen": seen | {k: new.get(k) or seen[k] for k in ("summary", "body") if seen.get(k)}, "points": [], "figure": None}
+        data |= {"seen": seen | {k: new[k].strip() if isinstance(new.get(k), str) and new[k].strip() else seen[k] for k in ("summary", "body") if seen.get(k)}, "points": [], "figure": None}
     new_detail = store.clean_detail(data)
+    if new_detail and not seen and len(new_detail["points"]) < len(old.get("points") or []):
+        raise classify.LLMError("핵심 개수가 줄어듦")
     headline = (data.get("headline") or "").strip()[:60]
     if not new_detail or not headline:
         raise classify.LLMError("다시 쓴 결과가 비어 있음")

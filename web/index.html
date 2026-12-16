@@ -327,7 +327,7 @@ function renderDetail(id) {
 <div class="dk">${esc(CAT[it.cat])}${it.buzz === true ? ` · ${HOT}` : ""} ${part(it)}</div>
 <h2 class="dh">${it.superseded_by ? `<s>${esc(it.headline)}</s>` : esc(it.headline)}</h2>
 <div class="dm">${meta} · ${num(ago(it.collected_at))} 수집</div>
-${seen && seen.title === it.title ? "" : `<div class="orig">원래 제목: ${esc(it.title)}</div>`}
+${seen && (seen.title === it.title || (seen.title.length >= 120 && it.title.startsWith(seen.title))) ? "" : `<div class="orig">원래 제목: ${esc(it.title)}</div>`}
 ${it.superseded_by ? `<div class="notice">더 나은 내용으로 대체됐어요${to ? ` → <a href="${itemHref(to.id)}">${esc(to.headline)}</a>` : ""}</div>` : ""}
 ${seen ? seenBlock(seen) : `<section class="blk"><h3>한 줄로 말하면</h3><ul class="sum">${d.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></section>`}
 ${figure(d.figure)}

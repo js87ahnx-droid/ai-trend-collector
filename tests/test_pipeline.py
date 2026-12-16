@@ -201,8 +201,9 @@ def test_prompt_says_whether_feed_text_is_intro_or_body():
 def test_threads_post_is_never_marked_blocked(monkeypatch):
     monkeypatch.setattr(preview, "read", lambda url: pytest.fail("스레드 글은 열지 않는다"))
     data = DETAIL | {"unsafe": False, "access": "partial"}
-    item = r("threads-1", "t", source="threads") | {"headline": "h", "cat": "tip"}
+    item = r("threads-1", "t", source="threads", complete=True) | {"headline": "h", "cat": "tip"}
     assert "seen" not in detail.settle(item, dict(data))["detail"]
+    assert detail.settle(item | {"complete": False}, dict(data))["detail"]["seen"]["title"] == "h"   # 검색 조각만 있는 스레드 글
     client = SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(create=lambda **kw: msg(data))))
     assert detail.write(item, client)["detail"]["points"]
 

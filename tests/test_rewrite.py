@@ -50,3 +50,11 @@ def test_rewrite_keeps_seen_title_and_empty_cells():
     assert broken["seen"] == seen
     plain = rewrite.rewrite_one(stored(2), FakeClient(lambda kw: ans))["detail"]
     assert "seen" not in plain and len(plain["points"]) == 3
+    blank = rewrite.rewrite_one(it, FakeClient(lambda kw: ans | {"seen": {"title": "", "summary": "  ", "body": ""}}))["detail"]
+    assert blank["seen"] == seen
+
+
+def test_rewrite_rejects_fewer_points():
+    ans = DETAIL | {"headline": "h", "why": "w", "buzz": False, "pick": 1, "points": ["하나"]}
+    out, errors = rewrite.rewrite_all([stored(1)], FakeClient(lambda kw: ans))
+    assert out == [stored(1)] and "핵심 개수" in errors[0]

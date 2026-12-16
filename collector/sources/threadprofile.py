@@ -69,7 +69,7 @@ def to_raws(posts: list[dict], now: datetime, known: set[str]) -> list[dict]:
         if now - at > MAX_AGE or id_ in known or len(text) < MIN_TEXT:
             continue
         out.append(raw(id=id_, title=post_text(head)[:60] or text[:60], url=f"https://www.threads.com{path}",
-                       source="threads", excerpt=text, published_at=at.isoformat()))
+                       source="threads", excerpt=text, published_at=at.isoformat(), complete=True))
         if len(out) >= MAX_PER_ACCOUNT:
             break
     return out

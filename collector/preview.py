@@ -11,16 +11,18 @@ import logging
 import re
 import socket
 import ssl
+import threading
 import time
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
-from urllib.robotparser import RobotFileParser
 
+from . import robots
 from .http import UA
 from .sources.base import clean
 
 log = logging.getLogger("collector")
 
+AGENT = UA.split("/")[0]   # robots.txt에서 찾을 이름
 MAX_BYTES = 1_000_000
 MAX_CHARS = 3000
 MAX_HOPS = 4
@@ -28,11 +30,20 @@ TIMEOUT = 8          # 요청 한 번의 응답 대기
 TOTAL = 20           # 글 하나에 쓰는 총시간
 MIN_PARAGRAPH = 40   # 메뉴·버튼 같은 짧은 글자는 뺀다
 
-PAYWALLED = re.compile(r'"isAccessibleForFree"\s*:\s*"?false', re.I)
+MAX_DEPTH = 300
+CHUNK = 16_384
+
+# JSON-LD(따옴표가 \\" 로 이스케이프된 것 포함)의 false·"False"·schema.org/False
+PAYWALLED = re.compile(r'isAccessibleForFree[\\"\'\s]{1,9}:[\\"\'\s]{0,9}(?:https?:[\\/]{2,4}schema\.org[\\/]{1,2})?false', re.I)
 HIDDEN_STYLE = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)
 DROP = {"script", "style", "noscript", "template", "nav", "header", "footer", "aside", "svg", "button", "iframe"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+BOX = DROP | {"html", "body", "div", "section", "article", "main", "ul", "ol", "dl", "table", "tbody", "tr", "td", "th", "form",
+              "fieldset", "figure", "details", "dialog", "blockquote", "pre"}
 TEXT = {"p", "li", "h1", "h2", "h3", "blockquote", "pre"}
+
+
+V6_PUBLIC = ipaddress.ip_network("2000::/3")   # NAT64·사이트 내부용 IPv6은 뺀다
 
 
 class Blocked(Exception):
@@ -51,10 +62,14 @@ def _site(host: str) -> str:
     return host.removeprefix("www.")
 
 
+def _is_public(ip) -> bool:
+    return ip.is_global and not ip.is_multicast and (ip.version == 4 or ip in V6_PUBLIC)
+
+
 def public_ip(host: str) -> str:
     """이름을 푼 주소가 모두 공인 IP일 때 첫 주소. 하나라도 내부 주소면 Blocked."""
     ips = [i[4][0] for i in socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)]
-    if not ips or any(not ipaddress.ip_address(ip).is_global for ip in ips):
+    if not ips or not all(_is_public(ipaddress.ip_address(ip)) for ip in ips):
         raise Blocked("공인 IP가 아님")
     return ips[0]
 
@@ -62,13 +77,29 @@ def public_ip(host: str) -> str:
 class _Pinned(http.client.HTTPSConnection):
     """검사한 IP로 바로 접속한다 — 검사 뒤에 이름이 다른 주소로 바뀌어도 소용없게."""
 
+    expired = False
+    link = None   # 응답을 받으면 self.sock이 비워지므로 끊을 연결을 따로 들고 있는다
+
     def connect(self):
         sock = socket.create_connection((public_ip(self.host), 443), self.timeout)
         try:
-            self.sock = self._context.wrap_socket(sock, server_hostname=self.host)
+            self.sock = self._context.wrap_socket(sock, server_hostname=self.host, do_handshake_on_connect=False)
         except BaseException:
             sock.close()
             raise
+        self.link = self.sock
+        if self.expired:
+            raise Blocked("시간 초과")
+        self.sock.do_handshake()
+
+    def expire(self):
+        """총시간이 지나면 연결을 끊는다 — 조금씩 보내며 붙잡는 서버는 소켓 제한 시간에 안 걸린다."""
+        self.expired = True
+        if self.link is not None:
+            try:
+                socket.socket.shutdown(self.link, socket.SHUT_RDWR)
+            except OSError:
+                pass
 
 
 def request(url: str, deadline: float) -> tuple[int, dict, bytes]:
@@ -79,6 +110,9 @@ def request(url: str, deadline: float) -> tuple[int, dict, bytes]:
     u = urlsplit(url)
     path = re.sub(r"[^\x21-\x7e]", lambda m: "".join(f"%{b:02X}" for b in m[0].encode()), (u.path or "/") + (f"?{u.query}" if u.query else ""))
     conn = _Pinned(_host(url), timeout=min(TIMEOUT, left), context=ssl.create_default_context())
+    timer = threading.Timer(left, conn.expire)
+    timer.daemon = True
+    timer.start()
     try:
         conn.request("GET", path, headers={"User-Agent": UA, "Accept": "text/html,text/plain;q=0.8", "Accept-Encoding": "identity"})
         r = conn.getresponse()
@@ -90,8 +124,11 @@ def request(url: str, deadline: float) -> tuple[int, dict, bytes]:
             if not chunk:
                 break
             body += chunk
+        if conn.expired:
+            raise Blocked("시간 초과")
         return r.status, {k.lower(): v for k, v in r.getheaders()}, body
     finally:
+        timer.cancel()
         conn.close()
 
 
@@ -111,24 +148,23 @@ def _open(url: str, deadline: float, check=lambda url: None) -> tuple[int, dict,
 
 def _robots(deadline: float):
     """robots.txt가 막은 주소면 Blocked. 4xx(없음)는 허용, 그 밖의 실패는 열지 않는다."""
-    rules: dict[str, RobotFileParser] = {}
+    rules: dict[str, list] = {}
 
     def check(url: str) -> None:
         host = _host(url)
         if host not in rules:
             status, _, body = _open(f"https://{host}/robots.txt", deadline)
-            rp = RobotFileParser()
-            if status == 200:
-                rp.parse(body.decode("utf-8", "replace").lstrip("\ufeff").splitlines())
-            elif 400 <= status < 500:
-                rp.parse([])
-            else:
+            if status != 200 and not 400 <= status < 500:
                 raise Blocked(f"robots.txt 확인 실패 {status}")
-            rules[host] = rp
-        if not rules[host].can_fetch(UA, url):
+            rules[host] = robots.parse(body.decode("utf-8", "replace"), AGENT) if status == 200 else []
+        if not robots.allowed(rules[host], url):
             raise Blocked("robots.txt가 막음")
 
     return check
+
+
+class _Enough(Exception):
+    """더 읽지 않는다 — 그때까지 모은 것만 쓴다."""
 
 
 class _Page(HTMLParser):
@@ -137,18 +173,28 @@ class _Page(HTMLParser):
         self.meta: dict[str, str] = {}
         self.title = ""
         self.blocks: list[str] = []
+        self.locked = False
+        self._size = 0
         self._stack: list[tuple[str, bool]] = []   # (태그, 이 태그부터 안 보이는지)
+        self._hidden = 0                           # 스택에서 안 보이는 태그 수
         self._buf: list[str] | None = None
-
-    def _hidden(self) -> bool:
-        return any(h for _, h in self._stack)
 
     def _flush(self):
         if self._buf is not None:
             text = clean("".join(self._buf).replace("<", "&lt;"))
             if len(text) >= MIN_PARAGRAPH and text not in self.blocks:
                 self.blocks.append(text)
+                self._size += len(text) + 1
         self._buf = None
+        if self._size > MAX_CHARS:
+            raise _Enough
+
+    def _pop_to(self, i: int):
+        self._hidden -= sum(h for _, h in self._stack[i:])
+        del self._stack[i:]
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)   # HTML에서 <div/>는 닫힌 태그가 아니다
 
     def handle_starttag(self, tag, attrs):
         a = {k: v or "" for k, v in attrs}
@@ -156,47 +202,62 @@ class _Page(HTMLParser):
             key = (a.get("property") or a.get("name") or "").lower()
             if key and a.get("content"):
                 self.meta.setdefault(key, a["content"])
+            if a.get("itemprop", "").lower() == "isaccessibleforfree" and "false" in a.get("content", "").lower():
+                self.locked = True
         if tag in VOID:
             if tag == "br" and self._buf is not None:
                 self._buf.append(" ")
             return
         if tag in TEXT:
             self._flush()
+        if len(self._stack) >= MAX_DEPTH:
+            raise _Enough
         hidden = (tag in DROP or "hidden" in a or a.get("aria-hidden", "").lower() == "true"
                   or bool(HIDDEN_STYLE.search(a.get("style", ""))))
         if tag in ("p", "li") and self._stack and self._stack[-1][0] == tag:   # 닫지 않은 <p>·<li>
-            self._stack.pop()
+            self._pop_to(len(self._stack) - 1)
         self._stack.append((tag, hidden))
-        if tag in TEXT and not self._hidden():
+        self._hidden += hidden
+        if tag in TEXT and not self._hidden:
             self._buf = []
 
     def handle_endtag(self, tag):
         if tag in TEXT:
             self._flush()
         for i in range(len(self._stack) - 1, -1, -1):
-            if self._stack[i][0] == tag:
-                del self._stack[i:]
+            name, hidden = self._stack[i]
+            if name == tag:
+                self._pop_to(i)
+                break
+            # 짝이 안 맞는 닫는 태그가 바깥 상자나 숨긴 상자를 닫지 못하게 — 헷갈리면 숨긴 쪽으로 둔다
+            if name in BOX and (hidden or tag not in BOX):
                 break
 
     def handle_data(self, data):
         if self._stack and self._stack[-1][0] == "title" and not self.title:
             self.title = clean(data)
-        elif self._buf is not None and not self._hidden():
+        elif self._buf is not None and not self._hidden:
             self._buf.append(data)
 
-    def close(self):
-        super().close()
-        self._flush()
 
-
-def extract(html_text: str) -> dict:
+def extract(html_text: str, deadline: float = float("inf")) -> dict:
     """{title, summary, text} — 화면에 보이는 것만. 유료 글이라고 밝힌 페이지는 문단을 쓰지 않는다."""
     p = _Page()
-    p.feed(html_text)
-    p.close()
+    try:
+        for i in range(0, len(html_text), CHUNK):
+            if time.monotonic() > deadline:
+                break
+            p.feed(html_text[i:i + CHUNK])
+        else:
+            if len(p.rawdata) <= CHUNK:   # 닫히지 않은 태그가 길게 남았으면 버린다
+                p.close()
+                p._flush()
+    except _Enough:
+        pass
     title = clean(p.meta.get("og:title") or p.title)[:300]
     summary = clean(p.meta.get("og:description") or p.meta.get("description") or p.meta.get("twitter:description"))[:1000]
-    text = "" if PAYWALLED.search(html_text) else "\n".join(p.blocks)[:MAX_CHARS]
+    locked = p.locked or PAYWALLED.search(html_text) or p.meta.get("article:content_tier", "").lower() in ("locked", "metered")
+    text = "" if locked else "\n".join(p.blocks)[:MAX_CHARS]
     return {k: v for k, v in (("title", title), ("summary", summary), ("text", text)) if v}
 
 
@@ -214,7 +275,7 @@ def read(url: str) -> dict:
             text = body.decode(charset, "replace")
         except LookupError:
             text = body.decode("utf-8", "replace")
-        return extract(text)
+        return extract(text, deadline)
     except Exception as e:
         log.info("공개된 부분을 읽지 못함 %s: %s", url[:120], e)
         return {}
