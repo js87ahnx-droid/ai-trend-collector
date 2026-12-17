@@ -6159,6 +6159,313 @@
    "origin": "latent.space",
    "why": "AI가 바이오 연구에서 실제로 무엇을 줄여 주는지 들어볼 수 있어요.",
    "pick": 3
+  },
+  {
+   "id": "ph-1365450",
+   "title": "Clueso AI",
+   "url": "https://www.producthunt.com/products/clueso",
+   "source": "ph",
+   "cat": "tool",
+   "headline": "채팅하듯 말로 지시해 영상을 편집하는 Clueso AI",
+   "tag": "영상 편집",
+   "detail": {
+    "seen": {
+     "title": "Clueso AI: 채팅으로 모든 영상을 편집하세요",
+     "summary": "채팅으로 지시해 영상을 편집하는 AI 도구입니다. 제품 데모, 교육, 온보딩 영상 제작용입니다. 화면 녹화·슬라이드·문서로 시작할 수 있고, 팀 피드백과 브랜드 키트(색상·폰트·로고) 적용도 지원합니다.",
+     "body": ""
+    },
+    "points": [],
+    "steps": [
+     "화면 녹화, 슬라이드, 문서 중 하나로 영상을 시작합니다.",
+     "바꾸고 싶은 부분을 평소 말투의 문장으로 채팅창에 지시합니다.",
+     "웹사이트 주소를 넣으면 색상·폰트·로고가 담긴 브랜드 키트가 만들어집니다.",
+     "팀원이 영상의 특정 시점에 의견을 남기면 AI가 그에 맞춰 수정합니다."
+    ],
+    "extra": "제품 페이지 소개 기준 내용이라 실제 품질과 요금 조건은 직접 확인해 보세요.",
+    "figure": null,
+    "terms": [
+     {
+      "term": "브랜드 키트",
+      "meaning": "회사의 색상·글꼴·로고를 모아 둔 디자인 규칙집입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-17T10:29:50Z",
+   "origin": "producthunt.com",
+   "why": "편집 프로그램을 몰라도 대화로 영상을 고칠 수 있어 업무 영상에 쓸 만해요.",
+   "pick": 5
+  },
+  {
+   "id": "news-cba98e7343",
+   "title": "앤트로픽, 클로드 코드에 실시간 음성 대화 도입...개발자와 말로 협업",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218555",
+   "source": "news",
+   "cat": "tool",
+   "headline": "Claude Code에 음성 대화 기능 추가, 웹·데스크톱 베타",
+   "tag": "음성",
+   "detail": {
+    "points": [
+     "앤트로픽이 Claude Code에 말로 지시하고 음성으로 결과를 듣는 기능을 넣었습니다.",
+     "웹과 데스크톱 앱(베타)에서 쓸 수 있고, 명령줄 버전은 아직 빠졌습니다.",
+     "Pro·Max·Ultra·Team 요금제 가입자가 대상입니다."
+    ],
+    "steps": [
+     "Pro, Max, Ultra, Team 중 한 요금제에 가입돼 있는지 확인합니다.",
+     "Claude Code를 웹 또는 데스크톱 앱에서 엽니다.",
+     "세션 화면에서 '클로드와 대화하기(Talk to Claude)'를 선택합니다.",
+     "만들 기능이나 고칠 내용을 말로 지시합니다.",
+     "작업이 끝나면 Claude가 음성으로 알려 주는 결과를 확인합니다."
+    ],
+    "extra": "클라우드 세션과 로컬 세션 모두 지원합니다. 같은 발표에서 데스크톱 앱에 '브로드캐스트 모드'도 추가됐습니다. 화면 공유 때 이메일, IP 주소, 결제 정보, API 키 같은 민감 정보를 자동으로 가립니다. 다만 모든 정보를 잡아내지는 못할 수 있고, 데스크톱 앱 화면에만 적용됩니다.",
+    "figure": {
+     "type": "flow",
+     "title": "음성 대화 사용 흐름",
+     "steps": [
+      "대화하기 선택",
+      "말로 작업 지시",
+      "Claude가 수행",
+      "음성으로 보고"
+     ]
+    },
+    "terms": [
+     {
+      "term": "API 키",
+      "meaning": "외부 서비스를 쓸 때 내 신원을 증명하는 비밀번호 같은 문자열입니다."
+     },
+     {
+      "term": "명령줄 버전",
+      "meaning": "검은 화면에 글자를 입력해 쓰는 방식의 프로그램입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-17T10:29:50Z",
+   "origin": "aitimes.com",
+   "why": "타자 대신 말로 지시하고 결과를 음성으로 듣는 기능이 웹·데스크톱 앱에 들어왔어요.",
+   "pick": 4
+  },
+  {
+   "id": "news-a69d53c116",
+   "title": "How Higgsfield built a fast-growing business around AI video",
+   "url": "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/",
+   "source": "news",
+   "cat": "voice",
+   "headline": "Higgsfield, 소비자 앱에서 기업 영상 도구로 방향을 틀어 성장",
+   "tag": "창업자",
+   "detail": {
+    "points": [
+     "Higgsfield는 창업 약 1년 만에 연환산 매출 3억 3,300만 달러에 도달했습니다.",
+     "앱 이용자는 많았지만 돈이 안 됐고, 전문 창작자를 영입하며 전환점을 맞았습니다.",
+     "자체 모델 경쟁보다 35개 이상의 외부 모델을 묶은 제작 플랫폼으로 승부합니다."
+    ],
+    "steps": [
+     "내 일에서 가장 불편한 점을 현업 전문가 몇 명에게 먼저 물어보세요. 이 회사는 크리에이티브 디렉터 인터뷰에서 카메라 제어라는 공통 문제를 찾았습니다.",
+     "AI 영상 도구를 고를 때 모델 하나만 보지 말고, 여러 모델을 한곳에서 쓸 수 있는지 확인하세요.",
+     "광고·홍보 영상을 만든다면 카메라 움직임을 세밀하게 지정할 수 있는 기능이 있는지 비교해 보세요.",
+     "개인 요금제로 먼저 써 보고, 팀 단위로 쓸 만하면 기업용 계약을 검토하세요."
+    ],
+    "extra": "수치는 기사에 소개된 회사 측 설명과 보도를 바탕으로 합니다. 약 150억 달러 기업가치는 투자 유치 추진 중이라는 보도 기준입니다.",
+    "figure": {
+     "type": "compare",
+     "title": "Higgsfield의 방향 전환",
+     "before": "일반 이용자용 모바일 앱. 두 달에 100만 명이 썼지만 수익은 거의 없었음",
+     "after": "전문 창작자·기업용 제작 플랫폼. 기업 고객이 매출의 60%",
+     "before_label": "소비자 앱",
+     "after_label": "기업용 플랫폼"
+    },
+    "terms": [
+     {
+      "term": "연환산 매출(run rate)",
+      "meaning": "최근 실적이 1년 내내 이어진다고 가정해 계산한 연 매출입니다."
+     },
+     {
+      "term": "월드 모델",
+      "meaning": "현실 세계의 움직임을 이해하고 흉내 내도록 만든 AI입니다."
+     },
+     {
+      "term": "순매출 유지율",
+      "meaning": "기존 고객이 1년 뒤 얼마나 더 쓰는지 보여 주는 수치입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-17T10:29:50Z",
+   "origin": "techcrunch.com",
+   "why": "공동창업자가 성장 비결과 경쟁사를 앞서는 전략을 직접 설명해요.",
+   "pick": 4
+  },
+  {
+   "id": "gn-39154",
+   "title": "Show GN: BrowserDo·Embiody 0.9 – AI 에이전트 전용 브라우저",
+   "url": "https://news.hada.io/topic?id=39154&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "gn",
+   "cat": "tool",
+   "headline": "AI가 백그라운드에서 일하는 에이전트용 브라우저 Embiody 베타",
+   "tag": "베타",
+   "detail": {
+    "points": [
+     "Embiody는 사람과 AI 에이전트가 함께 쓰는 브라우저로, 11월 15일 공개 베타가 시작됐어요.",
+     "에이전트 탭은 가려지거나 최소화돼도 전속력으로 돌고, 로그인·결제 때는 탭을 넘겨줘요.",
+     "연결 도구 BrowserDo는 Playwright MCP보다 토큰을 50% 미만으로 쓰고 무료예요."
+    ],
+    "steps": [
+     "Claude Desktop을 쓴다면 `BrowserDo MCP를 찾아서 설치해 줘`라고 요청해요.",
+     "Claude Code 등에서는 터미널에 `claude mcp add browserdo -- npx -y browserdo-mcp`를 입력해요.",
+     "Embiody 브라우저를 설치하고 에이전트에게 웹 작업을 맡겨요.",
+     "에이전트가 일하는 동안 평소처럼 다른 작업을 해요.",
+     "로그인·CAPTCHA·결제 화면에서 넘어온 탭을 직접 처리하고 다시 맡겨요."
+    ],
+    "extra": "0.9 프리뷰는 베타 단계라 기능이 바뀔 수 있어요. 회원가입 없이 무료로 쓸 수 있고, Codex·Cursor·VS Code Copilot·Gemini CLI도 지원한다고 해요. 결제나 로그인 정보는 직접 입력하는 편이 안전해요.",
+    "figure": {
+     "type": "flow",
+     "title": "사람과 에이전트의 역할 분담",
+     "steps": [
+      "에이전트에 작업 맡김",
+      "백그라운드에서 실행",
+      "로그인·결제 시 넘김",
+      "내가 처리 후 복귀"
+     ]
+    },
+    "terms": [
+     {
+      "term": "MCP",
+      "meaning": "AI 에이전트가 외부 도구를 쓰게 해 주는 공통 연결 규격이에요. 멀티탭 같은 콘센트 규격이에요."
+     },
+     {
+      "term": "토큰",
+      "meaning": "AI가 읽고 쓰는 글의 단위예요. 많이 쓸수록 비용과 시간이 늘어요."
+     },
+     {
+      "term": "Playwright MCP",
+      "meaning": "AI가 브라우저를 조작하게 해 주는 기존 도구예요."
+     }
+    ]
+   },
+   "collected_at": "2026-12-17T10:29:50Z",
+   "origin": "news.hada.io",
+   "why": "로그인·결제 때만 사람에게 넘겨주는 브라우저로, 누구나 설치해 볼 수 있어요.",
+   "pick": 3
+  },
+  {
+   "id": "ph-1366436",
+   "title": "Hermes Mobile",
+   "url": "https://www.producthunt.com/products/hermes-4",
+   "source": "ph",
+   "cat": "tool",
+   "headline": "Hermes Agent 공식 앱, 아이폰·안드로이드로 출시",
+   "tag": "모바일",
+   "detail": {
+    "seen": {
+     "title": "Hermes Mobile: Hermes Agent 공식 iOS·안드로이드 앱",
+     "summary": "Nous Research가 만든 Hermes Agent의 공식 모바일 앱입니다. 아이폰(App Store)과 안드로이드(Google Play)에서 쓸 수 있고, Product Hunt에는 무료로 올라와 있습니다.",
+     "body": "Hermes Cloud에서 에이전트를 띄우거나 Tailscale·SSH로 내 서버에 연결할 수 있습니다. 대화마다 모델을 바꾸고 MCP와 스킬을 관리합니다. 푸시 알림으로 작업을 받아 승인하며, 대화·스킬·메모리를 기기 간에 공유합니다."
+    },
+    "points": [],
+    "steps": [
+     "App Store나 Google Play에서 Hermes Mobile 앱을 설치합니다.",
+     "Hermes Cloud에서 새 에이전트를 만들거나, 내 서버를 Tailscale 또는 SSH로 연결합니다.",
+     "대화 중 필요하면 모델을 바꿔 가며 씁니다.",
+     "푸시 알림으로 온 작업을 앱에서 바로 승인합니다."
+    ],
+    "extra": "알림 필터를 켜면 모바일과 데스크톱에서 같은 알림이 중복으로 오는 것을 줄일 수 있다고 합니다. 세부 설정과 요금 조건은 확인하지 못했으니 설치 전에 스토어 설명을 살펴보세요.",
+    "figure": null,
+    "terms": [
+     {
+      "term": "MCP",
+      "meaning": "AI가 외부 도구와 자료에 연결되게 해 주는 공통 규격으로, 멀티탭 같은 역할입니다."
+     },
+     {
+      "term": "Tailscale",
+      "meaning": "내 기기와 서버를 인터넷 너머에서 안전하게 이어 주는 가상 전용망 서비스입니다."
+     },
+     {
+      "term": "SSH",
+      "meaning": "멀리 있는 컴퓨터에 안전하게 접속하는 방식으로, 암호가 걸린 원격 열쇠와 같습니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-17T10:29:50Z",
+   "origin": "producthunt.com",
+   "why": "AI 비서를 폰에서 바로 쓸 수 있게 된 공식 앱이에요.",
+   "pick": 3
+  },
+  {
+   "id": "news-3bf7f4bcff",
+   "title": "PerfectTed is making AI everyone’s advantage",
+   "url": "https://openai.com/business/customer-stories/perfectted",
+   "source": "news",
+   "cat": "biz",
+   "headline": "PerfectTed, 전 직원이 AI로 일하는 말차 회사가 된 방법",
+   "tag": "사례",
+   "detail": {
+    "points": [
+     "PerfectTed는 ChatGPT, Codex, OpenAI API를 창작과 업무 자동화에 씁니다.",
+     "행사팀은 자동화로 약 600시간을 돌려받았고, 캠페인 준비는 몇 달에서 몇 주로 줄었습니다.",
+     "AI 전담 팀이 교육과 보안·문서화를 맡고, 직원 10%가 자동화 챔피언으로 참여합니다."
+    ],
+    "steps": [
+     "내 업무를 할 일 목록이 아니라 풀어야 할 문제로 다시 적어 봅니다.",
+     "매일 반복해서 쓰는 업무 하나를 골라 AI로 해결해 봅니다.",
+     "아이디어는 음성 메모로 설명하고 AI와 시안을 함께 다듬습니다.",
+     "요청 접수처럼 반복되는 일은 AI가 추천하게 하되 사람이 확인한 뒤 실행합니다.",
+     "잘된 방법과 실패한 방법을 동료와 정기적으로 공유합니다."
+    ],
+    "extra": "회사가 직접 밝힌 사례라 성과 수치는 홍보 성격이 있습니다. 자동화한 일이 다른 사람이 의존하는 단계가 되면 보안과 문서화를 챙기는 점이 참고할 만합니다.",
+    "figure": {
+     "type": "compare",
+     "title": "마케팅 캠페인 준비 기간",
+     "before": "기획부터 실행까지 몇 달",
+     "after": "몇 주로 단축",
+     "before_label": "AI 도입 전",
+     "after_label": "AI 도입 후"
+    },
+    "terms": [
+     {
+      "term": "Codex",
+      "meaning": "사람이 말로 설명하면 프로그램 코드를 대신 짜 주는 OpenAI의 도구입니다."
+     },
+     {
+      "term": "API",
+      "meaning": "내 업무 시스템에 AI 기능을 연결해 주는 접속 통로입니다."
+     },
+     {
+      "term": "ARR",
+      "meaning": "1년 동안 꾸준히 들어오는 매출 규모를 뜻합니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-17T10:29:50Z",
+   "origin": "openai.com",
+   "why": "작은 소비재 브랜드가 AI로 업무를 줄이고 해외로 키운 사례예요.",
+   "pick": 3
+  },
+  {
+   "id": "ph-1364391",
+   "title": "Vocci",
+   "url": "https://www.producthunt.com/products/vocci",
+   "source": "ph",
+   "cat": "tool",
+   "headline": "대화 내용을 AI가 할 일로 바꿔 Claude·Codex에 넘기는 Vocci",
+   "tag": "할 일",
+   "detail": {
+    "seen": {
+     "title": "Vocci: 대화를 Claude·Codex용 작업으로 바꿔 주는 도구",
+     "summary": "실제 대화와 온라인 회의를 기록해 Claude나 Codex에 맡길 작업으로 바꿉니다. 전용 링 기기, 모바일 앱, 데스크톱 앱으로 구성됩니다.",
+     "body": ""
+    },
+    "points": [],
+    "steps": [],
+    "extra": "페이지 요약에 따르면 Mac·Windows 데스크톱 앱은 무료이고 월 300분 전사가 포함됩니다. 링은 별도 구매입니다. 회의 봇 없이 온라인 미팅을 기록한다고 합니다.",
+    "figure": null,
+    "terms": [
+     {
+      "term": "전사",
+      "meaning": "말한 내용을 글자로 옮겨 적는 일입니다. 속기사가 받아 적는 것과 비슷합니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-17T10:29:50Z",
+   "origin": "producthunt.com",
+   "why": "회의나 대화에서 나온 일을 AI에게 바로 맡길 수 있어요.",
+   "pick": 3
   }
  ]
 }
