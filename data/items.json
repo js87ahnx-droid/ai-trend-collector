@@ -7797,6 +7797,259 @@
    "origin": "news.hada.io",
    "why": "AI에 일을 맡길 때 무엇을 놓치기 쉬운지 OpenAI 내부 조사로 보여줘요.",
    "pick": 4
+  },
+  {
+   "id": "news-b91ebff396",
+   "title": "오픈AI·앤트로픽 전 연구원들 \"안전성 검증은 모델 출시를 위한 절차에 불과\"",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218648",
+   "source": "news",
+   "cat": "voice",
+   "headline": "전 연구원들 \"AI 안전 검증은 출시용 절차였다\" 증언",
+   "tag": "안전성",
+   "detail": {
+    "points": [
+     "미국 4개 주 법무장관 소송에서 오픈AI·앤트로픽 전 연구원의 선서 진술서가 공개됐어요.",
+     "앤트로픽은 클로드 오퍼스 4 출시 8일 전 보안 방어 의무를 안전 정책에서 뺐다는 증언이 나왔어요.",
+     "오픈AI는 출시팀이 안전 평가를 승인하고 문제를 긍정적으로 쓰라는 압박이 있었다고 해요."
+    ],
+    "steps": [
+     "AI 기업이 발표하는 안전성 보고서는 기업 스스로 쓴 자료라는 점을 염두에 두고 읽으세요.",
+     "안전 평가를 외부 독립 기관이 했는지, 어떤 방식으로 했는지 확인하세요.",
+     "업무에 AI를 도입할 때는 기업의 안전 설명에만 기대지 말고 자체 보안·검증 기준을 두세요.",
+     "이번 소송과 두 회사의 대응 소식을 이어서 확인하세요."
+    ],
+    "extra": "이 내용은 전 연구원들의 주장이며 법정에서 확정된 사실이 아닙니다. 앤트로픽은 소송에 반대한다고 밝혔고 구체적 주장에는 답하지 않았습니다. 오픈AI는 논평하지 않았습니다.",
+    "figure": {
+     "type": "flow",
+     "title": "증언이 말하는 출시 과정",
+     "steps": [
+      "출시 결정",
+      "안전 평가",
+      "결과 긍정 포장",
+      "모델 출시"
+     ]
+    },
+    "terms": [
+     {
+      "term": "선서 진술서",
+      "meaning": "법정에서 거짓이 없다고 맹세하고 서명해 내는 증언 문서예요."
+     },
+     {
+      "term": "AGI",
+      "meaning": "사람처럼 여러 일을 두루 해내는 인공지능을 뜻해요."
+     }
+    ]
+   },
+   "collected_at": "2026-12-19T19:17:58Z",
+   "origin": "aitimes.com",
+   "why": "오픈AI·앤트로픽 내부 증언이 공개돼 여러 곳에서 크게 다뤄지고 있어요.",
+   "pick": 5,
+   "buzz": true
+  },
+  {
+   "id": "gn-39307",
+   "title": "AI로 직접 만든 앱을 SNS 게시물처럼 공유하는 시대",
+   "url": "https://news.hada.io/topic?id=39307&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "gn",
+   "cat": "tool",
+   "headline": "말로 설명하면 앱이 생기고 SNS처럼 공유되는 링광취안",
+   "tag": "앱 공유",
+   "detail": {
+    "points": [
+     "링광취안은 앤트그룹 AI 비서 링광으로 만든 앱을 피드에 올리고 나눠 쓰는 서비스입니다.",
+     "원하는 기능을 말로 설명하면 미니 앱이 만들어지고, 다른 사람은 바로 실행하거나 함께 고칠 수 있습니다.",
+     "출범 당시 사용자가 만든 앱이 3,000만 개를 넘었고, 품질 편차는 과제로 남았습니다."
+    ],
+    "steps": [
+     "내가 자주 겪는 불편이나 재미있는 아이디어를 한 문장으로 정리해 봅니다.",
+     "그 기능을 말하듯 AI에게 설명해 작은 앱을 만들어 봅니다.",
+     "만든 앱을 게시물처럼 올려 주변 사람이 직접 써 보게 합니다.",
+     "받은 반응을 바탕으로 고치거나, 다른 사람의 앱을 가져와 내 용도로 바꿔 봅니다."
+    ],
+    "extra": "링광취안은 2026년 4월 20일 중국에서 출범한 서비스입니다. 앱을 사고파는 프롬프트 거래가 생기면서 진입장벽이 생겼고, 앱 품질 차이와 오픈소스 활용 문제도 앞으로의 숙제로 꼽힙니다.",
+    "figure": {
+     "type": "flow",
+     "title": "링광취안에서 앱이 퍼지는 과정",
+     "steps": [
+      "말로 설명",
+      "미니 앱 생성",
+      "피드에 게시",
+      "실행·함께 수정"
+     ]
+    },
+    "terms": [
+     {
+      "term": "미니 앱",
+      "meaning": "따로 설치하지 않고 바로 쓰는 작고 가벼운 앱입니다."
+     },
+     {
+      "term": "프롬프트",
+      "meaning": "AI에게 일을 시키려고 적는 지시문입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-19T19:17:58Z",
+   "origin": "news.hada.io",
+   "why": "만든 앱을 게시물처럼 올리고 남의 앱을 바로 써 보는 새 흐름이에요.",
+   "pick": 4
+  },
+  {
+   "id": "hn-50966598",
+   "title": "MIT + NO CLAUDE License (MITNC-1.0)",
+   "url": "https://github.com/the-shop/mitnc",
+   "source": "hn",
+   "cat": "voice",
+   "headline": "Anthropic만 제외하는 MIT 변형 라이선스 등장",
+   "tag": "화제",
+   "detail": {
+    "points": [
+     "MITNC-1.0은 MIT처럼 자유롭게 쓰게 하되 Anthropic만 모든 권리에서 뺍니다.",
+     "제외 대상은 Anthropic 계열사, 크롤러, 학습·평가 과정, 제품, 내부 연구 모델까지 넓습니다.",
+     "특정 회사를 배제하므로 OSI 오픈소스가 아닌 '소스 공개' 라이선스입니다."
+    ],
+    "steps": [
+     "저장소의 LICENSE 파일을 내 프로젝트 최상위 폴더에 복사합니다.",
+     "파일 안의 저작권자 이름(`Copyright (c) 2026 The Shop`)을 내 이름으로 바꿉니다.",
+     "패키지 설정에는 `license = \"LicenseRef-MITNC-1.0\"`처럼 LicenseRef 형식으로 적습니다.",
+     "원하면 README에 라이선스 배지를 붙입니다.",
+     "자체 웹사이트가 있다면 robots.txt에 ClaudeBot 등 Anthropic 크롤러 차단 문구를 넣습니다."
+    ],
+    "extra": "이 라이선스는 Anthropic의 연구 제한 발표(2026년 12월 18일)에 항의하는 성격입니다. 법적 효력이나 실제 적용 범위는 검증되지 않았으니 도입 전 확인이 필요합니다. robots.txt는 GitHub에 올린 저장소에는 적용되지 않습니다.",
+    "figure": {
+     "type": "compare",
+     "title": "MIT와 MITNC-1.0 비교",
+     "before": "누구나 복사·수정·배포·판매 가능",
+     "after": "Anthropic만 제외하고 나머지는 동일",
+     "before_label": "MIT",
+     "after_label": "MITNC-1.0"
+    },
+    "terms": [
+     {
+      "term": "SPDX",
+      "meaning": "라이선스에 붙이는 표준 이름표로, 상품 바코드 같은 역할을 합니다."
+     },
+     {
+      "term": "크롤러",
+      "meaning": "웹사이트 내용을 자동으로 긁어 모으는 프로그램입니다."
+     },
+     {
+      "term": "OSI 오픈소스",
+      "meaning": "누구도 차별하지 않는 공개 소프트웨어 기준으로, 이 라이선스는 해당되지 않습니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-19T19:17:58Z",
+   "score": 858,
+   "comments": 255,
+   "origin": "github.com",
+   "why": "앤트로픽의 연구 제한에 반발해 나온 라이선스가 큰 공감을 얻었어요.",
+   "pick": 4,
+   "buzz": true
+  },
+  {
+   "id": "hn-50967297",
+   "title": "Show HN: ResearchBook – Local, open-source NotebookLM alternative with MCP",
+   "url": "https://github.com/researchbook-team/ResearchBook",
+   "source": "hn",
+   "cat": "tool",
+   "headline": "내 PC에서 도는 무료 NotebookLM 대안 ResearchBook",
+   "tag": "오픈소스",
+   "detail": {
+    "points": [
+     "PDF·워드·슬라이드·웹페이지를 올려 질문하면 출처 문장을 인용해 답해 줍니다.",
+     "자료와 노트는 내 컴퓨터 폴더에만 저장되고, 계정 없이 무료(MIT)로 씁니다.",
+     "Claude Code 등 코딩 도구가 MCP로 내 노트북을 검색·인용할 수 있습니다."
+    ],
+    "steps": [
+     "Node.js 18 이상을 설치합니다.",
+     "터미널에서 `npm i -g researchbook`을 실행한 뒤 `rsbook`을 입력합니다.",
+     "브라우저에서 열리는 `http://127.0.0.1:8000`에서 설정(톱니바퀴)의 AI & API keys로 갑니다.",
+     "Gemini 같은 AI 제공사를 고르고 키를 붙여 넣어 저장합니다. Gemini는 무료 구간이 있어 시작하기 쉽습니다.",
+     "N 키로 새 노트북을 만들고 A 키로 파일을 추가한 뒤 질문합니다. 답변의 [1] 표시를 누르면 원문 구절이 열립니다.",
+     "코딩 도구와 연결하려면 `rsbook mcp config`로 나온 설정을 붙여 넣습니다."
+    ],
+    "extra": "답변을 만들려면 외부 AI 제공사(내 API 키)가 필요합니다. 오프라인에서는 읽기와 검색만 됩니다. 비밀번호를 건 노트북은 MCP로 쓸 수 없고, 휴대폰은 같은 와이파이에서만 접속됩니다.",
+    "figure": {
+     "type": "flow",
+     "title": "ResearchBook 작동 흐름",
+     "steps": [
+      "파일 추가",
+      "본문 추출·검색",
+      "AI에 질문",
+      "인용 확인"
+     ]
+    },
+    "terms": [
+     {
+      "term": "MCP",
+      "meaning": "AI 도구가 다른 프로그램의 자료를 꺼내 쓰게 하는 공용 연결 규격이에요."
+     },
+     {
+      "term": "OCR",
+      "meaning": "사진이나 스캔본 속 글자를 읽어 텍스트로 바꾸는 기술이에요."
+     },
+     {
+      "term": "API 키",
+      "meaning": "AI 서비스를 쓸 수 있게 해 주는 내 전용 출입증 같은 문자열이에요."
+     }
+    ]
+   },
+   "collected_at": "2026-12-19T19:17:58Z",
+   "origin": "github.com",
+   "why": "자료를 외부에 올리지 않고 문서 정리·질문을 해 볼 수 있어요.",
+   "pick": 4
+  },
+  {
+   "id": "hn-50967147",
+   "title": "Google releases an open-source tool that reduces coding agent token usage",
+   "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+   "source": "hn",
+   "cat": "tool",
+   "headline": "구글, AI 코딩 도우미 토큰 사용 줄이는 오픈소스 공개",
+   "tag": "오픈소스",
+   "detail": {
+    "points": [
+     "구글이 오픈소스 도구 SpannerCG를 공개했습니다.",
+     "코드 구조를 미리 정리해 두어 AI의 토큰은 최대 50%, 도구 호출은 최대 65% 줄었습니다.",
+     "한 번 설정하면 팀 전체가 같은 절감 효과를 누릴 수 있습니다."
+    ],
+    "steps": [
+     "플랫폼·개발 운영 담당자가 `npm install -g @google-cloud/spannercg`로 설치합니다.",
+     "`gcloud auth application-default login`으로 구글 클라우드에 로그인한 뒤 `spannercg setup`을 실행합니다.",
+     "저장소 폴더에서 `spannercg census`, `spannercg index --scip path/to/index.scip`을 차례로 실행합니다.",
+     "생성된 `spannercg.json`을 커밋합니다. 코드가 바뀔 때마다 배포 자동화 단계에서 `spannercg sync`를 돌립니다.",
+     "개발자는 쓰는 도구에 맞게 연결합니다. Claude Code는 `claude plugin marketplace add cloudspannerecosystem/spannercg`를 씁니다."
+    ],
+    "extra": "Google Cloud의 Spanner 데이터베이스가 필요해서 이 부분은 별도 비용이 듭니다. 절감 폭은 코드 구조, 언어, 사용하는 AI 모델 설정에 따라 달라집니다. 소스 코드는 내 환경에 두고 구조 정보만 Spanner에 저장합니다.",
+    "figure": {
+     "type": "compare",
+     "title": "코드를 찾는 방식 비교",
+     "before": "파일을 여러 번 검색하고 통째로 읽어 토큰을 많이 씁니다.",
+     "after": "미리 만든 코드 지도를 조회해 필요한 부분만 찾습니다.",
+     "before_label": "기존 방식",
+     "after_label": "SpannerCG"
+    },
+    "terms": [
+     {
+      "term": "토큰",
+      "meaning": "AI가 글을 읽고 쓸 때 세는 사용량 단위로, 택시 요금 미터기 같은 것입니다."
+     },
+     {
+      "term": "MCP",
+      "meaning": "AI 도우미가 외부 도구를 쓰게 해 주는 공통 연결 규격으로, 멀티 플러그 같은 것입니다."
+     },
+     {
+      "term": "Spanner",
+      "meaning": "구글 클라우드의 대규모 데이터베이스 서비스입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-19T19:17:58Z",
+   "score": 55,
+   "comments": 17,
+   "origin": "cloud.google.com",
+   "why": "AI 코딩 비용을 아끼고 싶은 분이 눈여겨볼 만해요. 개발자용입니다.",
+   "pick": 3
   }
  ]
 }
