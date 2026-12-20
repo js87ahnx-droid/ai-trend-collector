@@ -8262,6 +8262,117 @@
    "origin": "threads.com",
    "why": "클로드 화면에 필요한 기능을 더하는 방법을 설치부터 차근차근 알려 줘요.",
    "pick": 4
+  },
+  {
+   "id": "gn-39358",
+   "title": "AI를 이용한 1인 스타트업 리서치 – AI로 혼자 제품을 만들고 운영하는 방법을 정리한 웹 책",
+   "url": "https://news.hada.io/topic?id=39358&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "gn",
+   "cat": "biz",
+   "headline": "AI로 혼자 제품을 만들고 운영하는 법을 다룬 웹 책",
+   "tag": "1인 창업",
+   "detail": {
+    "seen": {
+     "title": "AI를 이용한 1인 스타트업 리서치 – AI로 혼자 제품을 만들고 운영하는 방법을 정리한 웹 책",
+     "summary": "저자가 개발자 관점에서 조사하고 직접 실험한 내용을 4부(개념·도구·실행·결론)로 묶었어요. 여기서 '1인'은 결정과 책임을 지는 한 사람과 일을 나눠 맡는 AI 에이전트들을 뜻해요.",
+     "body": ""
+    },
+    "points": [],
+    "steps": [
+     "AI 업무 경험이 없다면 개념부와 도구부를 필요할 때 참고서처럼 찾아보세요.",
+     "AI 업무 경험이 있다면 실행부부터 순서대로 읽어 보세요.",
+     "새 기술은 많이 아는 데 그치지 말고, 작게 붙여 써 본 뒤 남길지 버릴지 정하세요."
+    ],
+    "extra": "법인 설립, 세무, 투자 유치 같은 일반 창업 절차는 다루지 않아요. 모델명과 가격처럼 빨리 바뀌는 정보는 '기준 시점' 박스로 따로 표시하고, 도구가 바뀌면 책도 고쳐 나간다고 해요.",
+    "figure": null,
+    "terms": []
+   },
+   "collected_at": "2026-12-20T18:48:20Z",
+   "origin": "news.hada.io",
+   "why": "혼자 사업을 꾸리는 실제 경험과 실험이 정리돼 있어요.",
+   "pick": 5
+  },
+  {
+   "id": "gn-39359",
+   "title": "Show GN: git-ai-lens - AI가 짠 코드, 2주 뒤에 몇 %나 살아남았을까?",
+   "url": "https://news.hada.io/topic?id=39359&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "gn",
+   "cat": "tool",
+   "headline": "AI가 짠 코드가 2주 뒤 얼마나 남는지 재 보는 도구",
+   "tag": "오픈소스",
+   "detail": {
+    "points": [
+     "git-ai-lens는 내 컴퓨터의 Git 기록만으로 AI 코드와 사람 코드의 14일 생존율을 비교합니다.",
+     "Claude Code, Cursor, Copilot, Codex, Gemini CLI 등 8개 에이전트를 커밋 기록으로 자동 구분합니다.",
+     "48시간 안에 같은 파일을 계속 고친 '삽질 핫스팟'도 찾아 줍니다."
+    ],
+    "steps": [
+     "파이썬이 설치된 PC에서 `pip install git+https://github.com/Liuese0/git-ai-lens.git`로 설치합니다.",
+     "`git-ai-lens --demo`로 먼저 데모 결과를 확인합니다.",
+     "분석할 Git 저장소에서 실행해 AI 코드와 사람 코드의 생존율을 비교해 봅니다.",
+     "삽질 핫스팟으로 뽑힌 파일은 AI에게 맡긴 방식이나 지시를 다시 점검합니다.",
+     "결과는 README용 SVG 카드나 HTML 리포트로 뽑아 팀에 공유할 수 있습니다."
+    ],
+    "extra": "줄 단위로 추적하지 않고 파일 단위로 어림잡아 계산하므로, 숫자는 정밀한 값이 아니라 경향으로 보는 편이 좋습니다. 에이전트 구분은 커밋에 남은 표시에 의존하므로, 표시가 없는 커밋은 사람 코드로 잡힐 수 있습니다.",
+    "figure": {
+     "type": "flow",
+     "title": "분석 흐름",
+     "steps": [
+      "Git 기록 읽기",
+      "AI 커밋 구분",
+      "14일 생존율 계산",
+      "리포트 출력"
+     ]
+    },
+    "terms": [
+     {
+      "term": "생존율",
+      "meaning": "쓴 코드 중 2주 뒤에도 지워지거나 다시 쓰이지 않고 남은 비율입니다."
+     },
+     {
+      "term": "Git 트레일러",
+      "meaning": "커밋 메시지 끝에 붙는 꼬리표로, 누가 만들었는지 같은 정보를 적어 둡니다."
+     },
+     {
+      "term": "CLI",
+      "meaning": "마우스 대신 글자 명령으로 쓰는 프로그램입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-20T18:48:20Z",
+   "origin": "news.hada.io",
+   "why": "AI 작업물이 실제로 쓸모 있었는지 숫자로 확인해 볼 수 있어요.",
+   "pick": 3
+  },
+  {
+   "id": "gnp-39363",
+   "title": "이미 너무 늦었다: AI와 지식재산권의 종말",
+   "url": "https://news.hada.io/topic?id=39363&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "gnp",
+   "cat": "voice",
+   "headline": "AI로 제작비가 0에 가까워지면 지식재산 사업은 끝난다는 주장",
+   "tag": "에세이",
+   "detail": {
+    "seen": {
+     "title": "이미 너무 늦었다: AI와 지식재산권의 종말",
+     "summary": "AI 때문에 디지털 제품을 만드는 비용이 0에 가까워진다고 봅니다. 그러면 미국이 40년간 보상해 온 지식재산권 중심 사업 모델도 수명을 다한다는 주장입니다.",
+     "body": "글쓴이는 소프트웨어 엔지니어를 기존 비용의 100분의 1로 쓸 수 있고, 미술·음악·영상 일자리도 위협받는다고 봅니다. 물건을 만드는 comma는 가치가 남지만, tinygrad는 소프트웨어 가치가 0이 될 것으로 본다고 합니다. 세금신고서 오류를 AI로 찾은 경험도 사례로 듭니다."
+    },
+    "points": [],
+    "steps": [],
+    "extra": "개인의 전망을 담은 의견 글입니다. 사실로 확정된 예측이 아니라 글쓴이의 시각으로 읽는 편이 좋습니다.",
+    "figure": null,
+    "terms": [
+     {
+      "term": "지식재산권",
+      "meaning": "글·그림·코드처럼 머리로 만든 결과물에 붙는 소유권으로, 남이 함부로 못 쓰게 막는 울타리입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-20T18:48:20Z",
+   "origin": "news.hada.io",
+   "why": "AI가 사업 모델을 어떻게 흔드는지 한 시각을 볼 수 있어요.",
+   "pick": 3
   }
  ]
 }

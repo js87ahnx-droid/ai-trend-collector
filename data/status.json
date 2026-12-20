@@ -1,13 +1,13 @@
 {
- "last_run": "2026-12-20T13:46:28Z",
+ "last_run": "2026-12-20T18:48:20Z",
  "sources": {
   "gn": {
    "fetched": 20,
-   "kept": 0
+   "kept": 3
   },
   "hn": {
-   "fetched": 25,
-   "kept": 1
+   "fetched": 27,
+   "kept": 0
   },
   "gpters": {
    "fetched": 0,
@@ -15,8 +15,8 @@
    "kept": 0
   },
   "feeds": {
-   "fetched": 29,
-   "kept": 3
+   "fetched": 32,
+   "kept": 0
   },
   "websearch": {
    "fetched": 0,
@@ -24,19 +24,18 @@
    "kept": 0
   },
   "threads": {
-   "fetched": 10,
-   "note": "프로필 6곳 중 6곳 읽음 · 새 글 10건",
-   "kept": 2
+   "fetched": 0,
+   "kept": 0
   }
  },
  "threads_searched_at": "2026-12-20T13:46:28Z",
  "run": {
-  "candidates": 84,
-  "ai_filtered": 26,
-  "new": 19,
-  "labeled": 6,
-  "added": 6,
-  "total": 175,
-  "skip_memory": 404
+  "candidates": 79,
+  "ai_filtered": 17,
+  "new": 12,
+  "labeled": 3,
+  "added": 3,
+  "total": 178,
+  "skip_memory": 413
  }
 }
