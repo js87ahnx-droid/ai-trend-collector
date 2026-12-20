@@ -8167,6 +8167,155 @@
    "origin": "threads.com",
    "why": "직접 운영하는 분은 보안 수정판으로 바로 바꾸는 게 안전해요.",
    "pick": 3
+  },
+  {
+   "id": "hn-50971112",
+   "title": "Don't pay Claude API rates",
+   "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+   "source": "hn",
+   "cat": "tip",
+   "headline": "Claude API는 같은 성능 대비 비싸다는 주장",
+   "tag": "비용 절약",
+   "detail": {
+    "points": [
+     "필자는 Claude API가 같은 성능의 다른 모델보다 작업당 비용이 훨씬 높다고 봅니다.",
+     "비용 차이의 핵심은 Claude가 같은 일을 하는 데 토큰을 훨씬 많이 쓴다는 점입니다.",
+     "Fable 5.2만 비용 대비 성능 최전선에 있고, 나머지 Claude 모델은 다른 모델에 밀립니다."
+    ],
+    "steps": [
+     "지금 쓰는 모델이 작업 한 건당 얼마가 드는지 먼저 계산합니다. 토큰 단가만 보지 않습니다.",
+     "Artificial Analysis의 Intelligence Index에서 같은 점수대의 다른 모델을 찾아 비용을 비교합니다.",
+     "필자 사례를 참고합니다. Sonnet 5.5(높은 노력 설정)를 GPT-6.3 Sol(최대 설정)로 바꾸면 점수가 20점 오르고 비용은 38% 줄었습니다.",
+     "내 업무 몇 건으로 직접 시험해 보고 바꿀지 정합니다."
+    ],
+    "extra": "필자 개인의 분석이고, 지표는 종합 벤치마크 하나에 기대고 있습니다. 가격과 모델은 자주 바뀝니다. 이 글은 API 요금 이야기이고, 구독 요금제와는 다릅니다.",
+    "figure": {
+     "type": "compare",
+     "title": "Claude Fable 5.2 대 GPT-6.3 Astra",
+     "before": "점수 +0.74점 더 높음, 비용은 4.3배",
+     "after": "점수는 조금 낮지만 비용은 1/4 수준",
+     "before_label": "Fable 5.2",
+     "after_label": "GPT-6.3 Astra"
+    },
+    "terms": [
+     {
+      "term": "토큰",
+      "meaning": "AI가 글을 읽고 쓰는 단위로, 택시 미터기의 거리처럼 요금의 기준이 됩니다."
+     },
+     {
+      "term": "파레토 최전선",
+      "meaning": "비용과 성능 모두에서 다른 모델에 밀리지 않는 모델들이 이루는 경계선입니다."
+     },
+     {
+      "term": "Intelligence Index",
+      "meaning": "여러 시험 점수를 합쳐 AI 성능을 한 숫자로 나타낸 종합 성적표입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-20T01:24:52Z",
+   "score": 353,
+   "comments": 181,
+   "origin": "lukasschwab.me",
+   "why": "Hacker News에서 353점을 받은 글로, AI 이용료를 아끼는 방법이 담긴 듯해요.",
+   "pick": 6,
+   "buzz": true
+  },
+  {
+   "id": "gnp-39327",
+   "title": "알리바바, 한 번에 최대 45초 영상을 생성하는 AI 모델 HappyWan 공개",
+   "url": "https://news.hada.io/topic?id=39327&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "gnp",
+   "cat": "tool",
+   "headline": "알리바바 HappyWan, 한 번에 45초 영상과 소리까지 생성",
+   "tag": "영상 생성",
+   "detail": {
+    "points": [
+     "HappyWan은 한 번에 2~45초 영상을 대사·배경음악·효과음과 함께 만듭니다.",
+     "이미지 50장, 영상 10개, 오디오 10개까지 참조 자료로 넣어 인물과 동작을 지정합니다.",
+     "1080p 기준 초당 0.20달러이고, 45초 영상은 약 9달러입니다."
+    ],
+    "steps": [
+     "HappyWan 공식 사이트, Alibaba Cloud Model Studio, Qwen Cloud 중 한 곳에서 접속합니다.",
+     "인물 사진, 참고 영상, 목소리 샘플 등 참조 자료를 준비합니다.",
+     "프롬프트에서 `@Image1`, `@Video1`, `@Audio1`처럼 자료를 불러 원하는 장면을 설명합니다.",
+     "길이(2~45초)와 해상도(480p~1080p)를 고릅니다. 비용을 줄이려면 낮은 해상도로 먼저 시험합니다.",
+     "결과가 아쉬우면 영상 전체를 다시 만들지 말고 편집·확장 기능으로 일부만 고칩니다."
+    ],
+    "extra": "가격은 싱가포르 리전 기준입니다. 4K·HDR은 Prime 모델에서 지원합니다. 긴 영상은 비용이 빠르게 커지므로 짧고 낮은 해상도로 먼저 확인하는 편이 좋습니다.",
+    "figure": {
+     "type": "bars",
+     "title": "해상도별 초당 가격",
+     "unit": "달러/초",
+     "bars": [
+      {
+       "label": "480p",
+       "value": 0.05
+      },
+      {
+       "label": "720p",
+       "value": 0.1
+      },
+      {
+       "label": "1080p",
+       "value": 0.2
+      }
+     ]
+    },
+    "terms": [
+     {
+      "term": "프롬프트",
+      "meaning": "AI에게 원하는 결과를 설명해 주는 지시문입니다."
+     },
+     {
+      "term": "참조 자료",
+      "meaning": "AI가 보고 따라 하도록 넣어 주는 견본 사진·영상·소리입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-20T01:24:52Z",
+   "origin": "news.hada.io",
+   "why": "대사·배경음악까지 담긴 긴 영상을 만들고 한국어도 지원해요.",
+   "pick": 5
+  },
+  {
+   "id": "hn-50971152",
+   "title": "Show HN: Ghostless – Direct ATS job index with listing-age heuristics and MCP",
+   "url": "https://ghostless.whitebeach-f6053e4d.centralindia.azurecontainerapps.io/",
+   "source": "hn",
+   "cat": "tool",
+   "headline": "기업 채용 페이지 공고를 게시·갱신 시점과 함께 찾는 도구",
+   "tag": "구직",
+   "detail": {
+    "seen": {
+     "title": "Ghostless: 채용 공고 날짜 추측을 줄여 주는 직접 수집 공고 검색 도구",
+     "summary": "기업의 채용 관리 시스템에 올라온 공고를 직무와 도시로 검색합니다. 날짜와 갱신 신호를 보여 주며, 지원 가능 여부는 회사 사이트에서 확인하라고 안내합니다.",
+     "body": "페이지에는 이력서를 선택해 올려 맞춤 필터를 쓰는 기능이 있습니다. 결과를 RSS 주소로 복사하거나 최대 500행까지 CSV로 내려받을 수 있습니다. 개인 추적 기록은 브라우저 안에 보관된다고 합니다."
+    },
+    "points": [],
+    "steps": [
+     "사이트에서 찾는 직무와 도시를 입력해 공고를 검색합니다.",
+     "원하면 이력서를 올려 조건에 맞게 걸러 봅니다.",
+     "각 공고의 날짜와 갱신 신호를 확인해 오래된 공고인지 가늠합니다.",
+     "지원 전에 해당 회사 채용 사이트에서 공고가 아직 열려 있는지 확인합니다.",
+     "결과가 많으면 RSS 주소를 복사하거나 CSV로 내려받아 따로 관리합니다."
+    ],
+    "extra": "공고가 오래 내려가지 않는 '유령 공고'를 피하려는 도구로 보입니다. 날짜 판단 기준과 MCP 연동 방식은 확인한 범위에서 자세히 나오지 않았습니다. 최종 판단은 회사 사이트에서 하세요.",
+    "figure": null,
+    "terms": [
+     {
+      "term": "MCP",
+      "meaning": "AI 도구가 외부 서비스의 데이터를 꺼내 쓰게 하는 공통 연결 규격입니다."
+     },
+     {
+      "term": "RSS",
+      "meaning": "새 글이 올라오면 자동으로 알려 주는 구독용 주소입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-20T01:24:52Z",
+   "origin": "ghostless.whitebeach-f6053e4d.centralindia.azurecontainerapps.io",
+   "why": "공고가 얼마나 오래됐는지 가늠하며 구직할 때 참고할 만해요.",
+   "pick": 3
   }
  ]
 }
