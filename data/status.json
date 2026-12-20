@@ -1,13 +1,13 @@
 {
- "last_run": "2026-12-20T01:24:52Z",
+ "last_run": "2026-12-20T07:04:00Z",
  "sources": {
   "gn": {
    "fetched": 20,
-   "kept": 1
+   "kept": 2
   },
   "hn": {
    "fetched": 25,
-   "kept": 2
+   "kept": 1
   },
   "gpters": {
    "fetched": 0,
@@ -15,8 +15,8 @@
    "kept": 0
   },
   "feeds": {
-   "fetched": 35,
-   "kept": 0
+   "fetched": 31,
+   "kept": 1
   },
   "websearch": {
    "fetched": 0,
@@ -30,12 +30,12 @@
  },
  "threads_searched_at": "2026-12-19T22:31:41Z",
  "run": {
-  "candidates": 80,
-  "ai_filtered": 20,
-  "new": 10,
-  "labeled": 3,
-  "added": 3,
-  "total": 176,
-  "skip_memory": 407
+  "candidates": 76,
+  "ai_filtered": 21,
+  "new": 14,
+  "labeled": 4,
+  "added": 4,
+  "total": 169,
+  "skip_memory": 417
  }
 }
