@@ -2,484 +2,6 @@
  "schema": 2,
  "items": [
   {
-   "id": "hn-50914441",
-   "title": "AI attack tools are making margin calls on tech debt",
-   "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
-   "source": "hn",
-   "cat": "shift",
-   "headline": "AI 해킹 도구, 방치된 보안 허점을 빠르게 노린다",
-   "tag": "보안",
-   "detail": {
-    "points": [
-     "AI 공격 도구는 새 기법보다 오래 방치된 낡은 설정과 미패치 시스템을 노립니다.",
-     "ARTEX는 2026년 7월 공개돼 10월에 내려갔지만, 복제판이 수십 개 퍼졌습니다.",
-     "ARTEX 대상의 5~10%가 뚫렸고, 공개 한 시스템은 취약점 공개 13시간 만에 81대가 침해됐습니다."
-    ],
-    "steps": [
-     "인터넷에 꼭 열려 있을 필요가 없는 서버와 서비스를 찾아 노출을 줄입니다.",
-     "오래 미뤄 둔 보안 업데이트(패치)를 우선순위를 정해 처리합니다.",
-     "코드 저장소에 API 키나 비밀번호가 남아 있는지 점검하고, 노출됐다면 바꿉니다.",
-     "관리가 소홀한 주변 시스템과 협력사 연결 구간도 점검 대상에 넣습니다.",
-     "짧은 시간에 몰리는 로그인 시도나 명령 실행 같은 이상 징후를 탐지하도록 설정합니다.",
-     "한 곳이 멈춰도 버틸 수 있게 시스템과 금융 거래처를 이중화하는 방안을 검토합니다."
-    ],
-    "extra": "이 요약은 원문 기사 내용에 기반합니다. 수치는 기사에서 인용된 연구기관 추적 결과이며, 조직마다 위험도는 다를 수 있습니다. 새 위협을 막으려 애쓰기보다 기본 위생을 먼저 챙기는 것이 핵심입니다.",
-    "figure": {
-     "type": "flow",
-     "title": "AI 공격 도구의 침투 방식",
-     "steps": [
-      "허점 탐색",
-      "유출 키 수집",
-      "약한 곳 침투",
-      "허점 연결 확산"
-     ]
-    },
-    "terms": [
-     {
-      "term": "기술 부채",
-      "meaning": "당장 편하려고 미뤄 둔 업데이트·정리가 쌓여, 나중에 이자처럼 위험이 되는 것."
-     },
-     {
-      "term": "패스워드 스프레이",
-      "meaning": "흔한 비밀번호 몇 개를 여러 계정에 두루 시도해 뚫는 방식."
-     },
-     {
-      "term": "API 키",
-      "meaning": "프로그램이 서비스에 접속할 때 쓰는 열쇠 같은 문자열."
-     }
-    ]
-   },
-   "collected_at": "2026-12-16T14:50:39Z",
-   "score": 341,
-   "comments": 217,
-   "origin": "krebsonsecurity.com",
-   "why": "오래된 설정·비밀번호 방치가 위험해졌다는 소식이라 점검해 볼 만해요.",
-   "pick": 6,
-   "buzz": true
-  },
-  {
-   "id": "news-1012728803",
-   "title": "오픈AI '닷츠', 사용자 대신 외부인과 이메일 주고받으며 업무 처리",
-   "url": "https://www.aitimes.com/news/articleView.html?idxno=218503",
-   "source": "news",
-   "cat": "shift",
-   "headline": "오픈AI 닷츠, 내 대신 업체에 메일 보내 견적 비교",
-   "tag": "새 기능",
-   "detail": {
-    "points": [
-     "오픈AI 개인용 AI 비서 닷츠가 외부 사람에게 이메일을 보내고 답장도 처리합니다.",
-     "여러 업체에 견적을 요청해 비교하거나 단체 행사 일정을 조율할 수 있습니다.",
-     "메일에서 AI임을 밝히고, 권한을 넘는 일은 사용자 승인을 받습니다."
-    ],
-    "steps": [
-     "닷츠에 연락할 업체나 참석자와 목적을 구체적으로 알려 주세요.",
-     "견적 요청이라면 비교할 기준(가격, 일정, 조건)을 함께 적어 주세요.",
-     "닷츠가 보낸 메일과 받은 답장은 닷츠 설정에서 확인하세요.",
-     "권한을 넘는 작업은 승인 요청이 옵니다. 내용을 보고 허용 여부를 정하세요.",
-     "요금제별 발송량 제한이 있으니 한 번에 많은 곳에 보내기 전에 확인하세요."
-    ],
-    "extra": "닷츠는 사용자 지갑 전체를 보는 게 아니라, 사용자가 시작한 메일과 업무 관련 메일만 다룹니다. 외부 답장만으로 새 업무를 시작하지 않습니다. 발송 한도는 요금제마다 다릅니다.",
-    "figure": {
-     "type": "flow",
-     "title": "닷츠의 이메일 업무 흐름",
-     "steps": [
-      "내가 요청",
-      "닷츠가 메일 발송",
-      "상대 답장 수신",
-      "결과 정리·보고"
-     ]
-    },
-    "terms": [
-     {
-      "term": "에이전트",
-      "meaning": "지시를 받아 여러 단계를 스스로 처리하는 AI 비서입니다."
-     },
-     {
-      "term": "닷메일",
-      "meaning": "닷츠 전용 이메일 주소로, 업무 메일을 주고받는 창구입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-16T14:50:39Z",
-   "origin": "aitimes.com",
-   "why": "일정 조율과 견적 요청을 AI가 직접 메일로 처리해 줘요.",
-   "pick": 6
-  },
-  {
-   "id": "news-e63044baf4",
-   "title": "메타, 개인용 AI 에이전트 '뮤즈' 윈도우 앱 출시...PC 직접 조작",
-   "url": "https://www.aitimes.com/news/articleView.html?idxno=218506",
-   "source": "news",
-   "cat": "shift",
-   "headline": "메타 AI 비서 뮤즈, 윈도우 PC용 무료 앱 출시",
-   "tag": "무료",
-   "detail": {
-    "points": [
-     "메타가 PC를 직접 조작하는 AI 비서 '뮤즈'의 윈도우 앱을 15일 내놨어요.",
-     "마이크로소프트 스토어에서 무료로 받고, x64와 Arm64 PC를 모두 지원해요.",
-     "메일 발송·결제 같은 중요한 작업은 사용자 승인을 받은 뒤에만 실행해요."
-    ],
-    "steps": [
-     "윈도우 PC에서 마이크로소프트 스토어를 열고 '뮤즈(Muse)'를 검색해요.",
-     "무료 앱을 내려받아 설치해요.",
-     "PC 접근 권한은 선택이에요. 맡길 일이 있을 때만 허용해요.",
-     "파일 정리나 앱 조작처럼 위험이 낮은 일부터 맡겨 봐요.",
-     "메일 발송이나 구매 승인 요청이 뜨면 내용을 확인한 뒤 허용해요."
-    ],
-    "extra": "한국에서는 12월 10일 만 18세 이상 대상으로 정식 출시됐어요. 기본 기능은 무료이고, 유료 구독도 있어요. PC 권한을 넘기는 만큼 중요한 파일이 있는 PC에서는 신중하게 쓰세요.",
-    "figure": {
-     "type": "flow",
-     "title": "뮤즈가 일하는 순서",
-     "steps": [
-      "PC 권한 허용",
-      "업무 요청",
-      "뮤즈가 PC 조작",
-      "중요 작업 승인"
-     ]
-    },
-    "terms": [
-     {
-      "term": "AI 에이전트",
-      "meaning": "말로 시키면 사람 대신 컴퓨터 작업을 처리해 주는 AI 비서예요."
-     },
-     {
-      "term": "Arm64",
-      "meaning": "주로 얇은 노트북에 쓰이는 PC 두뇌(프로세서) 방식이에요."
-     }
-    ]
-   },
-   "collected_at": "2026-12-16T14:50:39Z",
-   "origin": "aitimes.com",
-   "why": "윈도우 PC에서도 AI가 파일과 프로그램을 대신 다뤄 줘요.",
-   "pick": 6
-  },
-  {
-   "id": "threads-DhAgN-loyKi",
-   "title": "AI로 생산성은 급격히 높아지고 있지만, 그 혜택이 노동자에게 돌아가고 있지는 않습니다. 앤트로픽이 AI 시",
-   "url": "https://www.threads.com/@choi.openai/post/DhAgN-loyKi",
-   "source": "threads",
-   "cat": "voice",
-   "headline": "AI를 많이 쓰는 산업의 생산성이 눈에 띄게 뛰었다",
-   "tag": "노동 보고서",
-   "detail": {
-    "points": [
-     "앤트로픽이 생산성·실업률·임금으로 미국 노동시장을 보는 경제 보고서를 냈습니다.",
-     "AI 노출이 큰 산업은 ChatGPT 출시 후 시간당 산출이 20% 넘게 늘었습니다.",
-     "AI를 쓰는 산업과 AI 장비를 만드는 산업이 함께 빨라지고 있습니다."
-    ],
-    "steps": [
-     "내 업무가 AI 노출도가 높은 쪽(데이터 처리, 보험, 출판 등)인지 먼저 가늠해 봅니다.",
-     "노출도가 높은 업무라면 AI로 반복 작업을 줄일 부분을 하나 정해 직접 써 봅니다.",
-     "AI로 줄어든 시간과 성과를 기록해 두면 팀 안에서 내 역할을 설명하기 쉽습니다.",
-     "앤트로픽이 매달 공개하는 데이터로 내 업종의 흐름을 가끔 확인합니다."
-    ],
-    "extra": "확보한 본문은 스레드 앞부분(생산성 분석)까지입니다. 실업률·임금 분석과 '혜택이 노동자에게 가지 않는다'는 주장의 근거는 확인하지 못해 헤드라인에서 뺐습니다. 노출도는 해당 업무에 Claude가 얼마나 쓰이는지로 계산했습니다.",
-    "figure": {
-     "type": "bars",
-     "title": "ChatGPT 출시(2022년 11월) 이후 시간당 산출 증가",
-     "unit": "%",
-     "bars": [
-      {
-       "label": "AI 노출 큰 산업(20% 이상)",
-       "value": 20
-      },
-      {
-       "label": "덜 노출된 산업",
-       "value": 3
-      }
-     ]
-    },
-    "terms": [
-     {
-      "term": "노동생산성",
-      "meaning": "일한 시간 한 시간당 만들어 내는 결과물의 양입니다."
-     },
-     {
-      "term": "AI 노출도",
-      "meaning": "그 업종의 업무에 AI가 얼마나 쓰이는지를 나타낸 정도입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-16T14:50:39Z",
-   "origin": "threads.com",
-   "why": "앤트로픽이 청년 취업난 등 AI 시대 일자리 변화를 분석했어요.",
-   "pick": 6
-  },
-  {
-   "id": "threads-Dg_wBw2kmpY",
-   "title": "파쇄기에 넣은 문서, 이제 안심해도 될까요? 😳 한 X 사용자가 문서 4장을 보안용 파쇄기에 갈았습니다. 종",
-   "url": "https://www.threads.com/@ai.trend.kr/post/Dg_wBw2kmpY",
-   "source": "threads",
-   "cat": "shift",
-   "headline": "한 사용자, 파쇄 문서 조각 사진을 GPT-6.3으로 20분 만에 복원",
-   "tag": "개인정보",
-   "detail": {
-    "points": [
-     "한 X 사용자가 가로세로로 잘게 파쇄한 문서 4장의 조각 사진을 GPT-6.3 아스트라에 줬어요.",
-     "AI는 문서 종류와 장수를 모른 채 20분 만에 내용을 전부 되살렸다고 해요.",
-     "조각을 펼쳐 찍는 일은 사람이 했고, 아직 개인 한 명의 실험 결과예요."
-    ],
-    "steps": [
-     "중요한 서류를 버리기 전에 지금 쓰는 파쇄 방식을 한번 확인해 보세요.",
-     "조각이 사진으로 찍혀 다시 맞춰질 수 있다는 점을 염두에 두세요.",
-     "개인정보나 세금 서류는 한 번에 버리지 말고 나눠서 처리하는 방법을 고민해 보세요."
-    ],
-    "extra": "원문은 개인이 올린 영상 한 건에 바탕을 둔 소개글입니다. 다른 사람이 같은 결과를 재현했는지는 확인되지 않았어요. 파쇄 방식이나 문서 상태에 따라 결과는 달라질 수 있습니다.",
-    "figure": {
-     "type": "compare",
-     "title": "파쇄 문서 복원에 걸린 시간",
-     "before": "2011년 미국 국방부 연구기관 대회 우승팀은 33일이 걸렸어요.",
-     "after": "이번 개인 실험에서는 AI가 20분 만에 복원했다고 해요.",
-     "before_label": "2011년 대회",
-     "after_label": "이번 실험"
-    },
-    "terms": []
-   },
-   "collected_at": "2026-12-16T14:50:39Z",
-   "origin": "threads.com",
-   "why": "파쇄기도 100% 안전하지 않을 수 있어 문서 처분을 다시 생각하게 해요.",
-   "pick": 6,
-   "buzz": true
-  },
-  {
-   "id": "gnp-39112",
-   "title": "“영상의학과 의사 양성을 중단하라”는 발언 10년 후, 범용 AI가 작성한 CT 종합 판독문의 81~93%에서 중...",
-   "url": "https://news.hada.io/topic?id=39112&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-   "source": "gnp",
-   "cat": "voice",
-   "headline": "AI 종합 CT 판독문, 중대 오류 없는 건 70건 중 13건",
-   "tag": "의료 AI",
-   "detail": {
-    "points": [
-     "AI 8종을 의료 영상 356건으로 평가했더니, 특정 소견 찾기와 종합 판독 사이에 큰 격차가 있었습니다.",
-     "최고 성적의 GPT-6.3 Astra도 CT 70건 중 중대 오류 없는 판독문은 13건뿐이었습니다.",
-     "모델당 CT 한 건에서 필요한 소견을 평균 1.4~1.9건 놓치고, 없는 소견을 0.9~2.1건 만들어냈습니다."
-    ],
-    "steps": [
-     "AI 영상 판독 기능은 '특정 질환 선별'과 '업무 보조'용으로만 쓴다고 생각하세요.",
-     "AI가 쓴 판독문은 그대로 믿지 말고 반드시 전문의가 확인하게 하세요.",
-     "AI 의료 도구를 도입할 때는 '정확도 90%' 같은 수치가 어떤 과제 기준인지 먼저 물어보세요.",
-     "종합 판독 능력, 놓친 소견, 허위 소견 비율을 따로 확인하세요."
-    ],
-    "extra": "이 결과는 RadAIBench라는 평가에서 나온 것입니다. 체크리스트 방식(6개 소견 유무)에서는 성능이 높았지만, 실제 임상에 필요한 종합 판독은 훨씬 어려웠습니다. 영상 해석은 아직 의사 감독이 필요합니다.",
-    "figure": {
-     "type": "bars",
-     "title": "중대 오류 없는 CT 판독문 (70건 중)",
-     "unit": "건",
-     "bars": [
-      {
-       "label": "GPT-6.3 Astra",
-       "value": 13
-      },
-      {
-       "label": "Claude Fable 5.2",
-       "value": 8
-      },
-      {
-       "label": "GPT-6.2 Astra",
-       "value": 7
-      },
-      {
-       "label": "Gemini 4 Neon",
-       "value": 5
-      }
-     ]
-    },
-    "terms": [
-     {
-      "term": "종합 판독문",
-      "meaning": "사진 한 장의 이상 유무가 아니라, 환자 몸 전체를 보고 쓰는 완결된 영상 진단 보고서입니다."
-     },
-     {
-      "term": "AUC",
-      "meaning": "AI가 이상 유무를 얼마나 잘 구분하는지 나타내는 점수로, 1에 가까울수록 좋습니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-16T14:50:39Z",
-   "origin": "news.hada.io",
-   "why": "X선 골절은 잘 찾아도 종합 판독은 아직 믿기 어렵다는 평가 결과예요.",
-   "pick": 5
-  },
-  {
-   "id": "news-397410f431",
-   "title": "Adobe will let Photoshop and Lightroom users turn off generative AI",
-   "url": "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/",
-   "source": "news",
-   "cat": "shift",
-   "headline": "어도비, 포토샵·라이트룸 생성 AI 기능 끄는 설정 추가",
-   "tag": "설정",
-   "detail": {
-    "points": [
-     "설정에서 생성형 AI 기능을 한 번에 끄고 켤 수 있는 옵션이 생겼어요.",
-     "끄면 생성 채우기·생성 제거·생성 확장 버튼이 회색으로 비활성화돼요.",
-     "사진가들이 이미지 진위 문제를 제기한 데 따른 조치예요."
-    ],
-    "steps": [
-     "Photoshop 28.1, Lightroom Classic 16.1, Lightroom 10.1 이상으로 업데이트합니다.",
-     "앱의 설정(Settings)에서 생성형 AI(Generative AI) 메뉴를 엽니다.",
-     "`Enable generative AI features` 체크를 해제합니다.",
-     "생성 채우기·제거·확장이 회색으로 바뀌었는지 확인합니다.",
-     "주제 선택, 마스킹 같은 다른 AI 도구는 그대로 쓸 수 있어요."
-    ],
-    "extra": "포토샵(웹·데스크톱)과 라이트룸 계열에 먼저 적용됐어요. 일러스트레이터와 인디자인은 1월, 프리미어와 애프터 이펙트는 봄에 추가될 예정입니다.",
-    "figure": {
-     "type": "compare",
-     "title": "설정 전환 결과",
-     "before": "생성 채우기·제거·확장 사용 가능",
-     "after": "세 기능 회색 처리, 주제 선택·마스킹은 유지",
-     "before_label": "켰을 때",
-     "after_label": "껐을 때"
-    },
-    "terms": [
-     {
-      "term": "생성 채우기",
-      "meaning": "AI가 이미지의 빈 곳이나 선택 영역을 새 그림으로 그려 넣는 기능이에요."
-     },
-     {
-      "term": "메타데이터",
-      "meaning": "사진 파일에 붙는 작업 기록 같은 부가 정보예요."
-     }
-    ]
-   },
-   "collected_at": "2026-12-16T14:50:39Z",
-   "origin": "techcrunch.com",
-   "why": "원하지 않으면 생성 AI를 끌 수 있게 돼 사진 작업자에게 반가워요.",
-   "pick": 5
-  },
-  {
-   "id": "threads-DhAqWn7iHNs",
-   "title": "구글이 Google AI Studio에 실시간 데이터베이스 관리 및 자체 분석 기능을 추가했습니다. 이제 에",
-   "url": "https://www.threads.com/@choi.openai/post/DhAqWn7iHNs",
-   "source": "threads",
-   "cat": "shift",
-   "headline": "구글 AI Studio, 데이터 관리·분석 추가…무료 배포 앱 10개로",
-   "tag": "무료 확대",
-   "detail": {
-    "points": [
-     "편집 화면에서 Firebase Firestore에 저장된 데이터를 바로 보고 고칠 수 있어요.",
-     "별도 설정 없이 방문자 수, 오류, 유입 경로를 확인할 수 있어요.",
-     "무료로 배포할 수 있는 앱이 2개에서 10개로 늘었어요."
-    ],
-    "steps": [
-     "Google AI Studio에서 만든 앱이 있다면 편집 화면을 열어 데이터 확인 기능이 보이는지 살펴보세요.",
-     "앱이 Firebase Firestore를 쓰고 있다면, 저장된 내용을 편집 화면에서 바로 확인하고 수정해 보세요.",
-     "앱을 배포한 뒤 방문자 수, 오류, 유입 경로를 확인해 어디서 사람들이 오는지 파악하세요.",
-     "무료 배포 한도가 10개로 늘었으니, 업무용 작은 앱을 여러 개 시험해 보세요."
-    ],
-    "extra": "이 내용은 SNS 게시글 요약만 바탕으로 정리했어요. 원문을 직접 열어 확인하지 못했습니다. 메뉴 위치나 무료 한도의 세부 조건은 Google AI Studio에서 직접 확인하세요.",
-    "figure": {
-     "type": "compare",
-     "title": "무료로 배포할 수 있는 앱 수",
-     "before": "무료 배포 가능 앱 2개",
-     "after": "무료 배포 가능 앱 10개",
-     "before_label": "기존",
-     "after_label": "이번 변경"
-    },
-    "terms": [
-     {
-      "term": "Firebase Firestore",
-      "meaning": "앱의 데이터를 인터넷상 보관함에 저장해 두는 구글의 서비스예요."
-     }
-    ]
-   },
-   "collected_at": "2026-12-16T14:50:39Z",
-   "origin": "threads.com",
-   "why": "말로 만든 앱을 무료로 더 많이 공개하고 방문자도 볼 수 있어요.",
-   "pick": 4
-  },
-  {
-   "id": "hn-50905062",
-   "title": "Show HN: DeskDive – 16 MB Rust open-source alternative to OpenAI Skydive",
-   "url": "https://github.com/lymvista/DeskDive",
-   "source": "hn",
-   "cat": "tool",
-   "headline": "16MB 무료 오픈소스, 말로 컴퓨터 조작하는 DeskDive",
-   "tag": "오픈소스",
-   "detail": {
-    "points": [
-     "DeskDive는 화면과 음성·글 명령을 AI에 보내 컴퓨터를 조작하게 하는 무료 프로그램입니다.",
-     "파일 하나(16.3MB)로 Linux, macOS, Windows에서 돌고 MIT 또는 Apache-2.0 라이선스입니다.",
-     "DeepSeek, Ollama 등 AI를 고를 수 있지만 본인 API 키나 로컬 모델이 필요합니다."
-    ],
-    "steps": [
-     "Linux/macOS는 터미널에서 `curl -fsSL https://raw.githubusercontent.com/lymvista/DeskDive/main/scripts/install.sh | sh`로 설치합니다.",
-     "Windows는 PowerShell에서 `irm https://raw.githubusercontent.com/lymvista/DeskDive/main/scripts/install.ps1 | iex`를 실행합니다.",
-     "`deskdive doctor --json`으로 내 PC 상태를 먼저 점검합니다.",
-     "`deskdive run`으로 음성과 화면을 함께 쓰는 세션을 시작합니다.",
-     "음성 없이 쓰려면 `deskdive run --text-only --prompt \"할 일\"`을 사용합니다."
-    ],
-    "extra": "설치 명령은 인터넷의 스크립트를 바로 실행하므로, 먼저 저장소에서 내용을 확인하세요. 클라우드 모델은 해당 서비스의 API 요금이 듭니다. Linux Wayland 환경은 아직 마우스·키보드 입력이 지원되지 않습니다.",
-    "figure": {
-     "type": "flow",
-     "title": "DeskDive 작동 흐름",
-     "steps": [
-      "화면+명령 입력",
-      "선택한 AI 전달",
-      "마우스·키 조작",
-      "내 확인·중단"
-     ]
-    },
-    "terms": [
-     {
-      "term": "오픈소스",
-      "meaning": "설계도가 공개돼 누구나 보고 고쳐 쓸 수 있는 프로그램입니다."
-     },
-     {
-      "term": "API 키",
-      "meaning": "AI 서비스를 쓰기 위한 개인용 출입증 같은 비밀번호입니다."
-     },
-     {
-      "term": "Ollama",
-      "meaning": "AI 모델을 내 컴퓨터에서 직접 돌리게 해 주는 도구입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-16T14:50:39Z",
-   "origin": "github.com",
-   "why": "오픈AI Skydive를 대신할 가벼운 무료 대안이 나왔어요.",
-   "pick": 4
-  },
-  {
-   "id": "ph-1361311",
-   "title": "Loosn",
-   "url": "https://www.producthunt.com/products/loosn",
-   "source": "ph",
-   "cat": "tool",
-   "headline": "면허 물리치료사가 설계한 13분 AI 홈 물리치료 앱 Loosn",
-   "tag": "건강",
-   "detail": {
-    "points": [
-     "Loosn은 집에서 13분 정도 하는 AI 물리치료 운동 앱입니다.",
-     "AI 코치 Kai가 통증·수면·에너지 상태를 묻고 그날의 운동을 짜 줍니다.",
-     "위험 신호가 보이면 면허 물리치료사에게 연결됩니다."
-    ],
-    "steps": [
-     "앱에서 먼저 오늘의 통증, 수면, 에너지 상태를 입력합니다.",
-     "Kai가 추천한 세션을 확인하고, 8·13·20·30분 중 길이를 고릅니다.",
-     "휴대폰 카메라를 세워 두고 장비 없이 운동을 따라 합니다.",
-     "음성 안내에 맞춰 자세와 호흡을 교정합니다.",
-     "통증이 심하거나 위험 신호가 나오면 물리치료사 상담을 이용합니다."
-    ],
-    "extra": "무료 옵션이 있다고 하지만 구체적인 가격은 확인되지 않았습니다. 앱은 치료사를 대신하지 않으니, 통증이 심하면 병원 진료를 먼저 받으세요.",
-    "figure": {
-     "type": "flow",
-     "title": "Loosn 사용 흐름",
-     "steps": [
-      "상태 체크인",
-      "AI 세션 구성",
-      "카메라 자세 교정",
-      "필요시 치료사 연결"
-     ]
-    },
-    "terms": []
-   },
-   "collected_at": "2026-12-16T14:50:39Z",
-   "origin": "producthunt.com",
-   "why": "면허 물리치료사가 검수한 짧은 운동을 따라 할 수 있어요.",
-   "pick": 4
-  },
-  {
    "id": "hn-50921547",
    "title": "Gemini Titanium",
    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
@@ -9309,6 +8831,272 @@
    "collected_at": "2026-12-23T10:51:50Z",
    "origin": "news.hada.io",
    "why": "AI가 눈대중 대신 수치로 따라 만들게 해요. 개발자용입니다.",
+   "pick": 2
+  },
+  {
+   "id": "hn-51022703",
+   "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+   "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+   "source": "hn",
+   "cat": "shift",
+   "headline": "Claude 5.6, 출력 형식 보장 없애고 실패해도 요금 부과",
+   "tag": "요금",
+   "detail": {
+    "points": [
+     "Claude 5.5 이후 모델은 정해진 JSON 형식대로 답한다는 보장이 사라졌습니다.",
+     "형식을 지키지 못한 답에도 요금이 붙고, 화면에 안 보이는 글자 값도 냅니다.",
+     "대신 요청당 엄격한 도구 한도가 20개에서 256개로 늘고 복잡도 제한이 줄었습니다."
+    ],
+    "steps": [
+     "Claude 5.5, Fable 5.2, Mythos Preview는 영향이 없으니, 형식 보장이 꼭 필요한 업무는 이 모델에 두세요.",
+     "5.6 이후 모델을 쓰려면 응답마다 `schema_enforcement_failed` 표시가 있는지 직접 확인하는 코드를 넣으세요.",
+     "빈 답, 끊긴 JSON, 빠진 도구 호출에 대비해 재시도 절차를 직접 만드세요. 공식 SDK는 자동 재시도를 하지 않습니다.",
+     "`max_tokens` 값을 기존의 약 2배로 올려 답이 중간에 잘리지 않게 하세요.",
+     "형식을 여러 종류 쓰면 처리 한도에 걸릴 수 있으니 종류 수를 줄이세요."
+    ],
+    "extra": "별칭을 써도 형식 지정 요청이 자동으로 새 모델로 바뀌지는 않습니다. 다만 Amazon Bedrock과 OpenAI 호환 방식은 오류 표시가 달라서 플랫폼별로 따로 점검해야 합니다.",
+    "figure": {
+     "type": "compare",
+     "title": "Claude 5.5와 5.6 이후 비교",
+     "before": "형식 보장, 도구 한도 20개, 실패 시 오류로 구분",
+     "after": "형식 보장 없음, 도구 한도 256개, 실패해도 성공으로 표시되고 요금 부과",
+     "before_label": "Claude 5.5",
+     "after_label": "5.6 이후"
+    },
+    "terms": [
+     {
+      "term": "JSON",
+      "meaning": "프로그램끼리 정보를 주고받을 때 쓰는, 정해진 칸에 값을 채운 양식 같은 글 형식입니다."
+     },
+     {
+      "term": "max_tokens",
+      "meaning": "AI가 한 번에 쓸 수 있는 글자 분량의 상한선으로, 답변 길이의 한도입니다."
+     },
+     {
+      "term": "스키마",
+      "meaning": "답변이 지켜야 할 양식의 설계도로, 어떤 칸에 무엇을 적을지 정해 둡니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-23T18:12:19Z",
+   "score": 450,
+   "comments": 132,
+   "origin": "notebookcheck.net",
+   "why": "Claude로 앱이나 자동화를 만든다면 비용이 늘 수 있어요. 큰 화제가 된 변경입니다.",
+   "pick": 6,
+   "buzz": true
+  },
+  {
+   "id": "pod-f05b085d63",
+   "title": "How Microsoft fixed Copilot, and why context beats smarter models | Jacob Andreou (Microsoft)",
+   "url": "https://www.lennysnewsletter.com/p/how-microsoft-fixed-copilot-and-why",
+   "source": "pod",
+   "cat": "voice",
+   "headline": "MS 코파일럿 개선기: 모델 지능보다 업무 맥락이 중요",
+   "tag": "인터뷰",
+   "detail": {
+    "seen": {
+     "title": "마이크로소프트는 코파일럿을 어떻게 고쳤나, 왜 맥락이 더 똑똑한 모델을 이기나 – 제이콥 안드레우",
+     "summary": "마이크로소프트 코파일럿 총괄 부사장 제이콥 안드레우가 팀이 코파일럿을 되살린 과정을 이야기하는 약 20분 팟캐스트입니다. 업무에서는 모델의 지능보다 맥락이 더 중요하다고 말합니다.",
+     "body": ""
+    },
+    "points": [],
+    "steps": [],
+    "extra": "확인한 것은 소개글과 목차 수준입니다. 목차에는 오피스를 코파일럿 안에 넣은 이유, 개발자를 '선두 사용자층'으로 본 관점, 비개발자를 위한 Copilot Code, AI 동료 설계가 나옵니다. 구체적인 수치와 방법은 방송을 직접 들어야 알 수 있습니다.",
+    "figure": null,
+    "terms": []
+   },
+   "collected_at": "2026-12-23T18:12:19Z",
+   "origin": "lennysnewsletter.com",
+   "why": "회사에서 AI가 쓸모 있으려면 무엇이 필요한지 20분 만에 들을 수 있어요.",
+   "pick": 5
+  },
+  {
+   "id": "gnp-39562",
+   "title": "AI 탐지기는 글을 누가 썼는지보다 언제 썼는지를 구분하는 걸까?",
+   "url": "https://news.hada.io/topic?id=39562&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "gnp",
+   "cat": "voice",
+   "headline": "AI 탐지기는 '누가'보다 '언제 쓴 글인지'를 본다",
+   "tag": "사례",
+   "detail": {
+    "points": [
+     "XDA 기자가 석 달간 조사한 결과, 탐지기 Pangram은 글이 쓰인 시대를 단서로 삼았습니다.",
+     "연도나 공백 몇 개만 바꿔도 AI 비율이 크게 오르내렸습니다.",
+     "'1만 건당 1건'이라는 오탐률은 현대 글로는 검증되지 않았습니다."
+    ],
+    "steps": [
+     "탐지기 점수 하나만으로 글쓴이를 AI 사용자로 단정하지 않습니다.",
+     "같은 글을 서식·연도·줄바꿈만 바꿔 다시 돌려 점수가 흔들리는지 확인합니다.",
+     "판정이 필요하면 작성 이력, 초안 기록 같은 다른 증거를 함께 모읍니다.",
+     "평가 기준(15%, 30% 등)이 오탐을 얼마나 감안하는지 도구 설명서를 확인합니다."
+    ],
+    "extra": "이 내용은 XDA 기자의 실험과 GeekNews 정리에 근거합니다. 모든 탐지기가 같은 문제를 갖는다는 뜻은 아니며, 실험 대상은 주로 Pangram과 직접 만든 탐지기입니다.",
+    "figure": {
+     "type": "compare",
+     "title": "연도만 바꿨을 때 AI 작성 비율",
+     "before": "2026년으로 쓴 발췌문: AI 74.66%",
+     "after": "2019년으로 바꾼 발췌문: AI 13.61%",
+     "before_label": "2026년 표기",
+     "after_label": "2019년 표기"
+    },
+    "terms": [
+     {
+      "term": "오탐",
+      "meaning": "사람이 쓴 글을 AI 글로 잘못 판정하는 것으로, 멀쩡한 사람을 범인으로 모는 것과 같습니다."
+     },
+     {
+      "term": "토큰",
+      "meaning": "AI가 글을 읽을 때 쪼개는 작은 단위로, 문장을 잘게 자른 조각입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-23T18:12:19Z",
+   "origin": "news.hada.io",
+   "why": "직접 쓴 글도 AI로 의심받을 수 있어요. 탐지 결과를 그대로 믿기 어렵습니다.",
+   "pick": 5
+  },
+  {
+   "id": "gnp-39567",
+   "title": "‘쓰라린 교훈’은 지금도 계속된다",
+   "url": "https://news.hada.io/topic?id=39567&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "gnp",
+   "cat": "voice",
+   "headline": "최신 AI엔 세세한 절차보다 단순한 환경이 낫다",
+   "tag": "에세이",
+   "detail": {
+    "seen": {
+     "title": "‘쓰라린 교훈’은 지금도 계속된다",
+     "summary": "AI 모델이 빠르게 발전하면 현재 약점을 메우려고 짠 작업 절차가 다음 세대 모델의 성능을 오히려 제한할 수 있다는 주장입니다.",
+     "body": "간소한 환경(Bash만 제공, 약 200단어 프롬프트)이 최상위 모델 11개 설정 모두에서 각 개발사 환경보다 평균 5.1점 높고 비용은 45% 낮았다고 합니다. 다만 구형·약한 모델에는 기존 절차가 여전히 유용하다고 합니다."
+    },
+    "points": [],
+    "steps": [
+     "최신 최상위 모델에는 '이렇게 생각하라'는 세세한 절차 지시부터 줄여 보세요.",
+     "매 단계 끼어드는 검토 에이전트와 고정된 작업 순서를 덜어내 비교해 보세요.",
+     "권한·승인 체계, 실행 기록, 비용 한도는 그대로 유지하세요.",
+     "약한 모델이나 이미 잘 되는 업무에는 기존 절차를 유지해도 됩니다.",
+     "특정 모델에 맞춘 대규모 전문 시스템 투자는 신중히 하세요."
+    ],
+    "extra": "여기서 '절차'는 AI 에이전트를 감싸는 작업 환경을 뜻합니다. 이 내용은 원문 자체가 아니라 원문을 소개한 요약 페이지를 바탕으로 정리했습니다. 실험 수치는 원문으로 직접 확인하세요.",
+    "figure": null,
+    "terms": [
+     {
+      "term": "하네스",
+      "meaning": "AI가 일하도록 감싸는 도구·규칙 묶음으로, 작업용 안전장치와 매뉴얼에 가깝습니다."
+     },
+     {
+      "term": "Bash",
+      "meaning": "컴퓨터에 글자로 명령을 내리는 기본 도구입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-23T18:12:19Z",
+   "origin": "news.hada.io",
+   "why": "AI를 쓸 때 설명을 줄이고 목표만 주는 편이 나을 수 있다는 근거를 줘요.",
+   "pick": 4
+  },
+  {
+   "id": "pod-1fa78e61e5",
+   "title": "OpenAI Best Practices for Persistent Mode, Skydive and Dots",
+   "url": "https://latent.space/p/openai-agentic-modes/",
+   "source": "pod",
+   "cat": "voice",
+   "headline": "오픈AI 담당자가 말하는 AI 코딩 새 사용법 3가지",
+   "tag": "팟캐스트",
+   "detail": {
+    "points": [
+     "GPT-6.3 Astra의 '지속 모드'는 작업 하나를 몇 시간, 길게는 하루 넘게 혼자 진행합니다.",
+     "Skydive는 이전 컴퓨터 조작 제품보다 10배 빠르지만 화면 공유와 토큰 비용이 부담입니다.",
+     "dots는 개인 비서형 에이전트로, 아침 브리핑과 일정 관리, 오류 수정까지 맡습니다."
+    ],
+    "steps": [
+     "지속 모드는 화려한 시연보다 코드 이전, 코드 업그레이드, 보안 점검 같은 지루한 작업에 먼저 써 보세요.",
+     "작업을 맡기기 전에 무엇을 기준으로 성공을 판단할지 세부까지 구체적으로 적어 주세요.",
+     "`AGENTS.md` 파일에 작업 지침을 적고, Slack·GitHub·Linear 같은 관련 논의를 에이전트가 볼 수 있게 하세요.",
+     "Skydive는 여러 화면이나 사용자 관점을 동시에 확인해야 하는 실시간 작업에 쓰세요. 화면 공유와 비용을 먼저 따져 보세요.",
+     "dots에는 아침 5분 브리핑(반영된 변경, 중요 메시지, 대기 중인 메일)과 일정 확보를 맡겨 보세요."
+    ],
+    "extra": "이 글은 오픈AI 직원 인터뷰라서 제품을 긍정적으로 소개하는 면이 있습니다. Skydive는 데스크톱 화면을 스트리밍해야 하므로 민감한 정보가 보일 수 있습니다. 회사 환경에서는 보안 규정을 먼저 확인하세요.",
+    "figure": {
+     "type": "compare",
+     "title": "기존 방식과 지속 모드",
+     "before": "작은 단위로 여러 번 나눠 진행하고, 단위가 바뀔 때마다 맥락을 잃기 쉬움",
+     "after": "작업 전체를 하나의 긴 단위로 처리해 몇 시간~하루 넘게 이어 감",
+     "before_label": "목표 모드",
+     "after_label": "지속 모드"
+    },
+    "terms": [
+     {
+      "term": "지속 모드",
+      "meaning": "AI가 중간에 멈추지 않고 한 작업을 오래 이어서 하는 기능입니다."
+     },
+     {
+      "term": "AGENTS.md",
+      "meaning": "AI 에이전트에게 작업 규칙을 알려 주는 안내문 파일입니다."
+     },
+     {
+      "term": "dots",
+      "meaning": "오픈AI의 개인용 AI 에이전트로, 비서처럼 일을 맡길 수 있습니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-23T18:12:19Z",
+   "origin": "latent.space",
+   "why": "AI에게 일을 맡기는 방식이 어떻게 바뀌는지 들을 수 있어요.",
+   "pick": 3
+  },
+  {
+   "id": "ph-1377569",
+   "title": "Bob",
+   "url": "https://www.producthunt.com/products/bob-6",
+   "source": "ph",
+   "cat": "tool",
+   "headline": "AI 에이전트가 직접 다루는 초경량 오픈소스 3D 엔진 Bob",
+   "tag": "오픈소스",
+   "detail": {
+    "points": [
+     "Bob은 AI가 3D 모델·조명·렌더링을 코드로 만들도록 설계된 오픈소스 엔진입니다.",
+     "AI가 부품별 피드백을 받아 실수를 스스로 찾고 고치며 결과물을 다듬습니다.",
+     "이미지·GIF·영상과 GLB, STL, OBJ, 3MF 3D 파일로 내보낼 수 있습니다."
+    ],
+    "steps": [
+     "만들고 싶은 3D 물체나 장면을 AI 에이전트에게 말로 설명합니다.",
+     "에이전트가 Bob용 스크립트를 작성해 모델을 만들고 렌더링하게 합니다.",
+     "Bob이 돌려주는 부품별 피드백을 에이전트가 읽고 오류를 고치게 합니다.",
+     "원하는 결과가 나올 때까지 렌더링과 수정을 반복시킵니다.",
+     "완성되면 Blender, 게임 엔진, 3D 프린터에 맞는 형식으로 내보냅니다."
+    ],
+    "extra": "용량은 1.16MB로 가볍고 MIT 라이선스라 자유롭게 쓸 수 있습니다. 64비트 리눅스에서 바로 돌아가고, macOS와 Windows에서는 Docker나 WSL이 필요합니다. 셸 도구나 MCP 서버로 쓸 수 있습니다.",
+    "figure": {
+     "type": "flow",
+     "title": "Bob으로 3D 만드는 흐름",
+     "steps": [
+      "말로 설명",
+      "스크립트 작성",
+      "렌더링",
+      "피드백 확인",
+      "수정 반복"
+     ]
+    },
+    "terms": [
+     {
+      "term": "MCP 서버",
+      "meaning": "AI 프로그램이 외부 도구를 꽂아 쓰게 해주는 공통 콘센트 같은 규격입니다."
+     },
+     {
+      "term": "WSL",
+      "meaning": "윈도우 안에서 리눅스를 함께 돌리게 해주는 기능입니다."
+     },
+     {
+      "term": "MIT 라이선스",
+      "meaning": "출처만 밝히면 누구나 자유롭게 쓰고 고칠 수 있다는 허락입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-23T18:12:19Z",
+   "origin": "producthunt.com",
+   "why": "AI에게 말로 시켜 3D 작업을 해 볼 수 있는 도구가 나왔어요.",
    "pick": 2
   }
  ]
