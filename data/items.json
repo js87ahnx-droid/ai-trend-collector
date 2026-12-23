@@ -2,478 +2,6 @@
  "schema": 2,
  "items": [
   {
-   "id": "hn-50921547",
-   "title": "Gemini Titanium",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
-   "source": "hn",
-   "cat": "tool",
-   "headline": "구글 보안 전용 AI 티타늄 공개, 검증된 파트너만 사용",
-   "tag": "보안 AI",
-   "detail": {
-    "points": [
-     "Gemini Titanium은 사이버 방어에 특화된 구글의 최상위 보안 AI 모델입니다.",
-     "취약점 발견, 패치, 보안 운영 등 일곱 가지 보안 업무에서 높은 성능을 냈다고 합니다.",
-     "오남용 위험 때문에 별도 심사를 통과한 Fairwind Beacon 파트너만 쓸 수 있습니다."
-    ],
-    "steps": [
-     "우리 조직이 핵심 기반시설 운영사, 동맹국 정부, 공인 보안 연구자에 해당하는지 확인하세요.",
-     "해당한다면 Google Cloud 담당 팀에 Fairwind Beacon 등급 신청을 문의하세요.",
-     "추가 심사와 보안 통제 기준을 통과하면 API나 CodeMender로 쓸 수 있습니다.",
-     "비용은 입력 100만 토큰당 6달러, 출력 100만 토큰당 30달러로 미리 계산해 두세요.",
-     "해당하지 않는다면 다른 기업에도 점차 확대된다니 공지를 지켜보세요."
-    ],
-    "extra": "성능 수치는 구글이 밝힌 자체 발표 기준이라 독립 검증은 별도로 필요합니다. 공격 능력도 갖춘 모델이라 일반 공개 없이 제한적으로 제공됩니다.",
-    "figure": {
-     "type": "bars",
-     "title": "구글이 밝힌 주요 성능 수치",
-     "unit": "%",
-     "bars": [
-      {
-       "label": "리버스 엔지니어링 성공률",
-       "value": 99.2
-      },
-      {
-       "label": "취약점 발견(SEC-Bench Pro)",
-       "value": 92.2
-      },
-      {
-       "label": "보안 경보 정확도",
-       "value": 85.2
-      },
-      {
-       "label": "익스플로잇 성공률",
-       "value": 63.5
-      }
-     ]
-    },
-    "terms": [
-     {
-      "term": "취약점",
-      "meaning": "건물로 치면 잠금장치가 허술한 문처럼, 해킹에 뚫릴 수 있는 소프트웨어의 약점입니다."
-     },
-     {
-      "term": "제로데이",
-      "meaning": "개발사가 아직 모르는 약점으로, 막을 준비 시간이 하루도 없는 보안 구멍입니다."
-     },
-     {
-      "term": "토큰",
-      "meaning": "AI가 글을 처리하는 단위로, 사용료를 매기는 기준입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-16T22:45:33Z",
-   "score": 597,
-   "comments": 287,
-   "origin": "blog.google",
-   "why": "클로드 미소스까지 앞섰다는 구글의 보안 AI예요. 일반인은 못 쓰지만 화제예요.",
-   "pick": 7,
-   "buzz": true
-  },
-  {
-   "id": "hn-50920909",
-   "title": "Opensky – Open-source alternative to OpenAI Skydive",
-   "url": "https://github.com/saadkamal/opensky",
-   "source": "hn",
-   "cat": "tool",
-   "headline": "말로 컴퓨터를 조작하는 무료 AI, 인터넷 없이도 가능",
-   "tag": "오픈소스",
-   "detail": {
-    "points": [
-     "Opensky는 음성이나 글로 PC를 조작하는 무료 오픈소스 AI 도구입니다.",
-     "macOS, Windows, Linux에서 쓰고 MIT 라이선스라 자유롭게 쓸 수 있습니다.",
-     "Ollama와 Whisper를 연결하면 인터넷 없이 내 PC에서만 돌릴 수도 있습니다."
-    ],
-    "steps": [
-     "저장소의 릴리스(v0.8.0)에서 내 운영체제용 설치 파일을 내려받아 설치합니다.",
-     "처음 실행하면 쓸 AI 모델(ChatGPT, Gemini 등)을 고릅니다.",
-     "접근성, 화면 녹화, 마이크 권한을 허용합니다.",
-     "음성 모드나 텍스트 모드를 고르고 `Ctrl + Space`(맥은 `Cmd + Space`)로 호출합니다.",
-     "`open downloads`, `scroll down`, `screenshot` 같은 명령을 말하거나 입력해 봅니다.",
-     "인터넷 없이 쓰려면 Ollama를 깔고 `ollama pull qwen3-vl:2b-instruct`로 모델을 받은 뒤 Whisper를 추가합니다."
-    ],
-    "extra": "소스에서 직접 빌드하려면 Node.js 24 이상이 필요합니다. 화면 녹화와 접근성 권한을 주는 도구라서, 출처가 공식 저장소인지 꼭 확인하고 설치하세요. 로컬 모델은 응답에 1초 남짓 걸립니다.",
-    "figure": {
-     "type": "bars",
-     "title": "로컬 모델 응답 속도",
-     "unit": "초",
-     "bars": [
-      {
-       "label": "Qwen3-VL 2B",
-       "value": 1.14
-      },
-      {
-       "label": "MiniCPM Live",
-       "value": 1.31
-      }
-     ]
-    },
-    "terms": [
-     {
-      "term": "Ollama",
-      "meaning": "AI 모델을 내 컴퓨터에서 돌려 주는 프로그램이에요. 집에 작은 AI 서버를 두는 셈이에요."
-     },
-     {
-      "term": "Whisper",
-      "meaning": "말소리를 글자로 바꿔 주는 음성 인식 도구예요."
-     },
-     {
-      "term": "오픈소스",
-      "meaning": "설계도가 공개돼 누구나 보고 고쳐 쓸 수 있는 소프트웨어예요."
-     }
-    ]
-   },
-   "collected_at": "2026-12-16T22:45:33Z",
-   "score": 374,
-   "comments": 101,
-   "origin": "github.com",
-   "why": "오픈AI Skydive 같은 기능을 무료로, 내 PC 안에서 쓸 수 있어요.",
-   "pick": 7,
-   "buzz": true
-  },
-  {
-   "id": "hn-50921804",
-   "title": "AI undermines decades of research on effective problem solving",
-   "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
-   "source": "hn",
-   "cat": "voice",
-   "headline": "AI는 '무엇이 문제인지 찾는 일'에 약하다는 주장",
-   "tag": "에세이",
-   "detail": {
-    "points": [
-     "문제 해결에서 가장 어려운 일은 풀 문제를 제대로 찾는 것이라는 연구가 오래 쌓여 있어요.",
-     "지금의 AI는 정해진 문제를 대신 풀어 주는 자동화에 맞춰 만들어졌어요.",
-     "글쓴이는 맡기는 AI보다 함께 탐색하는 협업형 AI가 필요하다고 봅니다."
-    ],
-    "steps": [
-     "AI에 일을 맡기기 전에, 해결하려는 문제가 맞는지 먼저 스스로 따져 보세요.",
-     "처음부터 답을 요구하지 말고, AI와 문제를 여러 방식으로 다시 표현해 보세요.",
-     "이상한 현상이나 예외를 발견하면, 바로 답을 구하기보다 왜 그런지 AI와 넓게 탐색하세요.",
-     "한 번에 완성본을 맡기지 말고 작은 단계로 나눠 결과를 보며 목표를 고치세요.",
-     "최종 판단과 문제 정의는 사람이 쥐고, AI는 탐색 파트너로 쓰세요."
-    ],
-    "extra": "이 글은 연구 소개와 함께 글쓴이의 의견을 담은 칼럼입니다. 'AI가 문제 찾기를 못 한다'는 주장은 글쓴이의 해석이며, 모든 AI 도구에 똑같이 적용된다고 단정하기는 어렵습니다.",
-    "figure": {
-     "type": "compare",
-     "title": "AI를 쓰는 두 가지 방식",
-     "before": "문제를 정해 AI에 넘기고 결과만 받는다(맡기기)",
-     "after": "AI와 문제를 함께 탐색하며 목표를 고쳐 간다(협업)",
-     "before_label": "맡기는 방식",
-     "after_label": "협업 방식"
-    },
-    "terms": [
-     {
-      "term": "문제 찾기",
-      "meaning": "무엇을 풀지 정하는 일로, 요리 전에 무슨 요리를 할지 정하는 단계예요."
-     },
-     {
-      "term": "협업형 AI",
-      "meaning": "일을 통째로 넘기지 않고 함께 생각을 주고받는 동료 같은 AI예요."
-     }
-    ]
-   },
-   "collected_at": "2026-12-16T22:45:33Z",
-   "score": 305,
-   "comments": 122,
-   "origin": "fast.ai",
-   "why": "AI에 일을 맡길 때 문제부터 직접 정의해야 하는 이유를 알려 줘요.",
-   "pick": 7,
-   "buzz": true
-  },
-  {
-   "id": "news-3234257a61",
-   "title": "The judgement bubble",
-   "url": "https://openai.com/index/the-judgement-bubble",
-   "source": "news",
-   "cat": "voice",
-   "headline": "초지능 AI 시대에도 사람의 판단이 필요한 이유",
-   "tag": "에세이",
-   "detail": {
-    "points": [
-     "조언을 받아 쓰는 데에도 비용이 들기 때문에 AI가 아무리 똑똑해도 모든 일을 맡길 수는 없어요.",
-     "'판단 버블'은 AI에게 묻는 비용이 이득보다 커서 내가 직접 판단하는 편이 나은 영역입니다.",
-     "버블의 크기는 일에 따라 다르며, 실시간 대응이 필요한 일일수록 버블이 유지돼요."
-    ],
-    "steps": [
-     "내 업무를 보고서·신고서처럼 미리 정리해 맡길 수 있는 일과 현장에서 바로 결정할 일로 나눠 보세요.",
-     "정리해 맡길 수 있는 일은 AI에게 넘기고, 설명하는 데 드는 수고가 줄었는지 확인하세요.",
-     "회의·협상·상담처럼 순간 판단이 필요한 일은 직접 하되, AI를 사전 준비용으로 쓰세요.",
-     "AI에게 지시를 설명하는 시간이 직접 하는 시간보다 길면, 그 일은 내가 하는 편이 낫습니다.",
-     "넓은 배경지식을 꾸준히 쌓으세요. 내 판단 영역을 더 빠르고 정확하게 만들어 줍니다."
-    ],
-    "extra": "OpenAI 글에서 두 저자가 편 경제학적 주장입니다. 실증 연구가 아니라 논리 전개 중심이니, 일의 성격에 따라 달라질 수 있다는 점을 감안해 읽으세요.",
-    "figure": {
-     "type": "compare",
-     "title": "판단 버블이 작은 일 vs 큰 일",
-     "before": "보고서, 세금 신고처럼 미리 정리해 맡길 수 있는 일",
-     "after": "법정 변론, 수업, 진료처럼 현장에서 즉시 판단할 일",
-     "before_label": "버블 작음",
-     "after_label": "버블 큼"
-    },
-    "terms": [
-     {
-      "term": "판단 버블",
-      "meaning": "AI 조언을 받는 수고가 이득보다 커서, 내가 직접 정하는 편이 나은 영역이에요."
-     },
-     {
-      "term": "초지능",
-      "meaning": "거의 모든 면에서 사람보다 훨씬 똑똑한 AI를 말해요."
-     }
-    ]
-   },
-   "collected_at": "2026-12-16T22:45:33Z",
-   "origin": "openai.com",
-   "why": "조언을 받아들이는 데 드는 비용으로 사람 판단의 역할을 설명해요.",
-   "pick": 4
-  },
-  {
-   "id": "hn-50923482",
-   "title": "Show HN: Media Search – Offline semantic search for Android (EmbeddingGemma 2)",
-   "url": "https://github.com/sohamw03/media-search",
-   "source": "hn",
-   "cat": "tool",
-   "headline": "인터넷 없이 폰 속 사진·영상·문서를 뜻으로 찾는 앱",
-   "tag": "오프라인",
-   "detail": {
-    "points": [
-     "Media Search는 폰 안의 사진·영상·오디오·문서를 인터넷 없이 문장으로 찾는 안드로이드 앱입니다.",
-     "검색과 분석은 모두 폰 안에서 처리되고, 약 462MB 모델(EmbeddingGemma 2)을 처음 한 번 내려받습니다.",
-     "'일몰이 보이는 해변' 같은 문장, 음성, 이미지 첨부, 카메라로 검색할 수 있습니다."
-    ],
-    "steps": [
-     "Android 12 이상 폰과 모델용 여유 공간 약 500MB를 준비합니다.",
-     "GitHub 저장소(sohamw03/media-search)에서 앱을 직접 빌드합니다. 명령은 `./gradlew :app:assembleRelease`입니다.",
-     "처음 실행하면 모델이 자동으로 내려받아지니, 와이파이에서 켭니다.",
-     "모든 파일 접근 권한을 허용하고, 검색 대상 폴더를 켭니다.",
-     "인덱싱 중에도 검색할 수 있으니 '영수증', '해변 일몰' 같은 문장으로 찾아봅니다."
-    ],
-    "extra": "빌드하려면 JDK 21과 Android SDK 37이 필요해서 개발자가 아니면 진입 장벽이 있습니다. 스캔 문서의 글자 인식(OCR)과 영상 속 음성 검색은 지원하지 않습니다. 모든 파일 접근 권한이 필요하니 설치 전에 확인하세요.",
-    "figure": {
-     "type": "flow",
-     "title": "검색이 이뤄지는 과정",
-     "steps": [
-      "파일 읽기",
-      "벡터로 변환",
-      "폰에 저장",
-      "문장으로 검색"
-     ]
-    },
-    "terms": [
-     {
-      "term": "EmbeddingGemma 2",
-      "meaning": "글과 사진의 뜻을 숫자 묶음으로 바꿔, 비슷한 것끼리 찾게 해 주는 AI 모델입니다."
-     },
-     {
-      "term": "인덱싱",
-      "meaning": "책의 색인을 만들듯, 찾기 쉽게 파일 정보를 미리 정리해 두는 작업입니다."
-     },
-     {
-      "term": "벡터",
-      "meaning": "내용의 뜻을 나타내는 숫자 묶음으로, 숫자가 비슷하면 뜻도 비슷합니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-16T22:45:33Z",
-   "origin": "github.com",
-   "why": "'바닷가 일몰'처럼 말로 검색하고, 자료는 폰 밖으로 안 나가요.",
-   "pick": 4
-  },
-  {
-   "id": "news-cfa097ca47",
-   "title": "A more helpful creative agent in Google Flow",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
-   "source": "news",
-   "cat": "tool",
-   "headline": "구글 Flow 에이전트, 대화로 60초 영상까지 만들어 줘요",
-   "tag": "영상 제작",
-   "detail": {
-    "points": [
-     "Flow의 새 에이전트가 채팅 한 곳에서 기획부터 완성 영상까지 맡아요.",
-     "최대 60초 길이의 여러 장면 영상에 음성, 음악, 로고 애니메이션을 넣을 수 있어요.",
-     "현재는 Google AI Ultra 구독자 대상 시험 공개이고, 데스크톱 웹에서만 써요."
-    ],
-    "steps": [
-     "Google AI Ultra 구독 중인 만 18세 이상 계정으로 flow.google.com에 접속해요.",
-     "만들고 싶은 영상을 평소 말투로 설명해요. 제품 소개나 캠페인 영상이 대표 예시예요.",
-     "참고 이미지와 로고를 올리고, 필요하면 웹 조사나 지도 자료도 쓰게 해요.",
-     "에이전트가 내놓은 장면 목록과 줄거리를 확인하고 원하는 방향으로 고쳐요.",
-     "제목 문구나 내레이션 타이밍처럼 일부만 수정하고, 16:9·9:16·1:1 중 원하는 비율로 내보내요."
-    ],
-    "extra": "에이전트의 기획과 코드 실행은 미리보기 기간에 무료예요. 이미지와 영상 생성에는 기존 Flow 크레딧이 들어가요. 더 많은 사용자에게는 2027년 초에 열릴 전망이고, 설정에서 기존 Flow 화면으로 돌아갈 수 있어요.",
-    "figure": {
-     "type": "flow",
-     "title": "Flow 에이전트 작업 흐름",
-     "steps": [
-      "아이디어 설명",
-      "장면 목록 기획",
-      "영상·음성 생성",
-      "부분 수정",
-      "내보내기"
-     ]
-    },
-    "terms": [
-     {
-      "term": "에이전트",
-      "meaning": "지시를 받으면 여러 단계를 알아서 처리하는 AI 비서예요."
-     },
-     {
-      "term": "Lyria",
-      "meaning": "구글의 AI 음악 생성 모델로, 영상 배경음악을 만들어요."
-     }
-    ]
-   },
-   "collected_at": "2026-12-16T22:45:33Z",
-   "origin": "blog.google",
-   "why": "AI Ultra 구독자가 체험할 수 있는 영상 제작 도우미예요.",
-   "pick": 4
-  },
-  {
-   "id": "news-a4534d5435",
-   "title": "How scientists really use AI, according to new data",
-   "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
-   "source": "news",
-   "cat": "voice",
-   "headline": "과학자 5명 중 4명 시간 절약, 주 8시간 번다",
-   "tag": "조사",
-   "detail": {
-    "points": [
-     "과학자 약 5명 중 4명이 AI로 시간을 크게 아끼고, 평균 주 8시간을 번다고 답했어요.",
-     "AI를 쓰는 과학자의 3분의 2는 전엔 불가능하다고 본 질문에 도전하고 있어요.",
-     "분야별 편차가 커서 컴퓨터과학은 최대 80%, 약리학 같은 실험 분야는 약 30%예요."
-    ],
-    "steps": [
-     "내 업무 중 자료 조사, 초안 작성, 코드·표 정리처럼 반복적인 일을 먼저 골라 보세요.",
-     "범용 AI 챗봇에 가설·아이디어 정리나 글쓰기를 맡겨 보세요.",
-     "분야 전용 도구가 있다면 범용 AI와 함께 쓰세요. 과학자의 약 12%가 이 방식을 써요.",
-     "아낀 시간을 새로운 질문이나 더 넓은 범위의 일에 투자해 보세요.",
-     "AI 결과는 반드시 직접 검증하세요. 절약한 시간의 4분의 1 이상을 검증에 쓰는 과학자가 절반이에요."
-    ],
-    "extra": "구글·구글 딥마인드·MIT FutureTech가 낸 조사라서 구글 제품 이용 데이터가 중심이에요. 과학자 1,600여 명 설문과 Gemini 대화 100만 건 이상을 분석했어요. 검증 부담과 결과물 품질 우려는 여전히 큰 과제예요.",
-    "figure": {
-     "type": "bars",
-     "title": "AI 덕분에 달라졌다는 과학자 비율",
-     "unit": "%",
-     "bars": [
-      {
-       "label": "분야 넘나드는 통찰",
-       "value": 74
-      },
-      {
-       "label": "더 야심찬 목표",
-       "value": 69
-      },
-      {
-       "label": "연구 범위 확대",
-       "value": 66
-      }
-     ]
-    },
-    "terms": [
-     {
-      "term": "AlphaFold",
-      "meaning": "단백질 구조를 예측하는 구글 딥마인드의 전문 AI예요."
-     },
-     {
-      "term": "Google Antigravity",
-      "meaning": "구글의 AI 에이전트 작업 도구로, 일을 단계별로 맡길 수 있어요."
-     }
-    ]
-   },
-   "collected_at": "2026-12-16T22:45:33Z",
-   "origin": "blog.google",
-   "why": "시간을 아끼고 새 질문을 푸는 실제 활용 방식을 볼 수 있어요.",
-   "pick": 4
-  },
-  {
-   "id": "news-6276ecf027",
-   "title": "AI use is accelerating. So is the gap between companies.",
-   "url": "https://openai.com/index/enterprise-ai-in-2027",
-   "source": "news",
-   "cat": "voice",
-   "headline": "기업 AI 활용 격차 확대, 앞선 회사는 에이전트 중심으로",
-   "tag": "보고서",
-   "detail": {
-    "points": [
-     "상위 10% 기업은 사용자당 AI 출력량이 일반 기업의 8.1배로, 5월 4.9배에서 벌어졌어요.",
-     "11월 기업 AI 출력의 76%가 에이전트 제품에서 나왔고, 6개월 전 38%에서 두 배가 됐어요.",
-     "앞선 기업은 일하는 방식 자체를 에이전트 중심으로 다시 짜서 성과를 냈어요."
-    ],
-    "steps": [
-     "업무 흐름을 AI 에이전트가 주 협업자라고 가정하고 다시 설계해 보세요.",
-     "계속 맡길 수 있는 상시 에이전트에 반복 업무를 넘겨 보세요.",
-     "에이전트가 쓸 도구, 문서, 정보 접근 권한을 미리 갖춰 주세요.",
-     "직원에게 에이전트와 협업하고 일을 맡기는 법을 교육하세요.",
-     "에이전트가 어디까지 스스로 해도 되는지, 책임은 누구에게 있는지 규칙을 정하세요."
-    ],
-    "extra": "이 글은 OpenAI가 자사 서비스 이용 데이터를 바탕으로 쓴 것입니다. 수치는 OpenAI 고객 기준이라 시장 전체와 다를 수 있어요. 사례 속 시간 단축 효과도 각 회사가 밝힌 값입니다.",
-    "figure": {
-     "type": "bars",
-     "title": "에이전트 제품의 기업 AI 출력 비중",
-     "unit": "%",
-     "bars": [
-      {
-       "label": "6개월 전",
-       "value": 38
-      },
-      {
-       "label": "2026년 11월",
-       "value": 76
-      },
-      {
-       "label": "제조업(11월)",
-       "value": 82
-      },
-      {
-       "label": "금융·보험(11월)",
-       "value": 62
-      }
-     ]
-    },
-    "terms": [
-     {
-      "term": "에이전트",
-      "meaning": "사람이 목표만 주면 여러 단계를 스스로 처리하는 AI 비서예요."
-     },
-     {
-      "term": "출력 토큰",
-      "meaning": "AI가 만들어 낸 글의 양을 재는 단위로, 작업량 눈금과 비슷해요."
-     },
-     {
-      "term": "Codex",
-      "meaning": "OpenAI의 코딩용 AI 에이전트예요."
-     }
-    ]
-   },
-   "collected_at": "2026-12-16T22:45:33Z",
-   "origin": "openai.com",
-   "why": "회사들이 AI를 어떻게 쓰는지, 격차가 어디서 벌어지는지 보여 줘요.",
-   "pick": 4
-  },
-  {
-   "id": "pod-f3b9150808",
-   "title": "A grounding conversation on what AI is not changing | Jeff Patton",
-   "url": "https://www.lennysnewsletter.com/p/a-grounding-conversation-on-what",
-   "source": "pod",
-   "cat": "voice",
-   "headline": "AI 시대에도 변하지 않는 제품 만들기의 기본",
-   "tag": "팟캐스트",
-   "detail": {
-    "seen": {
-     "title": "AI가 바꾸지 않는 것에 대한 차분한 대화 | 제프 패턴",
-     "summary": "『User Story Mapping』 저자 제프 패턴이 제품 만들기의 기본은 그대로라고 말하는 77분 대화입니다. 사용자 스토리 틀을 버려야 하는 이유와 좋은 제품팀의 공통점을 다룹니다.",
-     "body": "본문 전체나 대화 기록은 확인하지 못했습니다. 소개된 주제는 산출물·성과·영향의 차이, 대부분의 팀이 놓인 미성숙한 제품 문화, 겉만 화려한 AI 제품, 애자일 선언과 폭포수 논문의 실제 이야기입니다."
-    },
-    "points": [],
-    "steps": [],
-    "extra": "좋은 제품팀이 공통으로 하는 두 가지가 무엇인지는 확인한 자료에 나오지 않습니다. 자세한 내용은 원문 영상이나 팟캐스트에서 확인해야 합니다.",
-    "figure": null,
-    "terms": []
-   },
-   "collected_at": "2026-12-16T23:11:38Z",
-   "origin": "lennysnewsletter.com",
-   "why": "AI가 바꾸지 못하는 일의 기본기를 제프 패튼의 77분 대담으로 들을 수 있어요.",
-   "pick": 3
-  },
-  {
    "id": "hn-50927814",
    "title": "I don't want your goddamn Claude output",
    "url": "https://news.ycombinator.com/item?id=50927814",
@@ -9098,6 +8626,460 @@
    "origin": "producthunt.com",
    "why": "AI에게 말로 시켜 3D 작업을 해 볼 수 있는 도구가 나왔어요.",
    "pick": 2
+  },
+  {
+   "id": "threads-DhSjilbmHYM",
+   "title": "처음 보는 물건 앞에서 뭐라고 검색할지 막막했던 적 있으신가요? 📸 그럴 땐 설명하지 말고 사진을 찍어 챗G",
+   "url": "https://www.threads.com/@ai.trend.kr/post/DhSjilbmHYM",
+   "source": "threads",
+   "cat": "tip",
+   "headline": "낯선 물건은 사진 찍어 챗GPT에 \"이거 어떻게 써?\"",
+   "tag": "1분",
+   "detail": {
+    "points": [
+     "뭐라고 검색할지 모르는 물건은 설명 대신 사진을 챗GPT에 올리면 됩니다.",
+     "설치할 것 없이 대화창에서 바로 되고, 질문은 한 줄이면 충분합니다.",
+     "해외 이용자들은 세탁기 사용법, 배수구 문제 진단, 그림 계획 짜기에 썼습니다."
+    ],
+    "steps": [
+     "처음 보는 물건이나 기기를 사진으로 찍습니다.",
+     "챗GPT 대화창을 열고 사진을 올립니다.",
+     "`이거 어떻게 써?`라고 한 줄만 묻습니다.",
+     "안내가 어려우면 단계별로 더 풀어 달라고 이어서 묻습니다.",
+     "문제 원인을 찾을 때는 사진 대신 해당 부분을 영상으로 비춰 올려 봅니다."
+    ],
+    "extra": "사례는 해외 이용자들이 레딧에서 공유한 경험입니다. 안내가 늘 정확하지는 않으니, 안전과 관련된 기기는 설명서도 함께 확인하세요.",
+    "figure": {
+     "type": "flow",
+     "title": "사진으로 묻는 순서",
+     "steps": [
+      "사진 찍기",
+      "챗GPT에 올리기",
+      "한 줄 질문",
+      "안내 따라 하기"
+     ]
+    },
+    "terms": []
+   },
+   "collected_at": "2026-12-23T23:29:49Z",
+   "origin": "threads.com",
+   "why": "설치 없이 챗GPT 대화창에서 바로 되어 여행지 가전 사용법에도 쓸 만해요.",
+   "pick": 6
+  },
+  {
+   "id": "news-0a54ce83f5",
+   "title": "[12월23일] AI 경쟁, '잘 만드는 것'을 넘어 '잘 쓰게 하는 것'으로",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218783",
+   "source": "news",
+   "cat": "voice",
+   "headline": "AI 경쟁, 성능에서 '잘 쓰게 만드는 것'으로",
+   "tag": "활용 격차",
+   "detail": {
+    "points": [
+     "AI 성능은 크게 올랐지만 많은 사람은 아직 질문하고 답을 받는 수준에 머뭅니다.",
+     "오픈AI는 이 격차를 '역량 활용 지체'라 부르며, 상위 사용자는 추론 기능을 일반 사용자의 7배 씁니다.",
+     "구글·오픈AI는 사용자가 몰랐던 일을 먼저 제안하는 화면과 에이전트로 격차를 줄이려 합니다."
+    ],
+    "steps": [
+     "AI에게 답만 묻지 말고, 여러 단계로 된 업무를 통째로 맡겨 보세요.",
+     "'내가 AI에게 시킬 수 있는 일이 뭐가 있을까?'를 AI에게 직접 물어보세요.",
+     "반복 업무(청구서 확인, 자료 정리 등)를 골라 AI 비서 기능에 연결해 보세요.",
+     "추론(깊이 생각하는) 기능이 있는 모델은 어려운 문제에 켜서 써 보세요.",
+     "새 기능 알림이나 제안이 뜨면 한 번씩 눌러 보며 활용 범위를 넓히세요."
+    ],
+    "extra": "기사는 AI 기업들의 경쟁 초점이 성능에서 사용 편의로 옮겨 간다고 봅니다. 화면을 복잡하게 만들지 않으면서도 기능을 알리는 균형이 숙제라고 합니다.",
+    "figure": {
+     "type": "bars",
+     "title": "오픈AI 사용자 활용 격차(일반 사용자=1)",
+     "unit": "배",
+     "bars": [
+      {
+       "label": "일반 사용자",
+       "value": 1
+      },
+      {
+       "label": "상위 사용자",
+       "value": 7
+      },
+      {
+       "label": "오픈AI 직원",
+       "value": 15
+      }
+     ]
+    },
+    "terms": [
+     {
+      "term": "역량 활용 지체",
+      "meaning": "좋은 도구를 사 놓고 기능의 일부만 쓰는 것처럼, AI 능력을 다 못 쓰는 상태입니다."
+     },
+     {
+      "term": "에이전트",
+      "meaning": "질문에 답만 하지 않고 업무를 대신 처리해 주는 AI 비서입니다."
+     },
+     {
+      "term": "추론 기능",
+      "meaning": "AI가 답하기 전에 단계별로 오래 생각하게 하는 기능입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-23T23:29:49Z",
+   "origin": "aitimes.com",
+   "why": "성능보다 잘 쓰는 방법이 중요해졌다는 진단이라 내 사용 습관을 돌아보게 해요.",
+   "pick": 5
+  },
+  {
+   "id": "threads-DhTwlukD9BI",
+   "title": "Ideogram이 이미지를 편집 가능한 레이어로 분리해 주는 AI 모델 Ideogram 4.6 Layeriz",
+   "url": "https://www.threads.com/@choi.openai/post/DhTwlukD9BI",
+   "source": "threads",
+   "cat": "tool",
+   "headline": "Ideogram, 이미지를 편집 가능한 레이어로 나누는 Layerize 공개",
+   "tag": "이미지 편집",
+   "detail": {
+    "points": [
+     "Ideogram 4.6 Layerize는 이미지를 물체와 글자별 레이어로 나눕니다.",
+     "가려진 배경까지 복원하고 글꼴과 스타일을 유지해 문구 수정·번역이 됩니다.",
+     "이미지당 0.04달러에 레이어당 0.03달러가 붙고, 최대 0.94달러입니다."
+    ],
+    "steps": [
+     "Ideogram 앱이나 API에서 Ideogram 4.6 Layerize를 찾습니다.",
+     "수정하고 싶은 포스터나 광고 이미지를 올립니다.",
+     "물체와 글자가 레이어로 나뉘면 바꿀 문구나 요소만 골라 고칩니다.",
+     "문구를 다른 언어로 번역해 넣어 해외용 버전을 만듭니다.",
+     "ComfyUI, fal, Krea, Lovart 같은 서비스에서도 쓸 수 있으니 익숙한 곳을 고릅니다."
+    ],
+    "extra": "레이어가 많을수록 비용이 늘어납니다. 이미지 한 장당 최대 0.94달러입니다. 실제 결과 품질은 이미지마다 다를 수 있어 직접 시험해 보는 편이 좋습니다.",
+    "figure": {
+     "type": "compare",
+     "title": "기존 이미지 vs Layerize",
+     "before": "글자와 그림이 한 장에 합쳐져 있어 일부만 고치기 어렵습니다.",
+     "after": "물체·글자·배경이 레이어로 나뉘어 각각 고칠 수 있습니다.",
+     "before_label": "기존 이미지",
+     "after_label": "Layerize 후"
+    },
+    "terms": [
+     {
+      "term": "레이어",
+      "meaning": "투명 필름을 겹쳐 그림을 만들 듯, 요소별로 나눈 한 겹입니다."
+     },
+     {
+      "term": "API",
+      "meaning": "다른 프로그램이 기능을 가져다 쓰게 해 주는 주문 창구입니다."
+     },
+     {
+      "term": "ComfyUI",
+      "meaning": "블록을 이어 붙여 이미지 AI를 돌리는 무료 작업 도구입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-23T23:29:49Z",
+   "origin": "threads.com",
+   "why": "광고 이미지의 문구를 바꾸거나 번역할 수 있고 가격은 이미지당 0.04달러부터예요.",
+   "pick": 5
+  },
+  {
+   "id": "threads-DhTb-SGAQQa",
+   "title": "앤트로픽 클로드 코드(Claude Code) 책임자 보리스 체르니(Boris Cherny)는 엔지니어링 과정",
+   "url": "https://www.threads.com/@choi.openai/post/DhTb-SGAQQa",
+   "source": "threads",
+   "cat": "voice",
+   "headline": "클로드 코드 책임자 \"코드 검토는 자동화, 새 아이디어는 아직 사람 몫\"",
+   "tag": "인터뷰",
+   "detail": {
+    "points": [
+     "앤트로픽에서는 코드 리뷰와 변경 반영 여부 결정이 이미 완전히 자동화됐습니다.",
+     "새 아이디어를 내고 신기능을 만드는 일은 모델이 가장 서툰 영역으로 남았습니다.",
+     "체르니는 엔지니어 1명이 몇 년 전 10~100명분의 일을 한다고 말했습니다."
+    ],
+    "steps": [
+     "내 업무에서 반복적인 검토·확인 작업을 골라 AI에 맡길 수 있는지 살펴보세요.",
+     "AI가 서툰 일, 곧 새 아이디어를 내고 방향을 정하는 일에 내 시간을 더 쓰세요.",
+     "AI로 생산성이 오른 만큼 더 크고 어려운 문제를 맡아 보세요.",
+     "풀 인터뷰는 렉스 프리드먼 팟캐스트 #507에서 볼 수 있습니다."
+    ],
+    "extra": "이 내용은 앤트로픽 내부 상황에 대한 체르니 본인의 발언입니다. 다른 회사나 분야에 그대로 적용된다고 볼 수는 없습니다.",
+    "figure": {
+     "type": "compare",
+     "title": "AI 시대 엔지니어의 시간 배분",
+     "before": "코드 리뷰와 반영 여부 결정에 사람 시간을 씀",
+     "after": "리뷰는 자동화, 새 아이디어와 신기능에 집중",
+     "before_label": "예전",
+     "after_label": "지금"
+    },
+    "terms": [
+     {
+      "term": "코드 리뷰",
+      "meaning": "동료가 쓴 프로그램 글을 교정자처럼 꼼꼼히 검토하는 일입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-23T23:29:49Z",
+   "origin": "threads.com",
+   "why": "AI 시대에 사람이 집중할 일이 무엇인지 보여 주는 현장 증언이에요.",
+   "pick": 4
+  },
+  {
+   "id": "gnp-39579",
+   "title": "Show HN: MesmerTools 무료 TTS 생성기 - 내 기기에서 10가지 목소리로 텍스트 읽기",
+   "url": "https://news.hada.io/topic?id=39579&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "gnp",
+   "cat": "tool",
+   "headline": "가입 없이 브라우저에서 영어 10가지 목소리로 읽어 주는 무료 TTS",
+   "tag": "무료",
+   "detail": {
+    "points": [
+     "MesmerTools는 가입 없이 영어 목소리 10가지로 글을 읽어 주는 무료 음성 합성 도구입니다.",
+     "입력한 글이 내 기기 밖으로 나가지 않고 브라우저 안에서 처리됩니다.",
+     "주력 모델 Heart v4는 최초 다운로드가 0.74MB로 작고 실시간의 1,326배 속도입니다."
+    ],
+    "steps": [
+     "MesmerTools 무료 TTS 생성기 사이트에 접속합니다. 가입은 필요 없습니다.",
+     "읽게 할 영어 문장을 입력합니다.",
+     "10가지 목소리 중 하나를 고릅니다. Heart v4가 가장 빠르고 가볍습니다.",
+     "재생해 들어 봅니다. 첫 구간이 만들어지면 바로 소리가 나옵니다.",
+     "내 서비스에 넣고 싶다면 제공되는 모델과 엔진을 씁니다. Node, Python, HTML 예제가 있습니다."
+    ],
+    "extra": "영어 전용이며 호흡음이나 감정 표현은 아직 부족합니다. 긴 글에서는 읽는 위치 표시가 어긋날 수 있습니다. 모바일 성능은 실제 기기가 아닌 시뮬레이션으로 확인했습니다. 라이선스는 Apache-2.0이며 원작자 표기가 필요합니다.",
+    "figure": {
+     "type": "compare",
+     "title": "Heart v4와 Paradee v1.1 비교",
+     "before": "Paradee v1.1: 실시간의 73배 속도, 첫 소리까지 3.6초",
+     "after": "Heart v4: 실시간의 1,326배 속도, 첫 소리까지 1.3ms",
+     "before_label": "Paradee v1.1",
+     "after_label": "Heart v4"
+    },
+    "terms": [
+     {
+      "term": "TTS",
+      "meaning": "글자를 사람 목소리처럼 읽어 주는 기술로, 낭독해 주는 기계와 비슷합니다."
+     },
+     {
+      "term": "WebAssembly",
+      "meaning": "브라우저 안에서 프로그램을 빠르게 돌리는 기술로, 웹페이지에 작은 엔진을 넣는 것과 같습니다."
+     },
+     {
+      "term": "증류",
+      "meaning": "큰 모델의 실력을 작은 모델에 옮겨 담는 것으로, 두꺼운 교재를 요약본으로 줄이는 것과 비슷합니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-23T23:29:49Z",
+   "origin": "news.hada.io",
+   "why": "입력한 글이 내 기기 밖으로 나가지 않아 안심하고 영어 낭독을 만들어 볼 수 있어요.",
+   "pick": 3
+  },
+  {
+   "id": "hn-51027707",
+   "title": "Tell HN: OpenAI is nerfing their models too, even with Daybreak",
+   "url": "https://news.ycombinator.com/item?id=51027707",
+   "source": "hn",
+   "cat": "shift",
+   "headline": "보안 연습 문제도 '암호'면 거절하는 오픈AI 모델",
+   "tag": "거절 증가",
+   "detail": {
+    "points": [
+     "한 사용자가 보안 연습 대회(CTF) 문제를 풀게 하려다 오픈AI 모델에게 거절당했습니다.",
+     "보안 전용 접근 권한(Daybreak Blue)을 켰는데도 암호 관련 작업은 막혔습니다.",
+     "모델은 변수 이름만 보고 멈췄고, 실제로 암호 해독이 필요한지는 확인하지 않았습니다."
+    ],
+    "steps": [
+     "보안 학습용 문제를 AI에 맡길 때는 '암호', '해독' 같은 단어에서 거절될 수 있음을 알아 둡니다.",
+     "거절되면 도구 설치법이나 프로그램의 전체 구조 같은 일반적인 질문부터 나눠 물어봅니다.",
+     "AI가 왜 멈췄는지 되물어 근거를 확인합니다. 이번에도 이름만 보고 멈춘 것으로 드러났습니다.",
+     "꼭 필요한 작업이라면 직접 풀거나 다른 도구, 로컬에서 돌리는 공개 모델도 비교해 봅니다."
+    ],
+    "extra": "한 사람의 체험담이라 오픈AI 전반의 정책 변화로 일반화하긴 어렵습니다. 댓글에는 방어하는 쪽만 불리해진다는 우려와, 공개 모델을 쓰자는 의견이 있었습니다. 다만 공개 모델에도 보안 위험이 있다는 반론이 있었습니다.",
+    "figure": {
+     "type": "flow",
+     "title": "거절된 과정",
+     "steps": [
+      "보안 권한 켬",
+      "암호 관련 발견",
+      "분석 중단",
+      "도구 설명만 제안"
+     ]
+    },
+    "terms": [
+     {
+      "term": "CTF",
+      "meaning": "해킹 기술을 겨루는 퍼즐 대회로, 숨은 정답(깃발)을 찾는 방식입니다."
+     },
+     {
+      "term": "XOR 암호",
+      "meaning": "글자를 단순한 규칙으로 섞는 방식이라 자물쇠 흉내만 낸 수준입니다."
+     },
+     {
+      "term": "공개 모델",
+      "meaning": "누구나 내려받아 내 컴퓨터에서 돌릴 수 있게 풀어 둔 AI입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-23T23:29:49Z",
+   "score": 289,
+   "comments": 129,
+   "origin": "news.ycombinator.com",
+   "why": "보안 연습 문제조차 AI가 막는 사례가 늘어 업무에 영향이 있을 수 있어요.",
+   "pick": 3
+  },
+  {
+   "id": "threads-DhTqM0ME86M",
+   "title": "[소담 Pick | 긴급 AI 소식 | 12.24] n8n 보안 업데이트 | 공동 자동화 서버 운영자, 수정",
+   "url": "https://www.threads.com/@sodam_ai/post/DhTqM0ME86M",
+   "source": "threads",
+   "cat": "shift",
+   "headline": "n8n 보안 수정판 공개, 공동 서버 운영자는 업데이트",
+   "tag": "보안",
+   "detail": {
+    "points": [
+     "12월 23일 n8n 보안 공지에서 서버 파일·인증 정보 노출 문제가 알려졌어요.",
+     "작업을 만들고 실행할 수 있는 사용자가 원치 않는 프로그램을 돌릴 수 있어요.",
+     "자체 설치형 공동 서버 운영자는 수정판으로 업데이트해야 해요."
+    ],
+    "steps": [
+     "내 n8n을 직접 설치해 여러 사람이 함께 쓰는지 확인합니다.",
+     "현재 버전 계열을 확인합니다. 1.x, 2.x, 3.x 중 어디인지 봅니다.",
+     "계열에 맞춰 `1.123.112`, `2.50.19`, `3.7.5` 또는 `3.8.1` 이상으로 업데이트합니다.",
+     "바로 어렵다면 믿을 수 없는 사용자의 접속·편집 권한을 먼저 줄입니다.",
+     "n8n Cloud를 쓴다면 서비스 측 대응 안내를 확인합니다."
+    ],
+    "extra": "권한 제한은 임시 조치일 뿐 문제를 완전히 해결하지 못해요. 일반 ChatGPT·Claude 대화는 해당하지 않아요. 자세한 내용은 n8n의 GitHub 보안 공지에서 확인하세요.",
+    "figure": null,
+    "terms": [
+     {
+      "term": "n8n",
+      "meaning": "여러 앱을 이어 업무를 자동으로 처리하는 도구예요. 공장 컨베이어 벨트와 비슷해요."
+     },
+     {
+      "term": "자체 설치형",
+      "meaning": "업체 서비스가 아니라 내 서버에 직접 설치해 쓰는 방식이에요. 관리도 내 몫이에요."
+     }
+    ]
+   },
+   "collected_at": "2026-12-23T23:29:49Z",
+   "origin": "threads.com",
+   "why": "공동 자동화 서버를 운영한다면 수정판으로 바꿔야 안전해요.",
+   "pick": 3
+  },
+  {
+   "id": "gnp-39573",
+   "title": "GLM-5.4 - Z.ai의 첫 루프 트랜스포머 기반 플래그십 모델 가중치 공개",
+   "url": "https://news.hada.io/topic?id=39573&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "gnp",
+   "cat": "tool",
+   "headline": "Z.ai, GLM-5.4 가중치 공개… 직접 내려받아 실행 가능",
+   "tag": "오픈 모델",
+   "detail": {
+    "seen": {
+     "title": "GLM-5.4 - Z.ai의 첫 루프 트랜스포머 기반 플래그십 모델 가중치 공개",
+     "summary": "Z.ai가 GLM-5.4 가중치를 Hugging Face에 공개했습니다. 플래그십 모델 중 처음으로 루프 트랜스포머 구조를 쓰며, 2조~3조 개 규모 모델에 견줄 지능이라고 주장합니다.",
+     "body": "GLM-5.4는 코드를 단순 작성에 그치지 않고 더 넓은 문제 해결의 바탕으로 쓰는 '범용 코딩'의 출발점으로 소개됩니다. SGLang, vLLM, TokenSpeed, Transformers 네 가지 도구로 내 환경에 올려 쓸 수 있습니다."
+    },
+    "points": [],
+    "steps": [
+     "Hugging Face의 `zai-org/GLM-5.4` 페이지에서 모델 가중치를 확인합니다.",
+     "vLLM을 쓴다면 `vllm serve \"zai-org/GLM-5.4\"` 명령으로 실행합니다.",
+     "Docker를 쓴다면 `docker model run hf.co/zai-org/GLM-5.4` 명령으로 실행합니다.",
+     "직접 설치가 부담되면 Z.ai 플랫폼의 API를 대안으로 씁니다."
+    ],
+    "extra": "성능 평가는 Z.ai 자체 주장이며, 제가 확인한 자료에서는 라이선스와 필요한 하드웨어 사양을 찾지 못했습니다. 사용 전 모델 페이지에서 직접 확인하세요.",
+    "figure": null,
+    "terms": [
+     {
+      "term": "가중치",
+      "meaning": "AI가 학습으로 익힌 내용이 담긴 파일로, 요리사의 숙련된 손맛 같은 것입니다."
+     },
+     {
+      "term": "루프 트랜스포머",
+      "meaning": "같은 계산 단계를 여러 번 되풀이해 생각을 깊게 하는 AI 구조입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-23T23:29:49Z",
+   "origin": "news.hada.io",
+   "why": "큰 모델 수준의 성능을 내세운 공개 모델이지만 설치는 개발자용이에요.",
+   "pick": 3
+  },
+  {
+   "id": "hn-51011192",
+   "title": "Show HN: Dardo, a super fast open source Rust reimplementation of Skydive",
+   "url": "https://github.com/manurueda/dardo",
+   "source": "hn",
+   "cat": "tool",
+   "headline": "말로 맥을 조작하는 오픈소스 에이전트 Dardo",
+   "tag": "오픈소스",
+   "detail": {
+    "points": [
+     "Dardo는 말로 지시하면 화면을 보고 클릭·입력까지 해 주는 맥용 오픈소스 앱입니다.",
+     "음성 인식은 내 맥에서 처리하고, 판단은 내 Claude 요금제나 API 키, 자체 모델이 맡습니다.",
+     "애플 실리콘 맥, macOS 14 이상, 유료 Claude 플랜이 필요하고 테스트는 맥 한 대뿐입니다."
+    ],
+    "steps": [
+     "애플 실리콘 맥인지, macOS 14 이상인지 확인합니다.",
+     "GitHub 페이지에서 Dardo for Mac을 내려받고 압축을 풀어 Applications로 옮깁니다.",
+     "처음 실행할 때 '인터넷에서 받은 앱' 경고가 뜨면 Open을 누릅니다.",
+     "첫 화면에서 Allow를 누르고 마이크·손쉬운 사용·화면 기록 권한을 하나씩 허용합니다.",
+     "Claude Code가 없으면 안내에 따라 설치하고, 브라우저에서 Claude 계정에 로그인합니다.",
+     "음성 모델(481MB) 내려받기가 끝나면 \"open Notes\"라고 말해 봅니다."
+    ],
+    "extra": "화면에 적힌 글에 속아 엉뚱한 행동을 할 수 있다고 제작자가 경고합니다. 믿지 못할 작업이 있는 상태로 혼자 두지 마세요. 보내기·삭제·닫기 전에는 확인을 받고, 비밀번호 칸은 화면 캡처에서 가립니다.",
+    "figure": {
+     "type": "flow",
+     "title": "Dardo가 일하는 방식",
+     "steps": [
+      "말하기",
+      "내 맥에서 받아쓰기",
+      "Claude가 판단",
+      "클릭·입력",
+      "결과 확인"
+     ]
+    },
+    "terms": [
+     {
+      "term": "오픈소스",
+      "meaning": "설계도가 공개돼 누구나 열어 보고 고쳐 쓸 수 있는 소프트웨어입니다."
+     },
+     {
+      "term": "API 키",
+      "meaning": "AI 서비스를 쓸 수 있게 해 주는 비밀번호 같은 문자열입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-23T23:29:49Z",
+   "score": 58,
+   "comments": 21,
+   "origin": "github.com",
+   "why": "음성 인식은 내 맥에서 처리하고 쓰던 AI 요금제를 그대로 연결해요.",
+   "pick": 3
+  },
+  {
+   "id": "threads-DhStDA6E3-v",
+   "title": "소담의 AI 안테나 | 2026.12.23 1. 서울시: 공사 영상 AI 분석 확대 추진 2. 정부24: 말",
+   "url": "https://www.threads.com/@sodam_ai/post/DhStDA6E3-v",
+   "source": "threads",
+   "cat": "tool",
+   "headline": "정부24 AI국민비서, 대화로 등본 발급 시범 시작",
+   "tag": "소식 모음",
+   "detail": {
+    "points": [
+     "정부24 AI국민비서에 말로 요청해 서류를 안내받고 발급·조회하는 시범 서비스가 시작됐습니다.",
+     "주민등록등·초본, 소득금액증명 등 10종은 발급, 개인통관고유부호 등 5종은 조회됩니다.",
+     "서울시는 2027년부터 공사 영상을 AI로 분석해 시공 오류와 위험을 찾는 기술을 추진합니다."
+    ],
+    "steps": [
+     "정부24의 AI국민비서에 받고 싶은 혜택이나 필요한 서류를 대화하듯 요청합니다.",
+     "발급은 주민등록등·초본, 소득금액증명 등 10종이 가능합니다.",
+     "조회는 개인통관고유부호 등 5종이 가능합니다.",
+     "일부 서류는 기본 발급 조건만 지원합니다. 세부 설정이 필요하면 기존 신청 방식을 이용합니다.",
+     "문자는 6개 언어, 음성은 한국어와 영어로 이용할 수 있습니다."
+    ],
+    "extra": "이번 서비스는 시범 운영입니다. 서울시 공사 영상 AI 분석의 자동 검측도 아직 기준 마련과 연구 단계이고, AI가 현장의 안전·품질을 보증하지는 않습니다. 나머지 6개 소식(Codex, Bionic, HeyGen Computer, ChatGPT dot, 모두의 AI, Figure)은 본문에 제목만 나옵니다.",
+    "figure": null,
+    "terms": []
+   },
+   "collected_at": "2026-12-23T23:29:49Z",
+   "origin": "threads.com",
+   "why": "민원서류를 말로 발급받는 기능처럼 생활에 닿는 소식이 담겼어요.",
+   "pick": 3
   }
  ]
 }
