@@ -2,58 +2,6 @@
  "schema": 2,
  "items": [
   {
-   "id": "news-d496b0781f",
-   "title": "[12월17일] 실업률에는 드러나지 않는 AI 시대 노동시장의 변화",
-   "url": "https://www.aitimes.com/news/articleView.html?idxno=218540",
-   "source": "news",
-   "cat": "voice",
-   "headline": "AI 4년, 실업률엔 안 보여도 채용·진로는 바뀌는 중",
-   "tag": "일자리",
-   "detail": {
-    "points": [
-     "챗GPT 등장 4년째에도 미국 전체 실업률에서는 AI 때문인 뚜렷한 증가가 안 보입니다.",
-     "기업은 해고보다 신규 채용을 줄이고, 사회초년생이 더 큰 영향을 받습니다.",
-     "AI 노출이 큰 산업의 생산성은 올랐지만 임금은 더 오르지 않았습니다."
-    ],
-    "steps": [
-     "내 업무 중 AI가 이미 맡는 부분이 어디인지 먼저 점검해 보세요.",
-     "AI로 늘어난 생산성을 성과로 보여줄 수 있게 결과를 기록해 두세요.",
-     "신입·저연차라면 AI를 다루는 역량을 일찍 쌓아 채용 동결 흐름에 대비하세요.",
-     "진로를 정할 때는 한 분야 유행만 따르지 말고 여러 분야의 수요를 함께 보세요."
-    ],
-    "extra": "앤트로픽이 12월 15일 낸 '언더커런츠' 보고서를 다룬 기사입니다. 미국 통계 기반이라 국내 상황과 다를 수 있고, 수치는 기사에 소개된 내용입니다.",
-    "figure": {
-     "type": "bars",
-     "title": "기업이 AI 시대에 택한 방식(OECD 조사)",
-     "unit": "%",
-     "bars": [
-      {
-       "label": "채용 동결",
-       "value": 38
-      },
-      {
-       "label": "해고",
-       "value": 28
-      },
-      {
-       "label": "병행",
-       "value": 31
-      }
-     ]
-    },
-    "terms": [
-     {
-      "term": "언더커런츠",
-      "meaning": "수면 아래 흐르는 물살처럼, 겉으로 안 보이는 변화를 뜻하는 보고서 제목입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-18T00:59:00Z",
-   "origin": "aitimes.com",
-   "why": "앤트로픽 경제 보고서로 내 일자리 변화를 가늠해 볼 수 있어요.",
-   "pick": 5
-  },
-  {
    "id": "threads-DhFHTTHD3d5",
    "title": "와.. 결국 AI가 벤치마크 자체를 박살 냈습니다. GPT-6.3 Astra에게 500달러를 주고 가상의 자",
    "url": "https://www.threads.com/@choi.openai/post/DhFHTTHD3d5",
@@ -4223,73 +4171,6 @@
    "pick": 3
   },
   {
-   "id": "hn-50995436",
-   "title": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card [pdf]",
-   "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
-   "source": "hn",
-   "cat": "shift",
-   "headline": "클로드 Opus 5.6·Sonnet 5.6 시스템 카드 공개",
-   "tag": "새 모델",
-   "detail": {
-    "seen": {
-     "title": "Claude Opus 5.6과 Claude Sonnet 5.6 시스템 카드 (PDF)",
-     "summary": "Claude Opus 5.6과 Claude Sonnet 5.6 두 모델을 다루는 시스템 카드 문서입니다. PDF 형식으로 공개되어 있습니다.",
-     "body": ""
-    },
-    "points": [],
-    "steps": [],
-    "extra": "제목만 확인되어 가격 동결 여부, 성능, 안전성 평가 내용은 알 수 없습니다. 정확한 내용은 원문 PDF에서 직접 확인하세요.",
-    "figure": null,
-    "terms": [
-     {
-      "term": "시스템 카드",
-      "meaning": "AI 모델의 성능과 안전성 평가를 정리한 설명서로, 제품 사용설명서와 비슷합니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-21T20:26:44Z",
-   "score": 131,
-   "comments": 69,
-   "origin": "assets.claude.com",
-   "why": "Sonnet 5.6이 GPT-6.3의 4분의 1 가격으로 비슷한 성능을 낸다고 해요.",
-   "pick": 9,
-   "buzz": true,
-   "superseded_by": "hn-50995718",
-   "superseded_at": "2026-12-22T02:23:18Z"
-  },
-  {
-   "id": "hn-50990681",
-   "title": "OpenAI Voyager",
-   "url": "https://openai.com/index/voyager/",
-   "source": "hn",
-   "cat": "voice",
-   "headline": "오픈AI, 선별한 기업·연구기관에 새 AI 'GPT-Ada' 먼저 공개",
-   "tag": "오픈AI",
-   "detail": {
-    "seen": {
-     "title": "오픈AI 보이저(Voyager) 소개",
-     "summary": "보이저는 기업과 연구기관이 AI 최전선 기능을 먼저 쓰도록 하는 프로그램입니다. 오래된 문제를 풀고 전에 없던 결과를 내도록 돕습니다. 첫 모델은 GPT-Ada입니다.",
-     "body": "오픈AI는 파트너와 함께 새 기능을 만들고, 거기서 얻은 경험으로 모두가 쓰는 모델을 더 빠르고 안전하게 개선하겠다고 합니다. 내부에서는 엔지니어 한 명이 이틀 만에 자바스크립트 엔진을 만들었고, 이미 최적화된 소프트웨어도 개선했다고 합니다. 칩 설계에서도 큰 진전을 주장합니다."
-    },
-    "points": [],
-    "steps": [
-     "참여에 관심이 있다면 오픈AI 보이저 페이지의 문의 링크로 연락합니다."
-    ],
-    "extra": "일반 공개 모델이 아니라 선별된 파트너 대상 프로그램입니다. 성능 수치는 오픈AI가 직접 밝힌 결과이니 독립 검증 전에는 참고만 하세요.",
-    "figure": null,
-    "terms": []
-   },
-   "collected_at": "2026-12-21T20:26:44Z",
-   "score": 448,
-   "comments": 342,
-   "origin": "openai.com",
-   "why": "GPT-6.3 열흘 만에 더 강한 모델이 나왔지만, 일반인은 아직 못 써요.",
-   "pick": 7,
-   "buzz": true,
-   "superseded_by": "news-3359e995e6",
-   "superseded_at": "2026-12-22T02:23:18Z"
-  },
-  {
    "id": "hn-50992330",
    "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
    "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
@@ -4717,8 +4598,7 @@
    "origin": "anthropic.com",
    "why": "요금은 그대로인데 성능이 올랐고 무료 플랜 모델도 바뀌어 바로 써 볼 수 있어요.",
    "pick": 9,
-   "buzz": true,
-   "replaces": "hn-50995436"
+   "buzz": true
   },
   {
    "id": "news-7bf8937b38",
@@ -4955,8 +4835,7 @@
    "origin": "techcrunch.com",
    "why": "일반 공개 전 단계라 아직 못 쓰지만, 다음 모델 흐름을 알 수 있어요.",
    "pick": 4,
-   "buzz": true,
-   "replaces": "hn-50990681"
+   "buzz": true
   },
   {
    "id": "gn-39466",
@@ -8586,6 +8465,155 @@
    "origin": "threads.com",
    "why": "거대 AI 투자를 왜 회수할 수 있다고 보는지 설명한 발언이에요.",
    "pick": 3
+  },
+  {
+   "id": "gnp-39645",
+   "title": "OpenAI, ChatGPT와 Codex에 Sound 도입 - 게임과 영상에 맞춰 효과음·배경음악·대사 생성",
+   "url": "https://news.hada.io/topic?id=39645&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "gnp",
+   "cat": "shift",
+   "headline": "ChatGPT·Codex에 효과음·음악·음성 만드는 Sound 추가",
+   "tag": "새 기능",
+   "detail": {
+    "points": [
+     "텍스트로 효과음, 환경음, 연주곡, 음성을 만들어 게임·영상·애니메이션에 입힐 수 있습니다.",
+     "GPT-6.3 Astra가 화면 속 움직임을 이해해 장면에 맞는 소리를 붙입니다.",
+     "ChatGPT Go 이상 유료 요금제에 웹·데스크톱으로 순차 제공되며 API는 아직 없습니다."
+    ],
+    "steps": [
+     "ChatGPT 유료 요금제(Go 이상)로 웹이나 데스크톱 앱에 접속합니다.",
+     "소리를 넣을 영상이나 게임 장면을 설명하거나 올립니다.",
+     "원하는 소리를 글로 요청합니다. 예: 장면 내내 빗소리, 번개 칠 때 천둥.",
+     "결과를 듣고 조정을 요청합니다. 예: 빗소리만 줄이기, 천둥을 2초 늦추기.",
+     "여러 소리를 겹쳐 스테레오로 완성합니다."
+    ],
+    "extra": "독립적인 노래 제작, 특정 아티스트 스타일 흉내, 개인 목소리 복제는 지원하지 않습니다. 기존 오디오 파일 입력도 안 되고, Instant 버전에서는 쓸 수 없습니다.",
+    "figure": {
+     "type": "compare",
+     "title": "소리 조정 예시",
+     "before": "빗소리가 깔리고 번개 때 천둥이 울림",
+     "after": "빗소리만 줄이고 천둥은 2초 늦춤",
+     "before_label": "처음 결과",
+     "after_label": "요청 후"
+    },
+    "terms": [
+     {
+      "term": "Codex",
+      "meaning": "OpenAI의 코딩 도우미로, 프로그램 만드는 일을 대신 거들어 주는 도구입니다."
+     },
+     {
+      "term": "API",
+      "meaning": "다른 프로그램이 이 기능을 가져다 쓰게 하는 연결 통로입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-25T06:55:51Z",
+   "origin": "news.hada.io",
+   "why": "영상 장면에 맞춰 소리를 만들고 고칠 수 있게 됐어요.",
+   "pick": 7,
+   "buzz": true
+  },
+  {
+   "id": "news-cfd897bab2",
+   "title": "애플, 맥북서 3초 만에 3D 객체 생성...AI와 가상 공간 제작까지",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218868",
+   "source": "news",
+   "cat": "tool",
+   "headline": "애플, 사진 한 장을 맥북에서 3초 만에 3D로",
+   "tag": "3D",
+   "detail": {
+    "points": [
+     "애플이 사진 한 장으로 3D 객체를 만드는 AI 모델 '플리토(FLiTo)'를 공개했습니다.",
+     "M5 맥스 맥북 프로에서 3.2초가 걸려, 기존 '리토'(188초)보다 약 59배 빠릅니다.",
+     "모델은 비상업적 연구용으로만 쓸 수 있고, 제품 적용 계획은 아직 없습니다."
+    ],
+    "steps": [
+     "게임·AR 콘텐츠 제작자라면 사진 한 장으로 사물 3D 시안을 빠르게 만드는 흐름을 구상해 볼 수 있습니다.",
+     "AI 에이전트(클로드 등)가 공간 구조를 짜고 플리토가 사물을 채우는 방식을 참고하세요.",
+     "직접 써보려면 허깅페이스의 모델 가중치와 깃허브 코드를 확인하세요. 상업적 이용은 안 됩니다.",
+     "사람·동물 형태는 일반 사물보다 품질이 떨어질 수 있으니 사물 위주로 시도하세요."
+    ],
+    "extra": "3.2초에는 배경 제거와 파일 저장 시간이 빠져 있습니다. 애플은 구체적인 제품 적용 계획을 밝히지 않았습니다.",
+    "figure": {
+     "type": "bars",
+     "title": "3D 객체 생성 시간",
+     "unit": "초",
+     "bars": [
+      {
+       "label": "리토(기존)",
+       "value": 188
+      },
+      {
+       "label": "플리토(신규)",
+       "value": 3.2
+      }
+     ]
+    },
+    "terms": [
+     {
+      "term": "3D 가우시안",
+      "meaning": "수많은 작은 빛 덩어리를 모아 입체 물체를 표현하는 방식입니다."
+     },
+     {
+      "term": "모델 가중치",
+      "meaning": "AI가 학습으로 얻은 결과물로, 요리로 치면 완성된 레시피 비율입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-25T06:55:51Z",
+   "origin": "aitimes.com",
+   "why": "기존보다 59배 빨라졌고 클로드와 연결해 가상 공간도 만들었어요.",
+   "pick": 5
+  },
+  {
+   "id": "gn-39646",
+   "title": "Show GN: jhu.icon - 한글로 검색되는 무료 SVG 아이콘 10,000종 (API·MCP 지원)",
+   "url": "https://news.hada.io/topic?id=39646&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "gn",
+   "cat": "tool",
+   "headline": "한글로 검색되는 무료 아이콘 1만 종, 가입 없이",
+   "tag": "무료",
+   "detail": {
+    "points": [
+     "한글·영어 어느 쪽으로 검색해도 같은 아이콘이 나오는 무료 SVG 아이콘 10,000종입니다.",
+     "선형과 채움형을 합쳐 SVG 20,000개를 MIT 라이선스로 자유롭게 쓸 수 있습니다.",
+     "가입이나 API 키 없이 웹, API, AI 도구용 MCP 서버로 바로 쓸 수 있습니다."
+    ],
+    "steps": [
+     "`https://icon.jhu.kr/`에 접속해 '장바구니', '기도손'처럼 떠오르는 한글로 검색합니다.",
+     "선형·채움형 스타일을 고르고 크기, 색상, 선 두께를 조정합니다.",
+     "SVG를 복사하거나 ZIP으로 내려받아 문서나 디자인에 넣습니다.",
+     "개발 환경이라면 `https://icon.jhu.kr/api/v1/icons?q=기도손`으로 검색하고 `https://icon.jhu.kr/api/v1/icons/home.svg?style=filled&size=24`로 아이콘을 불러옵니다.",
+     "Claude Code 같은 AI 도구에는 `https://icon.jhu.kr/mcp`를 원격 MCP 서버로 연결해 `search_icons`, `get_icon`으로 아이콘을 찾습니다."
+    ],
+    "extra": "모든 아이콘은 24×24 크기이고 currentColor 규격이라 주변 글자 색에 맞춰 색이 바뀝니다. 241개 카테고리로 분류돼 있습니다. 소스코드는 GitHub의 Johau91/jhu-icon에 공개돼 있습니다. API 문서는 `https://icon.jhu.kr/icon-api/`에서 볼 수 있습니다.",
+    "figure": {
+     "type": "compare",
+     "title": "아이콘 검색 방식 비교",
+     "before": "대부분의 무료 아이콘 세트는 영어 이름으로만 찾을 수 있어 한글 검색이 잘 안 됩니다.",
+     "after": "한글 검색어가 붙어 있어 한글·영어 어느 쪽으로 쳐도 같은 아이콘이 나옵니다.",
+     "before_label": "기존 세트",
+     "after_label": "jhu.icon"
+    },
+    "terms": [
+     {
+      "term": "SVG",
+      "meaning": "크기를 키워도 깨지지 않는 그림 파일 형식입니다. 확대해도 선명한 도형 같은 것입니다."
+     },
+     {
+      "term": "MCP",
+      "meaning": "AI 도구가 외부 서비스를 불러 쓰게 해 주는 연결 규격입니다. 전화 연결선 같은 것입니다."
+     },
+     {
+      "term": "API",
+      "meaning": "프로그램이 다른 서비스에 자료를 요청하는 창구입니다. 식당의 주문 창구 같은 것입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-25T06:55:51Z",
+   "origin": "news.hada.io",
+   "why": "'장바구니'처럼 우리말로 찾아 발표자료에 바로 쓸 수 있어요.",
+   "pick": 5
   }
  ]
 }
