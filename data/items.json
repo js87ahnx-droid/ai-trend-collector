@@ -43,456 +43,6 @@
    "superseded_at": "2026-12-24T11:55:50Z"
   },
   {
-   "id": "hn-50953208",
-   "title": "GPT‑Live‑1.2 with full-duplex video",
-   "url": "https://openai.com/index/introducing-gpt-live-1-2/",
-   "source": "hn",
-   "cat": "shift",
-   "headline": "GPT-Live-1.2, 말하며 영상까지 보는 ChatGPT 음성",
-   "tag": "유료 플랜",
-   "detail": {
-    "points": [
-     "GPT-Live-1.2는 듣고 말하는 동시에 카메라·화면 영상을 실시간으로 봅니다.",
-     "유료 요금제는 GPT-Live-1.2, 무료·Go는 GPT-Live-1.2 Quip이 기본 음성 모델입니다.",
-     "빠른 움직임이나 작은 글자를 놓치는 등 실수가 있을 수 있습니다."
-    ],
-    "steps": [
-     "iOS나 Android의 ChatGPT 앱에서 음성 대화를 시작합니다.",
-     "도움이 필요한 순간 라이브 영상을 켜서 카메라로 조립 중인 가구나 간판을 비춥니다.",
-     "양식 작성이나 앱 사용법이 궁금하면 휴대폰 화면 공유를 켜고 말로 물어봅니다.",
-     "답을 받은 뒤 단계 완료 여부나 작은 글자는 직접 한 번 더 확인합니다."
-    ],
-    "extra": "카메라는 사용자가 라이브 영상을 켤 때만 작동한다고 OpenAI는 밝혔습니다. 개발자는 API에서 `speech_eagerness` 설정으로 답하는 속도를 조절할 수 있습니다. 라이브 영상과 화면 공유는 모바일 앱 기준입니다.",
-    "figure": {
-     "type": "flow",
-     "title": "GPT-Live-1.2가 일하는 방식",
-     "steps": [
-      "음성·영상 입력",
-      "동시에 이해",
-      "말할 때 판단",
-      "어려우면 상위 모델에 위임"
-     ]
-    },
-    "terms": [
-     {
-      "term": "풀 듀플렉스",
-      "meaning": "전화처럼 듣는 일과 말하는 일을 동시에 하는 방식입니다."
-     },
-     {
-      "term": "API",
-      "meaning": "다른 회사 서비스에 이 기능을 붙여 쓰게 해 주는 연결 창구입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-18T19:15:50Z",
-   "score": 265,
-   "comments": 105,
-   "origin": "openai.com",
-   "why": "폰 카메라나 화면을 보여 주며 바로 안내받을 수 있게 됐어요.",
-   "pick": 8,
-   "buzz": true
-  },
-  {
-   "id": "hn-50953587",
-   "title": "Gemini Helium",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
-   "source": "hn",
-   "cat": "shift",
-   "headline": "구글 Gemini Helium 공개, 대량 작업을 빠르고 싸게",
-   "tag": "새 모델",
-   "detail": {
-    "points": [
-     "Gemini Helium은 속도와 효율에 맞춘 구글의 새 AI 모델입니다.",
-     "같은 설정에서 Gemini Hydrogen보다 출력량이 40% 넘게 적습니다.",
-     "입력 100만 토큰당 1.5달러, 출력은 7.5달러이며 API와 Gemini 앱에서 씁니다."
-    ],
-    "steps": [
-     "개발자라면 Gemini API나 Google AI Studio에서 Helium을 골라 시험해 보세요.",
-     "일반 사용자는 Gemini 앱을 쓰면 됩니다. 모델이 자동으로 선택되어 적용됩니다.",
-     "반복 작업이 많다면 기존 모델과 비용·속도를 비교해 보세요.",
-     "코드 리뷰나 버그 수정에 쓰면 비용과 시간이 줄어드는지 확인해 보세요."
-    ],
-    "extra": "수치는 구글이 발표한 자료 기준입니다. 실제 업무에서는 직접 비교해 보는 편이 안전합니다. 검색의 AI 모드는 Pro·Ultra 구독자에게 제공됩니다.",
-    "figure": {
-     "type": "bars",
-     "title": "Agents' Last Exam 점수",
-     "unit": "%",
-     "bars": [
-      {
-       "label": "Gemini Hydrogen",
-       "value": 67.3
-      },
-      {
-       "label": "Gemini Helium",
-       "value": 74.3
-      }
-     ]
-    },
-    "terms": [
-     {
-      "term": "토큰",
-      "meaning": "AI가 글을 읽고 쓰는 단위로, 대략 단어 조각 하나입니다."
-     },
-     {
-      "term": "서브에이전트",
-      "meaning": "큰 일을 나눠 맡는 보조 AI로, 팀원에게 일을 분담하는 것과 비슷합니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-18T19:15:50Z",
-   "score": 350,
-   "comments": 302,
-   "origin": "blog.google",
-   "why": "같은 성능에 비용과 속도를 줄인 새 모델이 순차 공개돼요.",
-   "pick": 6,
-   "buzz": true
-  },
-  {
-   "id": "threads-DhGZsD7jSCN",
-   "title": "구글이 Windows용 Gemini 앱에도 새로운 기능을 추가했습니다. Alt+G 단축키로 작은 채팅창을 띄",
-   "url": "https://www.threads.com/@choi.openai/post/DhGZsD7jSCN",
-   "source": "threads",
-   "cat": "tool",
-   "headline": "Windows용 Gemini, Alt+G로 작은 창 띄워 파일도 활용",
-   "tag": "무료",
-   "detail": {
-    "points": [
-     "Alt+G를 누르면 작은 채팅창이 떠서 다른 작업 중에도 Gemini를 쓸 수 있어요.",
-     "지금 열려 있는 특정 창을 Gemini와 공유해 화면을 보여 줄 수 있어요.",
-     "로컬 폴더를 연결하면 컴퓨터에 저장된 파일을 Gemini가 활용해요."
-    ],
-    "steps": [
-     "Windows용 Gemini 앱을 최신 버전으로 준비합니다.",
-     "작업하던 화면에서 `Alt+G`를 눌러 작은 채팅창을 띄웁니다.",
-     "도움이 필요한 창을 Gemini와 공유해 질문합니다.",
-     "자주 쓰는 자료 폴더를 연결해 저장된 파일을 바탕으로 답을 받아 봅니다."
-    ],
-    "extra": "공유할 창이나 연결할 폴더에 개인정보·회사 기밀이 없는지 먼저 확인하세요. 세부 설정 방법과 제공 범위는 원문에 나오지 않았어요.",
-    "figure": {
-     "type": "flow",
-     "title": "Gemini 새 기능 사용 흐름",
-     "steps": [
-      "Alt+G 누르기",
-      "작은 창 열기",
-      "창 공유",
-      "폴더 연결"
-     ]
-    },
-    "terms": []
-   },
-   "collected_at": "2026-12-18T19:15:50Z",
-   "origin": "threads.com",
-   "why": "다른 일을 하며 바로 AI를 부르고 내 PC 폴더도 연결할 수 있어요.",
-   "pick": 6
-  },
-  {
-   "id": "hn-50948647",
-   "title": "Lies, Damned Lies, and AI Benchmarks",
-   "url": "https://hamel.dev/blog/posts/benchmarks/",
-   "source": "hn",
-   "cat": "voice",
-   "headline": "AI 벤치마크 점수, 채점 오류가 많아 그대로 믿으면 안 됩니다",
-   "tag": "점수 주의",
-   "detail": {
-    "points": [
-     "공개 AI 벤치마크에는 채점기·환경·정답지 오류가 반복해서 발견됩니다.",
-     "Epoch AI는 검토한 19개 중 12개 벤치마크에 문제가 있다고 봤습니다.",
-     "남의 점수 대신 직접 실행 기록을 읽고, 내 업무용 평가를 만들어야 합니다."
-    ],
-    "steps": [
-     "모델을 고르기 전에 벤치마크의 실행 기록(에이전트가 일한 과정)을 한 시간 정도 직접 읽어 보세요.",
-     "점수가 거의 만점인 과제의 실패 사례, 결과가 들쭉날쭉한 과제, 튀는 결과를 먼저 살펴보세요.",
-     "정답인데 오답 처리된 건 없는지, 풀 수 없는 과제는 아닌지 확인하세요.",
-     "내 업무에서 실제로 하는 일로 작은 자체 평가 세트를 만드세요.",
-     "점수 차이가 작은 모델끼리는 벤치마크 하나만 보고 우열을 가리지 마세요."
-    ],
-    "extra": "이 글은 벤치마크 자체를 버리라는 주장이 아닙니다. AI 연구에는 꼭 필요하지만, 모델을 고르는 근거로 남의 점수만 쓰는 것이 문제라는 입장입니다.",
-    "figure": {
-     "type": "bars",
-     "title": "같은 모델인데 조건에 따라 달라진 점수",
-     "unit": "%",
-     "bars": [
-      {
-       "label": "Terminal-Bench 4 기본",
-       "value": 63
-      },
-      {
-       "label": "Terminal-Bench 4 요구 명시",
-       "value": 89
-      },
-      {
-       "label": "LiveMCPBench 최저",
-       "value": 58
-      },
-      {
-       "label": "LiveMCPBench 최고",
-       "value": 77
-      }
-     ]
-    },
-    "terms": [
-     {
-      "term": "벤치마크",
-      "meaning": "AI에게 같은 시험문제를 풀게 해 점수를 매기는 공개 시험입니다."
-     },
-     {
-      "term": "채점기",
-      "meaning": "AI의 답을 보고 맞았는지 판정하는 프로그램으로, 시험의 채점관과 같습니다."
-     },
-     {
-      "term": "포화",
-      "meaning": "대부분의 모델이 만점에 가까워 점수로 실력을 가릴 수 없는 상태입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-18T19:15:50Z",
-   "score": 388,
-   "comments": 152,
-   "origin": "hamel.dev",
-   "why": "공개 점수가 실력을 정확히 보여 주지 않는 사례를 짚어 줘요.",
-   "pick": 5,
-   "buzz": true
-  },
-  {
-   "id": "news-73dd2a7b88",
-   "title": "Market beyond your means",
-   "url": "https://openai.com/index/market-beyond-your-means",
-   "source": "news",
-   "cat": "tool",
-   "headline": "ChatGPT 마케팅 플러그인, 조사부터 광고·메일 초안까지",
-   "tag": "마케팅",
-   "detail": {
-    "points": [
-     "ChatGPT 마케팅 플러그인은 아이디어 하나를 캠페인 전체로 키우도록 돕습니다.",
-     "브랜드 가이드·고객 조사·과거 캠페인을 읽어 톤이 일관된 결과물을 만듭니다.",
-     "Asana, Canva, HubSpot 등 쓰던 도구를 연결해 기획부터 성과 분석까지 한곳에서 합니다."
-    ],
-    "steps": [
-     "ChatGPT에서 Marketing 플러그인을 설치합니다.",
-     "쓰는 도구(Slack, Notion, Canva, HubSpot 등)를 연결합니다.",
-     "브랜드 가이드, 템플릿, 고객 조사, 지난 캠페인이 있는 곳을 알려 주고 마케팅용 공간(Space)을 만듭니다.",
-     "고객 인터뷰와 공개 후기를 비교해 차이를 찾아 달라고 요청합니다.",
-     "조사 결과를 바탕으로 캠페인 브리프, 광고 시안, 이메일 초안을 만들게 합니다.",
-     "출시 후 채널별 성과를 비교해 다음 캠페인에 반영합니다."
-    ],
-    "extra": "제공 여부는 요금제·지역·워크스페이스 설정에 따라 다르고, 관리자 설정은 도움말 센터에서 확인할 수 있습니다. 소개된 효과는 도입 기업의 후기이므로 직접 써 보고 판단하세요.",
-    "figure": {
-     "type": "flow",
-     "title": "마케팅 플러그인 활용 흐름",
-     "steps": [
-      "자료 연결",
-      "고객 조사",
-      "브리프 작성",
-      "광고·메일 제작",
-      "성과 비교"
-     ]
-    },
-    "terms": [
-     {
-      "term": "플러그인",
-      "meaning": "ChatGPT에 끼워 쓰는 부품으로, 다른 앱과 연결해 줍니다."
-     },
-     {
-      "term": "브리프",
-      "meaning": "캠페인의 목표와 방향을 한 장에 적은 작업 지시서입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-18T19:15:50Z",
-   "origin": "openai.com",
-   "why": "고객 조사 내용을 기획안, 이메일, 광고로 바꿔 줘서 업무에 써 볼 만해요.",
-   "pick": 5
-  },
-  {
-   "id": "gnp-39246",
-   "title": "Dive Makeup - Go로 만든 OpenAI Skydive 오픈소스 대안, 메모리 약 30MB",
-   "url": "https://news.hada.io/topic?id=39246&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-   "source": "gnp",
-   "cat": "tool",
-   "headline": "화면을 보고 클릭할 곳을 안내하는 가벼운 오픈소스 앱",
-   "tag": "오픈소스",
-   "detail": {
-    "points": [
-     "Dive Makeup은 AI가 화면을 보고 클릭할 곳을 표시해 주는 오픈소스 앱입니다.",
-     "기본은 보기만 하는 모드이고, 직접 켜야 AI가 마우스·키보드를 조작합니다.",
-     "Go로 만들어 메모리를 약 30MB만 쓰고, macOS·Windows·Linux에서 돌아갑니다."
-    ],
-    "steps": [
-     "GitHub Releases에서 내 운영체제(macOS 14 이상, Windows 10/11, Linux)에 맞는 파일을 받습니다.",
-     "`--doctor`를 실행해 내 환경에서 쓸 수 있는지 점검합니다.",
-     "API 키 없이 내장 연습 공간에서 화면 안내를 먼저 써 봅니다.",
-     "실제로 쓰려면 본인의 API 키를 넣고 대화·화면 인식·작업 계획용 모델을 고릅니다.",
-     "AI가 직접 조작하게 하려면 제어 모드를 따로 켜고, 요청이 올 때마다 승인합니다."
-    ],
-    "extra": "OpenAI와 관련 없는 독립 프로젝트이고 라이선스는 Apache-2.0입니다. 화면 캡처 방식이라 API 사용량(토큰)이 많이 들 수 있다는 의견이 있습니다. 메모리 30MB는 프로젝트 측이 밝힌 수치입니다.",
-    "figure": {
-     "type": "compare",
-     "title": "기본 모드와 제어 모드",
-     "before": "화면을 보고 포인터와 선으로 클릭할 위치만 안내",
-     "after": "사용자 승인 후 AI가 마우스·키보드로 직접 작업",
-     "before_label": "기본(읽기 전용)",
-     "after_label": "제어 모드"
-    },
-    "terms": [
-     {
-      "term": "MCP",
-      "meaning": "AI 앱끼리 도구를 연결하는 공통 규격으로, 멀티탭 같은 연결 단자입니다."
-     },
-     {
-      "term": "API 키",
-      "meaning": "AI 서비스를 쓰게 해 주는 개인용 출입증 같은 비밀 문자열입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-18T19:15:50Z",
-   "origin": "news.hada.io",
-   "why": "쓰는 법을 음성으로 안내해 주고, 원할 때만 직접 조작도 해요.",
-   "pick": 4
-  },
-  {
-   "id": "gnp-39245",
-   "title": "선전에서 AI와 함께 15일 만에 만든 첫 하드웨어, 공기질 측정기 Piaf",
-   "url": "https://news.hada.io/topic?id=39245&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-   "source": "gnp",
-   "cat": "voice",
-   "headline": "AI와 15일 만에 만든 첫 하드웨어, 공기질 측정기 Piaf",
-   "tag": "사용기",
-   "detail": {
-    "points": [
-     "회로 설계 경험이 없는 개발자가 AI의 도움으로 15일 만에 공기질 측정기를 완성했어요.",
-     "AI마다 설계가 어긋나는 문제는 모두가 같은 설계 파일을 보게 해 풀었어요.",
-     "실수는 선전의 부품 상가에서 3시간, 23달러로 고쳐 시도 주기를 줄였어요."
-    ],
-    "steps": [
-     "만들 제품의 콘셉트를 먼저 정하고, 이미지 생성 AI로 모양을 구체화합니다.",
-     "회로 설계와 검토는 AI에 맡기되, 여러 AI의 검토 방식을 달리해 실수를 줄입니다.",
-     "회로도·기판 배치·부품 목록을 하나의 설계 파일로 묶어 Git으로 관리하고, 모든 AI가 이 파일을 보게 합니다.",
-     "주문 전에 커넥터 방향처럼 AI가 놓치기 쉬운 부분을 사람이 직접 확인합니다.",
-     "문제가 생기면 현지 부품 상가처럼 가까운 자원으로 바로 고칩니다.",
-     "시제품은 소량(1~5대)으로 자주 만들어 빠르게 개선합니다."
-    ],
-    "extra": "저자도 AI가 더 큰 실수를 하지 않은 데는 운도 따랐다고 평가했어요. 선전에 살며 부품을 바로 구하고 수리할 수 있었던 환경이 큰 도움이 됐다는 점도 감안해서 읽으세요. 총 비용은 718유로였어요.",
-    "figure": {
-     "type": "bars",
-     "title": "Piaf 제작 비용 (총 718유로)",
-     "unit": "유로",
-     "bars": [
-      {
-       "label": "기판 제작·조립",
-       "value": 385
-      },
-      {
-       "label": "알루미늄 케이스",
-       "value": 200
-      },
-      {
-       "label": "센서·디스플레이 등",
-       "value": 84
-      },
-      {
-       "label": "개발 보드·기타",
-       "value": 50
-      }
-     ]
-    },
-    "terms": [
-     {
-      "term": "PCB",
-      "meaning": "전자 부품을 올려 서로 연결하는 초록색 회로 기판이에요."
-     },
-     {
-      "term": "Git",
-      "meaning": "파일의 변경 이력을 기록하고 여럿이 같은 파일을 함께 쓰게 해 주는 도구예요."
-     },
-     {
-      "term": "화창베이",
-      "meaning": "중국 선전에 있는 대규모 전자부품 상가 지역이에요."
-     }
-    ]
-   },
-   "collected_at": "2026-12-18T19:15:50Z",
-   "origin": "news.hada.io",
-   "why": "경험 없는 사람이 AI와 실제 제품을 만든 과정과 시행착오를 알려 줘요.",
-   "pick": 4
-  },
-  {
-   "id": "threads-DhGdG_ZCSK_",
-   "title": "ㅋㅋ 재미있네요. 소리를 내지 않고 입 모양만으로 AI에 명령을 내리는 무성 발화 인터페이스 Tacit과 오",
-   "url": "https://www.threads.com/@choi.openai/post/DhGdG_ZCSK_",
-   "source": "threads",
-   "cat": "tool",
-   "headline": "소리 없이 입 모양만으로 AI에 명령하는 시도",
-   "tag": "신기술",
-   "detail": {
-    "points": [
-     "Tacit은 소리 없이 입 모양만으로 AI에 명령하는 무성 발화 인터페이스입니다.",
-     "이 Tacit을 오픈AI의 Skydive와 결합한 사례가 나왔습니다.",
-     "카페처럼 조용해야 하는 곳에서도 소리 없이 컴퓨터를 조작할 수 있습니다."
-    ],
-    "steps": [],
-    "extra": "글쓴이의 짧은 소감이라 작동 방식, 정확도, 사용 방법은 나오지 않습니다. 실제로 쓸 수 있는 제품인지는 따로 확인이 필요합니다.",
-    "figure": {
-     "type": "flow",
-     "title": "컴퓨터 조작 방식의 변화",
-     "steps": [
-      "키보드·마우스",
-      "음성",
-      "입 모양만"
-     ]
-    },
-    "terms": [
-     {
-      "term": "무성 발화 인터페이스",
-      "meaning": "소리를 내지 않고 입만 움직여 기계에 명령을 전하는 방식입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-18T19:15:50Z",
-   "origin": "threads.com",
-   "why": "카페처럼 조용한 곳에서도 AI에 일을 시킬 수 있는 가능성을 보여 줘요.",
-   "pick": 3
-  },
-  {
-   "id": "ph-1366969",
-   "title": "Murshid Browser",
-   "url": "https://www.producthunt.com/products/murshid-browser",
-   "source": "ph",
-   "cat": "tool",
-   "headline": "새 탭 단축키로 AI를 부르는 Arc 대안 오픈소스 브라우저",
-   "tag": "오픈소스",
-   "detail": {
-    "seen": {
-     "title": "Murshid 브라우저",
-     "summary": "Arc 브라우저의 대안을 내세운 오픈소스 브라우저입니다. 새 탭 단축키(맥은 ⌘T)로 WebBrain AI를 불러 쓸 수 있습니다. 개발 미리보기 단계이고 무료입니다.",
-     "body": "Arc 스타일의 스페이스, 고정 폴더, 미리보기(Peek)를 지원하고 macOS·Windows·Linux에서 같은 기능을 씁니다. AI에는 /ask(질문)와 /act(페이지 직접 조작) 모드가 있습니다. 실행 전 계획을 확인할 수 있고 정지 버튼도 있습니다."
-    },
-    "points": [],
-    "steps": [
-     "브라우저에서 Arc식 사이드바 모드를 켭니다.",
-     "도구 모음에 WebBrain을 설정합니다.",
-     "`⌘T`(윈도우·리눅스는 `Ctrl+T`)로 AI 입력창을 엽니다.",
-     "정보를 물을 때는 `/ask`, 페이지 조작을 맡길 때는 `/act`를 씁니다.",
-     "쇼핑 사이트에서 사양 조건으로 거르고 가격순으로 정렬시켜 보며 써 봅니다."
-    ],
-    "extra": "개발 미리보기 단계라 불안정할 수 있습니다. WebBrain의 Compass 서비스는 무료 사용량이 있고 유료 옵션도 있으며, 다른 AI 구독이나 로컬 모델도 연결할 수 있습니다. 결제 같은 중요한 작업은 계획 확인 옵션을 쓰는 편이 안전합니다.",
-    "figure": null,
-    "terms": [
-     {
-      "term": "오픈소스",
-      "meaning": "설계도가 공개돼 누구나 내용을 보고 고칠 수 있는 소프트웨어입니다."
-     },
-     {
-      "term": "로컬 모델",
-      "meaning": "인터넷 서비스 대신 내 컴퓨터 안에서 돌리는 AI입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-18T19:15:50Z",
-   "origin": "producthunt.com",
-   "why": "웹을 보다가 단축키로 AI에게 바로 물어볼 수 있는 브라우저예요.",
-   "pick": 3
-  },
-  {
    "id": "news-63557e0c8a",
    "title": "[12월18일] \"GTA 6도 수개월이면 만든다\"...발칵 뒤집힌 게임업계",
    "url": "https://www.aitimes.com/news/articleView.html?idxno=218592",
@@ -8314,6 +7864,268 @@
    "collected_at": "2026-12-25T15:10:07Z",
    "origin": "news.hada.io",
    "why": "AI 대리 학습이 놓치는 것이 무엇인지 교육자 시각에서 짚어 봐요.",
+   "pick": 3
+  },
+  {
+   "id": "news-f0db8a3961",
+   "title": "MS, 해커와 AI 에이전트의 실제 대화 공개...5일간 AI 비용은 30달러",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218870",
+   "source": "news",
+   "cat": "voice",
+   "headline": "MS 공개: 해커의 AI, 금융기관 25곳 공격에 30달러",
+   "tag": "보안",
+   "detail": {
+    "points": [
+     "MS가 해커들의 서버에 노출된 AI 에이전트 작업 기록과 대화 내용을 공개했어요.",
+     "AI는 가짜 데이터를 내놓거나 확인 안 한 결과를 보고하는 등 실수를 했어요.",
+     "금융기관 25곳을 5일간 공격한 AI 모델 사용 비용은 약 30달러로 추산됐어요."
+    ],
+    "steps": [
+     "회사 시스템의 접근 권한뿐 아니라 실제 행동과 데이터 사용 내역도 계속 점검하세요.",
+     "업무용 앱과 AI 에이전트가 필요 이상의 권한을 갖고 있지 않은지 확인하세요.",
+     "AI가 낸 결과는 실제로 확인한 것인지, 추정인지 되물어 검증하세요.",
+     "모든 계정과 경보를 사람만으로 감시하기는 어려우니 AI 기반 보안 도구 도입을 검토하세요."
+    ],
+    "extra": "공격 비용 30달러는 AI 모델 사용료(추론 비용)만 추산한 값입니다. 9분 만에 빼냈다는 약 1925만 건은 데이터베이스 기록 수이고, 피해자 수가 아닙니다.",
+    "figure": {
+     "type": "compare",
+     "title": "공격자와 방어자의 부담",
+     "before": "공격자: 여러 번 실패해도 한 번만 성공하면 되고 비용도 적게 듭니다.",
+     "after": "방어자: 모든 시스템, 계정, 앱, 경보를 빠짐없이 지켜야 합니다.",
+     "before_label": "공격자",
+     "after_label": "방어자"
+    },
+    "terms": [
+     {
+      "term": "AI 에이전트",
+      "meaning": "사람이 목표만 주면 스스로 일을 나눠 처리하는 AI 비서예요."
+     },
+     {
+      "term": "추론 비용",
+      "meaning": "AI가 답을 만들 때마다 내는 사용료로, 택시의 이용 요금 같은 거예요."
+     },
+     {
+      "term": "환각",
+      "meaning": "AI가 없는 내용을 그럴듯하게 지어내는 현상이에요."
+     }
+    ]
+   },
+   "collected_at": "2026-12-25T20:50:59Z",
+   "origin": "aitimes.com",
+   "why": "실제 해킹에 쓰인 AI의 시행착오와 낮은 비용을 보여 줘서 경각심을 줘요.",
+   "pick": 5
+  },
+  {
+   "id": "hn-51049377",
+   "title": "Show HN: APrompt – 500 free AI photo prompts for Gemini and ChatGPT",
+   "url": "https://aprompt.org/",
+   "source": "hn",
+   "cat": "tool",
+   "headline": "제미나이·ChatGPT용 무료 사진 프롬프트 7,800개 모음",
+   "tag": "무료",
+   "detail": {
+    "points": [
+     "APrompt는 AI 사진용 프롬프트를 무료로 모아 둔 사이트입니다.",
+     "사이트 기준 7,800개 이상이 있고 매일 새로 올라옵니다.",
+     "프롬프트를 복사해 제미나이나 ChatGPT에 붙이고 내 사진을 더하면 됩니다."
+    ],
+    "steps": [
+     "aprompt.org에 접속해 인물, 커플, 패션, 시즌 사진 등 원하는 스타일을 고릅니다.",
+     "마음에 드는 프롬프트를 복사합니다.",
+     "제미나이나 ChatGPT를 열고 내 사진을 첨부합니다.",
+     "복사한 프롬프트를 붙여넣고 옷, 장소 같은 세부 내용을 내 취향대로 고칩니다.",
+     "결과를 보고 마음에 들지 않으면 문구를 조금씩 바꿔 다시 만듭니다."
+    ],
+    "extra": "Show HN 제목에는 500개라고 되어 있지만, 사이트에는 7,800개 이상이라고 적혀 있습니다. 인도풍 사리·결혼식 같은 주제가 많습니다. 내 얼굴 사진을 올릴 때는 각 서비스의 개인정보 설정을 확인하세요.",
+    "figure": {
+     "type": "flow",
+     "title": "사용 순서",
+     "steps": [
+      "스타일 고르기",
+      "프롬프트 복사",
+      "내 사진 첨부",
+      "붙여넣고 생성"
+     ]
+    },
+    "terms": [
+     {
+      "term": "프롬프트",
+      "meaning": "AI에게 무엇을 만들지 알려 주는 주문서 같은 문장입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-25T20:50:59Z",
+   "origin": "aprompt.org",
+   "why": "복사해 붙여 넣기만 하면 되는 AI 사진 요청문 모음이라 바로 써볼 수 있어요.",
+   "pick": 5
+  },
+  {
+   "id": "hn-51050528",
+   "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+   "url": "https://news.ycombinator.com/item?id=51050528",
+   "source": "hn",
+   "cat": "voice",
+   "headline": "학습 거부해도 Claude 기록이 쓰일까? HN의 의문",
+   "tag": "개인정보",
+   "detail": {
+    "points": [
+     "한 이용자가 Anthropic 개인정보 처리방침의 '학습 제외' 문구에 빈틈이 있는지 물었습니다.",
+     "Anthropic 직원은 거부한 기록을 그런 용도로 쓰지 않는다고 답했지만, 반신반의하는 댓글이 많았습니다.",
+     "구독료가 손해를 감수한 가격인지는 근거 없이 추측일 뿐이라는 반박이 나왔습니다."
+    ],
+    "steps": [
+     "Claude 계정 설정에서 대화 내용을 모델 학습에 쓰지 않도록 거부 옵션을 확인합니다.",
+     "개인정보 처리방침에서 '학습'과 '서비스 개선·연구'가 어떻게 구분되는지 직접 읽어 봅니다.",
+     "민감한 업무 내용이나 개인정보는 설정과 관계없이 입력하지 않는 편이 안전합니다.",
+     "회사 계정이라면 팀 관리자에게 데이터 보관·이용 조건을 문의합니다."
+    ],
+    "extra": "처리방침은 안전·신뢰 시스템에 걸린 대화를 최대 2년 보관할 수 있다고 하는데, 댓글에서는 이것이 간접 활용의 통로가 될 수 있다고 지적했습니다. 직원 한 명의 답변은 회사의 공식 확약이 아닙니다.",
+    "figure": {
+     "type": "compare",
+     "title": "처리방침 문구의 두 갈래",
+     "before": "모델 학습: 설정에서 거부하면 제외된다고 명시",
+     "after": "서비스 개선·연구: 학습은 제외지만 환경 구축 등 활용 범위가 불분명",
+     "before_label": "학습",
+     "after_label": "개선·연구"
+    },
+    "terms": [
+     {
+      "term": "RL 환경",
+      "meaning": "AI가 시행착오로 배우도록 만든 연습 문제 세트로, 모의고사 문제집과 비슷합니다."
+     },
+     {
+      "term": "트레이스",
+      "meaning": "AI와 주고받은 대화·작업 기록으로, 업무 일지 같은 것입니다."
+     },
+     {
+      "term": "손해 보며 파는 상품",
+      "meaning": "고객을 끌려고 원가보다 싸게 파는 미끼 상품을 말합니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-25T20:50:59Z",
+   "score": 198,
+   "comments": 138,
+   "origin": "news.ycombinator.com",
+   "why": "AI에 넣은 내 대화가 어떻게 쓰이는지 따져 보는 토론이라 한번 볼 만해요.",
+   "pick": 4
+  },
+  {
+   "id": "hn-51050669",
+   "title": "Inference Cooperative",
+   "url": "https://docs.inference.coop/",
+   "source": "hn",
+   "cat": "tool",
+   "headline": "회원이 함께 운영하는 협동조합형 AI 채팅 서비스",
+   "tag": "협동조합",
+   "detail": {
+    "seen": {
+     "title": "추론 협동조합(Inference Cooperative) 안내 문서",
+     "summary": "회원이 함께 운영하며 더 윤리적인 AI 이용을 내세우는 협동조합의 문서 첫 화면입니다. 가입, 이용법, 모델 목록, API, 운영 규칙으로 안내합니다.",
+     "body": "회원은 소득 수준 등에 맞춘 차등 회비를 내고, 공동 운영하는 설비로 AI 채팅과 API를 씁니다. 비영리단체 Metagov의 재정 후원을 받고 Open Collective로 모금합니다. 매달 이용 한도와 추가 크레딧 팩이 있고, 데이터 처리는 게이트웨이·채팅 서버·모델 제공사별로 설명합니다."
+    },
+    "points": [],
+    "steps": [
+     "문서의 '시작하기(Getting started)' 안내에서 가입 방법과 채팅 이용법을 확인합니다.",
+     "'가격(Pricing)' 문서에서 회비, 월 이용 한도, 크레딧 팩을 살펴봅니다.",
+     "'데이터(What happens with your data)' 문서에서 내 대화가 어디에 남는지 확인합니다.",
+     "chat.inference.coop에서 채팅을, dashboard.inference.coop에서 회원 대시보드를 이용합니다."
+    ],
+    "extra": "확인한 것은 문서 첫 화면뿐입니다. 실제 회비 금액, 제공 모델, 데이터 보관 방식은 각 세부 문서에서 직접 확인하세요.",
+    "figure": null,
+    "terms": [
+     {
+      "term": "API",
+      "meaning": "프로그램이 AI를 직접 불러 쓰게 해 주는 연결 통로입니다. 식당의 주문 창구와 비슷합니다."
+     },
+     {
+      "term": "차등 회비",
+      "meaning": "형편에 따라 낼 금액을 달리 정하는 회비입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-25T20:50:59Z",
+   "score": 199,
+   "comments": 80,
+   "origin": "docs.inference.coop",
+   "why": "회비를 내고 이용하며 운영 방침도 함께 정하는 색다른 AI 서비스예요.",
+   "pick": 4
+  },
+  {
+   "id": "hn-51051442",
+   "title": "Show HN: Clothes Swap – browser-based AI clothes swapping, on-device and private",
+   "url": "https://swaptryon.com/",
+   "source": "hn",
+   "cat": "tool",
+   "headline": "사진이 서버로 안 나가는 브라우저 AI 옷 갈아입히기",
+   "tag": "브라우저",
+   "detail": {
+    "points": [
+     "무료 모드는 내 사진을 서버로 보내지 않고 브라우저 안에서 옷을 바꿔 줍니다.",
+     "가입 없이 하루 한 번, 워터마크가 붙은 720px 결과를 받을 수 있습니다.",
+     "고화질·워터마크 없는 결과는 곧 열릴 유료 클라우드 방식으로, 이때는 사진이 서버로 갑니다."
+    ],
+    "steps": [
+     "사이트에 접속해 JPG, PNG, WebP 사진(15MB 이하)을 올립니다. 정면이 잘 보이는 사진이 결과가 좋습니다.",
+     "프리셋(예: 검정 가죽 재킷), 입어볼 옷 사진, 또는 글로 쓴 옷차림 중 하나를 고릅니다.",
+     "'Swap outfit' 버튼을 누르고 기다립니다. 첫 실행은 약 16MB 모델을 내려받아 조금 더 걸립니다.",
+     "최근 기기 기준 약 30초 뒤 결과가 나오면 저장합니다. 다운로드는 로그인이 필요합니다."
+    ],
+    "extra": "무료는 기기당 하루 1회, 워터마크가 붙은 720px 결과입니다. 유료 방식은 사진이 서버로 전송되니 개인정보 처리방침을 확인하세요. 옷 영역을 찾아 덧씌우는 방식이라 복잡한 자세에서는 결과가 어색할 수 있습니다.",
+    "figure": {
+     "type": "compare",
+     "title": "무료 vs 유료 처리 방식",
+     "before": "내 기기에서 처리. 사진 전송 없음. 워터마크 720px, 하루 1회",
+     "after": "서버로 사진 전송, 더 강한 모델. 워터마크 없는 HD (출시 예정)",
+     "before_label": "무료",
+     "after_label": "유료(예정)"
+    },
+    "terms": [
+     {
+      "term": "온디바이스",
+      "meaning": "서버에 맡기지 않고 내 기기 안에서 직접 계산하는 방식입니다."
+     },
+     {
+      "term": "워터마크",
+      "meaning": "결과 이미지에 찍히는 사이트 표시로, 지폐의 비침 무늬 같은 것입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-25T20:50:59Z",
+   "origin": "swaptryon.com",
+   "why": "내 기기에서만 처리돼 사진 유출 걱정 없이 옷을 바꿔 볼 수 있어요.",
+   "pick": 4
+  },
+  {
+   "id": "hn-51053188",
+   "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+   "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
+   "source": "hn",
+   "cat": "voice",
+   "headline": "Opus 5.6의 규칙 과민 반응을 직원이 인정했다는 글",
+   "tag": "Opus 5.6",
+   "detail": {
+    "seen": {
+     "title": "Anthropic 직원, Opus 5.6이 규칙과 안전장치에 과민하다고 확인",
+     "summary": "제목에 따르면 Anthropic 직원이 Opus 5.6이 규칙과 안전장치(가드레일)에 지나치게 예민하게 반응한다는 점을 확인했다는 게시글입니다.",
+     "body": ""
+    },
+    "points": [],
+    "steps": [],
+    "extra": "",
+    "figure": null,
+    "terms": [
+     {
+      "term": "가드레일",
+      "meaning": "AI가 위험한 답을 하지 않도록 둔 안전장치예요. 도로 가장자리의 난간과 비슷합니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-25T20:50:59Z",
+   "score": 54,
+   "comments": 27,
+   "origin": "twitter.com",
+   "why": "새 모델이 왜 자꾸 거절하거나 조심스러운지 이해하는 데 도움이 돼요.",
    "pick": 3
   }
  ]
