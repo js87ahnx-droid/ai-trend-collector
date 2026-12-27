@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-27T19:07:33Z",
+ "last_run": "2026-12-27T23:14:14Z",
  "sources": {
   "gn": {
    "fetched": 20,
@@ -7,7 +7,7 @@
   },
   "hn": {
    "fetched": 28,
-   "kept": 3
+   "kept": 1
   },
   "gpters": {
    "fetched": 0,
@@ -15,7 +15,7 @@
    "kept": 0
   },
   "feeds": {
-   "fetched": 37,
+   "fetched": 36,
    "kept": 1
   },
   "websearch": {
@@ -30,12 +30,12 @@
  },
  "threads_searched_at": "2026-12-27T13:57:10Z",
  "run": {
-  "candidates": 85,
-  "ai_filtered": 16,
+  "candidates": 84,
+  "ai_filtered": 18,
   "new": 15,
-  "labeled": 6,
-  "added": 6,
+  "labeled": 4,
+  "added": 4,
   "total": 186,
-  "skip_memory": 443
+  "skip_memory": 425
  }
 }
