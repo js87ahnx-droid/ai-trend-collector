@@ -2,372 +2,6 @@
  "schema": 2,
  "items": [
   {
-   "id": "hn-50992330",
-   "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
-   "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
-   "source": "hn",
-   "cat": "shift",
-   "headline": "AI 에이전트 스킬 9천여 개에 윈도우 정보 탈취 악성코드",
-   "tag": "보안",
-   "detail": {
-    "points": [
-     "skills.sh 목록에서 가짜 스킬 약 9,100개가 설치 수를 부풀려 인기 순위 상단을 차지했습니다.",
-     "스킬을 설치하면 에이전트가 스크립트를 실행하고, 윈도우에서 비밀번호·쿠키·지갑 정보를 훔치는 악성 프로그램이 깔립니다.",
-     "skills.sh의 자체 보안 검사로는 대부분 걸러지지 않았고, 공격은 지금도 계속되고 있습니다."
-    ],
-    "steps": [
-     "인기 순위만 보고 스킬을 설치하지 말고, 만든 곳과 주소(무료 호스팅 사이트 등)를 먼저 확인합니다.",
-     "유명 프로젝트(Vercel, Supabase, FastAPI 등) 이름을 쓴 스킬은 공식 출처인지 확인합니다.",
-     "설치 전에 스킬 폴더에 `node_modules`가 들어 있거나 설치 즉시 실행하라는 지시가 있는지 살펴봅니다.",
-     "윈도우 PC라면 `%LOCALAPPDATA%`에 `dxgibudget.exe`가 있는지 확인합니다.",
-     "감염이 의심되면 PC를 네트워크에서 분리하고, 저장된 비밀번호를 바꾸고 로그인 세션을 끊습니다.",
-     "가상자산 지갑은 깨끗한 기기에서 새로 만들어 자산을 옮기고, API 토큰도 재발급합니다."
-    ],
-    "extra": "윈도우에서만 작동하고 macOS와 일반 리눅스에서는 아무 일도 하지 않는다고 합니다. 다만 같은 방식의 공격은 다른 운영체제로도 확장될 수 있어, 출처 확인 습관이 중요합니다. 연구팀은 skills.sh와 surge.sh에 이 사실을 알렸습니다.",
-    "figure": {
-     "type": "flow",
-     "title": "공격 흐름",
-     "steps": [
-      "순위 조작",
-      "유명 이름 위장",
-      "스크립트 실행",
-      "정보 탈취"
-     ]
-    },
-    "terms": [
-     {
-      "term": "스킬",
-      "meaning": "AI 코딩 에이전트에게 일하는 방법을 적어 준 설명서 묶음이에요."
-     },
-     {
-      "term": "정보 탈취 악성코드",
-      "meaning": "PC에 저장된 비밀번호와 로그인 정보를 몰래 빼 가는 프로그램이에요."
-     },
-     {
-      "term": "이더리움 스마트 컨트랙트",
-      "meaning": "블록체인에 올려둔 프로그램으로, 여기서는 공격자 서버 주소를 적어 둔 메모판처럼 쓰였어요."
-     }
-    ]
-   },
-   "collected_at": "2026-12-21T20:26:44Z",
-   "score": 196,
-   "comments": 67,
-   "origin": "research.jfrog.com",
-   "why": "AI 도구용 추가 기능을 설치할 때 출처를 꼭 확인해야 해요.",
-   "pick": 7
-  },
-  {
-   "id": "gnp-39438",
-   "title": "Meta, 사용자가 Muse와 나눈 대화를 엿본다",
-   "url": "https://news.hada.io/topic?id=39438&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-   "source": "gnp",
-   "cat": "shift",
-   "headline": "메타, 뮤즈 대화로 파악한 관심사를 광고에 활용",
-   "tag": "설정",
-   "detail": {
-    "seen": {
-     "title": "Meta, 사용자가 Muse와 나눈 대화를 엿본다",
-     "summary": "Meta가 AI 서비스 Muse와의 대화에서 파악한 관심사를 Instagram·Facebook에 공유하는 Interests 커넥터를 도입했습니다. 이를 콘텐츠·쇼핑 추천과 맞춤형 광고에 씁니다.",
-     "body": "기본 설정은 기존 사용자는 꺼짐, 신규 사용자는 켜짐입니다. Meta는 취향·취미·선호도만 담고 종교, 성적 지향 같은 민감 정보는 뺀다고 밝혔습니다. 사용자는 Muse 설정에서 관심사 요약을 보고 고치거나 지울 수 있습니다. 댓글에서는 '선택 사항'이라는 말이 현실적이지 않다는 비판이 나왔습니다."
-    },
-    "points": [],
-    "steps": [
-     "Muse 설정에서 관심사 요약이 있는지 확인합니다.",
-     "공유하고 싶지 않은 항목은 수정하거나 삭제를 요청합니다.",
-     "신규 가입자라면 관심사 공유가 기본으로 켜져 있는지 확인하고, 원치 않으면 끕니다."
-    ],
-    "extra": "설정 위치가 앞으로 찾기 어려워지거나 기본값이 바뀔 수 있다는 우려가 제기됐습니다. 가끔 설정을 다시 확인하는 편이 좋습니다.",
-    "figure": null,
-    "terms": [
-     {
-      "term": "커넥터",
-      "meaning": "서로 다른 서비스를 이어 정보를 주고받게 하는 연결 다리 같은 기능입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-21T20:26:44Z",
-   "origin": "news.hada.io",
-   "why": "신규 가입자는 기본으로 켜져 있어, 원치 않으면 직접 꺼야 해요.",
-   "pick": 7
-  },
-  {
-   "id": "hn-50990663",
-   "title": "GPT‑Ada helps physicists make progress on decades-old problems",
-   "url": "https://openai.com/index/gpt-ada-physics/",
-   "source": "hn",
-   "cat": "voice",
-   "headline": "물리학자들, GPT-Ada로 오랜 물리 난제에 진전",
-   "tag": "과학",
-   "detail": {
-    "points": [
-     "OpenAI Voyager 프로그램의 첫 모델 GPT-Ada를 쓴 물리학 논문 두 편이 공개됐습니다.",
-     "우주 가속 팽창을 설명하는 M-이론 모델 중 지금까지 가장 단순한 모델을 만들었습니다.",
-     "표준모형 입자를 실시간으로 시뮬레이션하는 데 한 걸음 더 다가갔습니다."
-    ],
-    "steps": [
-     "연구나 업무에서 수식 검증·수치 계산처럼 오래 걸리는 단계를 먼저 골라 보세요.",
-     "AI에게 증명이나 계산을 맡기되, 결과를 사람이 따로 검산하는 절차를 둡니다.",
-     "AI가 낸 결과가 안정적인지 확인하는 점검 항목을 사람이 먼저 설계합니다.",
-     "AI 성과 발표는 논문 심사를 거쳤는지부터 확인하고 받아들입니다."
-    ],
-    "extra": "두 논문은 아직 심사를 거치지 않은 프리프린트입니다. 연구의 방향은 연구자들이 잡았고, GPT-Ada는 증명, 수치 계산, 안정성 점검을 도왔다고 설명합니다.",
-    "figure": {
-     "type": "flow",
-     "title": "두 연구의 성과",
-     "steps": [
-      "GPT-Ada 활용",
-      "증명·계산 보조",
-      "단순한 우주 모델",
-      "입자 시뮬레이션"
-     ]
-    },
-    "terms": [
-     {
-      "term": "M-이론",
-      "meaning": "중력과 양자역학을 하나로 묶으려는 이론으로, 보이지 않는 여분의 차원을 가정합니다."
-     },
-     {
-      "term": "프리프린트",
-      "meaning": "학술지 심사를 받기 전에 먼저 공개하는 논문 원고입니다."
-     },
-     {
-      "term": "표준모형",
-      "meaning": "물질을 이루는 기본 입자와 힘을 설명하는 현대 물리학의 기본 틀입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-21T20:26:44Z",
-   "score": 274,
-   "comments": 110,
-   "origin": "openai.com",
-   "why": "AI가 실제 연구 난제를 푸는 데 쓰인 사례라 화제가 되고 있어요.",
-   "pick": 6,
-   "buzz": true
-  },
-  {
-   "id": "pod-f9aae712d0",
-   "title": "How Y Combinator Reinvented Itself for AI | Jared Friedman, Y Combinator",
-   "url": "https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator/",
-   "source": "pod",
-   "cat": "voice",
-   "headline": "와이콤비네이터, AI 코딩으로 코드 4배·창업 속도 바꿨다",
-   "tag": "팟캐스트",
-   "detail": {
-    "points": [
-     "YC는 2007~2025년에 쓴 코드의 4배를 AI 코딩 도구로 9개월 만에 썼습니다.",
-     "배치 3개월 안에 연매출 200만 달러를 내는 스타트업이 흔해졌고, 4명이 1,000만 달러를 내기도 합니다.",
-     "AI 소프트웨어는 사용자당 비용이 들어, 다음 큰 시장으로 에이전트용 서비스가 꼽힙니다."
-    ],
-    "steps": [
-     "작은 팀일수록 코딩 에이전트(Claude Code 등)로 만들 수 있는 범위를 다시 점검해 보세요.",
-     "직접 쓰는 업무 도구 중 반복 작업(영업 관리, 서류 처리)을 AI로 자동화할 수 있는지 찾아보세요.",
-     "새 서비스를 낼 때는 사용자 한 명당 AI 이용 비용을 먼저 계산해 보세요.",
-     "AI 에이전트가 쓸 이메일·전화번호·데이터베이스처럼 '에이전트용' 수요가 있는지 살펴보세요.",
-     "경쟁자 방어(해자)에 너무 매달리기보다 먼저 고객이 쓰는 제품을 만드세요."
-    ],
-    "extra": "팟캐스트 대담을 정리한 글이라 수치는 YC 파트너 제러드 프리드먼의 발언입니다. 일부 사례는 YC 투자 기업 중심이라 일반 스타트업에 그대로 적용되진 않을 수 있습니다.",
-    "figure": {
-     "type": "compare",
-     "title": "YC 코드량 변화",
-     "before": "2007~2025년 말까지 전체 코드 100만 줄 미만, 소프트웨어 팀 약 12명",
-     "after": "Claude Code 이후 9개월 만에 400만 줄 돌파, 같은 팀 규모",
-     "before_label": "2025년 말까지",
-     "after_label": "이후 9개월"
-    },
-    "terms": [
-     {
-      "term": "ARR",
-      "meaning": "연간 반복 매출. 구독료로 1년간 꾸준히 들어올 매출을 환산한 값입니다."
-     },
-     {
-      "term": "후속 학습(post-training)",
-      "meaning": "이미 만들어진 AI 모델을 특정 업무에 맞게 추가로 가르치는 일입니다."
-     },
-     {
-      "term": "해자(moat)",
-      "meaning": "경쟁사가 쉽게 따라오지 못하게 막는 성벽 같은 강점입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-21T20:26:44Z",
-   "origin": "latent.space",
-   "why": "창업 흐름과 다음 큰 시장이 어디인지 파트너가 직접 설명해요.",
-   "pick": 5
-  },
-  {
-   "id": "news-8cc8619b7c",
-   "title": "AI 시대 국내 일자리 명암...수혜 직종도 20대 후반 고용 10% 감소",
-   "url": "https://www.aitimes.com/news/articleView.html?idxno=218725",
-   "source": "news",
-   "cat": "voice",
-   "headline": "AI 수혜 직종도 20대 후반 고용 10.2% 감소",
-   "tag": "일자리",
-   "detail": {
-    "points": [
-     "AI와 함께 성장할 직업군에서도 25~29세 고용은 10.2% 줄었습니다.",
-     "같은 직업군의 30~34세 고용은 28.4% 늘어 연령대별 격차가 컸습니다.",
-     "보고서는 감소 원인이 AI 때문인지 단정할 수 없다고 밝혔습니다."
-    ],
-    "steps": [
-     "내 직무가 AI와 함께 성장, 자동화 위험, 업무 방식 재편 중 어디에 가까운지 점검합니다.",
-     "초기 경력자라면 AI 도구를 업무에 쓴 경험과 결과물을 눈에 보이게 쌓습니다.",
-     "반복 업무는 AI에 맡기고, 판단·기획·협업처럼 사람이 강한 일의 비중을 늘립니다.",
-     "채용 시장 변화는 AI 외에 인구와 경기 영향도 있으니 한 가지 원인으로만 판단하지 않습니다."
-    ],
-    "extra": "한국지능정보사회진흥원(NIA)이 2022년 1월~2026년 6월 국내 139개 직업을 분석한 결과입니다. 청년 인구 감소와 경기 변동의 영향은 구분하지 못했다고 보고서가 한계로 밝혔습니다.",
-    "figure": null,
-    "terms": [
-     {
-      "term": "고용보험 가입자",
-      "meaning": "회사에 고용되어 보험에 든 근로자로, 일자리 수를 가늠하는 지표예요."
-     }
-    ]
-   },
-   "collected_at": "2026-12-21T20:26:44Z",
-   "origin": "aitimes.com",
-   "why": "국내 139개 직업을 분석한 결과라 내 진로와 직결돼 볼 만합니다.",
-   "pick": 5
-  },
-  {
-   "id": "threads-DhN6XLuAf1C",
-   "title": "보리스 체르니(Boris Cherny)는 AI로 누구나 소프트웨어를 만들 수 있게 된 현재를 15세기 구텐베",
-   "url": "https://www.threads.com/@choi.openai/post/DhN6XLuAf1C",
-   "source": "threads",
-   "cat": "voice",
-   "headline": "클로드 코드 개발자 \"AI는 소프트웨어의 인쇄술\"",
-   "tag": "인터뷰",
-   "detail": {
-    "points": [
-     "보리스 체르니는 AI 시대를 15세기 구텐베르크 인쇄술의 등장에 비유했습니다.",
-     "인쇄술로 책값이 100분의 1로 줄고 출판량이 100배 늘며 문해력이 퍼졌다고 합니다.",
-     "지금은 소수만 코드를 짜던 시대가 저물고, 누구나 소프트웨어를 만드는 시대가 열린다는 전망입니다."
-    ],
-    "steps": [
-     "내 업무에서 반복되는 불편을 하나 골라 적어 보세요. 대기업이 만들어 주지 않을 작은 일이 좋습니다.",
-     "그 불편을 해결할 작은 도구를 AI에게 말로 설명하고 만들어 달라고 해 보세요.",
-     "처음부터 완벽을 노리지 말고, 작게 만들어 직접 써 보며 고치세요.",
-     "잘 쓰는 도구는 동료와 나눠 보세요. 개인 맞춤형 소프트웨어가 쏟아질 거라는 전망과 맞닿아 있습니다."
-    ],
-    "extra": "이 내용은 체르니의 전망이며, 50~100년 뒤의 변화는 아직 검증된 사실이 아닙니다. 출처는 렉스 프리드먼 팟캐스트 #507 대담을 소개한 글입니다.",
-    "figure": {
-     "type": "compare",
-     "title": "인쇄술 비유로 본 변화",
-     "before": "소수의 필사가가 부유층을 위해 책을 손으로 베껴 씀",
-     "after": "책값 약 100분의 1, 출판량 약 100배로 문해력 확산",
-     "before_label": "인쇄술 이전",
-     "after_label": "인쇄술 이후"
-    },
-    "terms": [
-     {
-      "term": "필사가",
-      "meaning": "인쇄술 이전에 책을 손으로 한 글자씩 베껴 쓰던 사람입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-21T20:26:44Z",
-   "origin": "threads.com",
-   "why": "누구나 앱을 만드는 시대가 어떤 변화를 부를지 쉽게 설명해요.",
-   "pick": 5
-  },
-  {
-   "id": "gn-39429",
-   "title": "Show GN: Local Eml - 초성 검색되는 로컬 메일 아카이브 뷰어",
-   "url": "https://news.hada.io/topic?id=39429&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-   "source": "gn",
-   "cat": "tool",
-   "headline": "오래된 메일 백업을 내 PC에서 초성으로 검색",
-   "tag": "오픈소스",
-   "detail": {
-    "points": [
-     "Local Eml은 여러 메일 백업을 한곳에 모아 내 PC에서 읽고 검색하는 도구입니다.",
-     "'ㅎㄱ'으로 '한국'을 찾는 초성 검색과 hwp 등 첨부파일 미리보기를 지원합니다.",
-     "GPL-3.0 오픈소스이며 브라우저 데모로 설치 없이 써볼 수 있습니다."
-    ],
-    "steps": [
-     "먼저 브라우저 데모로 어떤 화면인지 설치 없이 확인해 봅니다.",
-     "회사 메일에서 내보낸 .eml, .pst, .mbox 파일이나 Gmail Takeout 파일을 준비합니다.",
-     "단일 실행 파일을 내려받아 실행하고, 준비한 백업을 라이브러리로 가져옵니다.",
-     "검색창에 초성(예: `ㅎㄱ`)을 입력해 옛 메일을 찾고 첨부파일을 미리 봅니다."
-    ],
-    "extra": "아직 0.x 버전이라 macOS 테스트가 끝나지 않았고, 코드 서명이 없어 실행 시 경고가 뜰 수 있습니다. AI 연동(MCP) 기능을 켜면 메일 내용이 AI 서비스로 전송되니, 민감한 메일이 있다면 주의하세요. 브라우저 데모는 기능이 제한됩니다.",
-    "figure": {
-     "type": "flow",
-     "title": "사용 흐름",
-     "steps": [
-      "백업 준비",
-      "가져오기",
-      "초성 검색",
-      "메일 열람"
-     ]
-    },
-    "terms": [
-     {
-      "term": "MCP 서버",
-      "meaning": "AI 프로그램이 내 자료를 읽도록 연결해 주는 창구입니다."
-     },
-     {
-      "term": "Takeout",
-      "meaning": "구글이 내 데이터를 통째로 내려받게 해 주는 서비스입니다."
-     },
-     {
-      "term": "IMAP",
-      "meaning": "메일 서버의 메일을 다른 프로그램에서 읽게 해 주는 방식입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-21T20:26:44Z",
-   "origin": "news.hada.io",
-   "why": "회사 메일을 파일로 빼 둔 분께 유용하고, 브라우저에서 바로 체험돼요.",
-   "pick": 4
-  },
-  {
-   "id": "hn-50993690",
-   "title": "Ask HN: So, where is all the improvement?",
-   "url": "https://news.ycombinator.com/item?id=50993690",
-   "source": "hn",
-   "cat": "voice",
-   "headline": "AI 코딩 1년, 왜 우리가 쓰는 앱은 그대로일까",
-   "tag": "토론",
-   "detail": {
-    "points": [
-     "글쓴이는 AI 코딩이 1년 넘었는데 널리 쓰는 제품은 거의 달라지지 않았다고 짚습니다.",
-     "병목은 코딩이 아니라 변화를 꺼리는 조직과 좋은 아이디어 부족이라는 주장입니다.",
-     "댓글에서는 개선이 시간 절감 같은 눈에 안 띄는 형태로 나타난다는 반론이 나옵니다."
-    ],
-    "steps": [
-     "AI 도입 효과를 '작업 시간이 얼마나 줄었나'와 '사용자가 체감하는 변화'로 나눠 따로 점검해 보세요.",
-     "줄어든 시간을 어디에 썼는지 팀에서 확인하세요. 사용자에게 보이는 개선으로 이어지지 않으면 효과가 묻힙니다.",
-     "병목이 코딩인지, 의사결정과 팀 간 조율인지 먼저 따져 보세요.",
-     "옛 시스템 이전처럼 미뤄 둔 일이 있다면 AI로 부담이 줄었는지 살펴보세요."
-    ],
-    "extra": "Hacker News의 질문 글과 댓글을 정리한 것입니다. 댓글은 한 해로는 짧다는 의견, 사내 자동화와 개인 도구 같은 눈에 안 띄는 개선이 크다는 의견 등으로 나뉩니다. 일부 댓글은 읽지 못했습니다.",
-    "figure": {
-     "type": "compare",
-     "title": "AI 코딩 효과가 보이는 곳",
-     "before": "회사 안: 버그 수정, 도구 개선, 작업 시간 단축이 뚜렷함",
-     "after": "회사 밖: 널리 쓰는 앱은 거의 그대로이고 'AI에게 묻기' 버튼 정도만 추가됨",
-     "before_label": "내부 체감",
-     "after_label": "사용자 체감"
-    },
-    "terms": [
-     {
-      "term": "병목",
-      "meaning": "병의 좁은 목처럼 전체 속도를 가로막는 가장 느린 지점입니다."
-     },
-     {
-      "term": "레거시 호환",
-      "meaning": "오래된 시스템과 맞춰야 해서 새 기능을 넣기 어려운 상황입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-21T20:26:44Z",
-   "score": 233,
-   "comments": 249,
-   "origin": "news.ycombinator.com",
-   "why": "AI를 써도 체감 성과가 적다는 현장 의견이 활발하게 오가고 있어요.",
-   "pick": 4
-  },
-  {
    "id": "hn-50995718",
    "title": "Opus 5.6 and Sonnet 5.6",
    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
@@ -8867,6 +8501,450 @@
    "why": "앤트로픽의 연구 제한에 반발해 클로드 이용을 거부하는 움직임이 세계로 퍼지고 있어요.",
    "pick": 4,
    "buzz": true
+  },
+  {
+   "id": "hn-51093851",
+   "title": "Check if Claude's trojan ran on your device",
+   "url": "https://github.com/LayoutXML/Umber-Finch-check",
+   "source": "hn",
+   "cat": "shift",
+   "headline": "Claude 데스크톱 숨은 기기 검사, 내 PC 실행 여부 확인",
+   "tag": "보안",
+   "detail": {
+    "points": [
+     "Claude 데스크톱에 'Umber Finch'라는 암호화된 모듈이 있었고, 서버가 열어 주면 PC 정보를 모을 수 있었습니다.",
+     "Anthropic 측은 계정 농장·재판매 탐지용 일부 계정 시험이며 대화는 읽지 않았고 지금은 꺼졌다고 밝혔습니다.",
+     "공개 스크립트가 내 PC의 기록과 로그를 읽어 실행 단계를 알려 줍니다."
+    ],
+    "steps": [
+     "GitHub 저장소에서 `umber_finch_check.py`를 내려받습니다.",
+     "실행 전에 파일 내용을 직접 읽어 확인합니다. 이 스크립트는 파일만 읽고 인터넷에 접속하지 않습니다.",
+     "Python 3.9 이상으로 `python3 umber_finch_check.py`를 실행합니다.",
+     "결과를 확인합니다. 흔적 없음, 시작됨, 활성화됨, 서버가 보고를 받음 중 하나로 나옵니다.",
+     "로그에 나온 영향받은 버전과 날짜도 함께 봅니다. 20.3155.2 버전에서 이 모듈이 제거됐습니다."
+    ],
+    "extra": "'흔적 없음'이 일어나지 않았다는 증거는 아닙니다. 로그는 순환되며 기록은 지워질 수 있습니다. 분석은 macOS용 20.3155.1 버전 코드 기준이고, Windows와 Linux는 검증되지 않았습니다. 어떤 정보가 모였는지는 알 수 없습니다.",
+    "figure": {
+     "type": "flow",
+     "title": "검사 결과 단계",
+     "steps": [
+      "흔적 없음",
+      "시작됨",
+      "활성화됨",
+      "서버 접수"
+     ]
+    },
+    "terms": [
+     {
+      "term": "로그",
+      "meaning": "프로그램이 한 일을 시간순으로 적어 둔 일기장 같은 기록입니다."
+     },
+     {
+      "term": "모듈",
+      "meaning": "프로그램 안에 끼워 넣은 특정 기능 묶음, 즉 부품입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-28T22:58:02Z",
+   "score": 388,
+   "comments": 126,
+   "origin": "github.com",
+   "why": "Claude 앱이 컴퓨터 정보를 모았을 수 있어 해외에서 크게 화제예요.",
+   "pick": 9,
+   "buzz": true
+  },
+  {
+   "id": "hn-51086611",
+   "title": "Anthropic is stealing researchers' work and banning their accounts?",
+   "url": "https://twitter.com/centendwiz/status/2137249654743941211",
+   "source": "hn",
+   "cat": "shift",
+   "headline": "Anthropic이 연구자 작업을 가져가고 계정을 막았다는 주장",
+   "tag": "논란",
+   "detail": {
+    "seen": {
+     "title": "Anthropic이 연구자들의 작업을 훔치고 계정을 차단한다고?",
+     "summary": "Anthropic이 연구자들의 작업물을 가져가고 계정을 차단한다는 의혹을 제기하는 X(옛 트위터) 게시글입니다. 제목은 물음표가 붙은 의문형입니다.",
+     "body": ""
+    },
+    "points": [],
+    "steps": [],
+    "extra": "제목만 확인된 상태라 주장의 근거나 구체적인 사례는 알 수 없습니다. 이런 의혹 글은 Anthropic의 공식 입장이나 이용 약관, 다른 보도와 함께 확인하는 편이 좋습니다.",
+    "figure": null,
+    "terms": []
+   },
+   "collected_at": "2026-12-28T22:58:02Z",
+   "score": 1694,
+   "comments": 508,
+   "origin": "twitter.com",
+   "why": "Opus 5.6 제한과 계정 정지 문제로 해외에서 크게 화제예요. 구독 전 확인해 볼 만합니다.",
+   "pick": 7,
+   "buzz": true
+  },
+  {
+   "id": "pod-0f6381c962",
+   "title": "🎙️ How I AI: Inside Microsoft’s bet on AI coworkers + Loom’s AI playbook",
+   "url": "https://www.lennysnewsletter.com/p/how-i-ai-inside-microsofts-bet-on",
+   "source": "pod",
+   "cat": "voice",
+   "headline": "MS의 'AI 동료' 구상과 Loom의 6주 앱 재구축",
+   "tag": "팟캐스트",
+   "detail": {
+    "points": [
+     "MS Copilot은 새 기능보다 평가와 품질 개선을 먼저 다져 제품을 끌어올렸어요.",
+     "직장용 AI는 모델의 똑똑함보다 회사 안의 맥락을 아는 것이 더 중요하다고 봅니다.",
+     "Loom은 8년 된 Mac 앱을 AI 도구로 6주 만에 새로 만들었어요."
+    ],
+    "steps": [
+     "AI 도구를 도입할 때 새 기능보다 품질 점검과 평가 기준부터 정해 보세요.",
+     "재무·영업·인사처럼 직무별로 자주 하는 업무 흐름에 맞춰 AI를 써 보세요.",
+     "기존 도구를 다 바꾸지 말고, 쓰던 문서 프로그램 안에서 AI를 쓰는 방식부터 시작하세요.",
+     "코딩이 낯선 팀원도 안전한 클라우드 환경에서 작은 앱을 직접 만들어 보게 하세요.",
+     "디자이너나 기획자가 화면에서 설정을 조정하고, 그 값을 AI 지시문으로 옮기는 방식을 시도해 보세요."
+    ],
+    "extra": "이 글은 팟캐스트 'How I AI'의 소개글입니다. 발언은 인터뷰 대상자의 주장이며, 제품 효과를 직접 검증한 내용은 아닙니다.",
+    "figure": {
+     "type": "compare",
+     "title": "직장용 AI에서 중요한 것",
+     "before": "모델 자체의 똑똑함(IQ)을 높이는 것",
+     "after": "회사 안에서 벌어지는 일을 이해하는 맥락",
+     "before_label": "기존 관점",
+     "after_label": "Jacob의 관점"
+    },
+    "terms": [
+     {
+      "term": "Work IQ",
+      "meaning": "조직도 대신 실제로 누가 무슨 일을 하는지 연결한 '업무 지도'를 만드는 MS 기능이에요."
+     },
+     {
+      "term": "evals",
+      "meaning": "AI 답변이 얼마나 좋은지 재는 시험지 같은 평가 방법이에요."
+     },
+     {
+      "term": "Copilot Code",
+      "meaning": "회사의 보안 클라우드 안에서 비개발자도 앱을 만들게 해 주는 MS 기능이에요."
+     }
+    ]
+   },
+   "collected_at": "2026-12-28T22:58:02Z",
+   "origin": "lennysnewsletter.com",
+   "why": "실제 회사들이 AI와 일하는 방식을 들을 수 있어요.",
+   "pick": 5
+  },
+  {
+   "id": "threads-Dhgg5Wgj9e4",
+   "title": "와.. 이제 아이폰으로 아이폰 앱을 개발할 수 있게 됐습니다. 오픈AI가 Codex Cloud에 iOS 앱",
+   "url": "https://www.threads.com/@choi.openai/post/Dhgg5Wgj9e4",
+   "source": "threads",
+   "cat": "tool",
+   "headline": "맥북 없이 아이폰만으로 말로 설명해 아이폰 앱 만들기",
+   "tag": "Codex",
+   "detail": {
+    "points": [
+     "오픈AI가 Codex Cloud에 iOS 앱 개발과 실시간 미리보기 기능을 추가했습니다.",
+     "Xcode 설치나 개발 환경 설정 없이, 만들 앱을 말로 설명하면 됩니다.",
+     "ChatGPT Plus·Pro·Business 사용자가 모바일과 데스크톱에서 쓸 수 있습니다."
+    ],
+    "steps": [
+     "ChatGPT Plus, Pro, Business 중 하나를 쓰고 있는지 확인합니다.",
+     "모바일 또는 데스크톱에서 Codex Cloud를 엽니다.",
+     "만들고 싶은 앱을 평소 쓰는 말로 설명합니다.",
+     "채팅 화면에 뜨는 실제 앱을 직접 눌러 보며 테스트합니다.",
+     "고치고 싶은 부분을 말로 요청해 계속 수정합니다."
+    ],
+    "extra": "아이폰과 아이패드 앱 개발을 모두 지원합니다. 위 내용은 소개 글 기준이라 세부 사용법과 제한은 공식 안내에서 확인하세요.",
+    "figure": {
+     "type": "compare",
+     "title": "앱 개발 방식의 변화",
+     "before": "Xcode 설치와 개발 환경 설정이 필요했습니다.",
+     "after": "말로 설명하면 채팅 화면에서 바로 앱을 조작하며 수정합니다.",
+     "before_label": "기존",
+     "after_label": "이번 기능"
+    },
+    "terms": [
+     {
+      "term": "Xcode",
+      "meaning": "애플이 만든 앱 제작 프로그램으로, 요리로 치면 전용 주방입니다."
+     },
+     {
+      "term": "Codex Cloud",
+      "meaning": "오픈AI가 제공하는, 인터넷에서 AI가 코드를 대신 짜 주는 서비스입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-28T22:58:02Z",
+   "origin": "threads.com",
+   "why": "ChatGPT 유료 사용자는 채팅 화면에서 앱을 만들고 바로 시험해 볼 수 있어요.",
+   "pick": 5
+  },
+  {
+   "id": "news-1b38b38e5a",
+   "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
+   "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
+   "source": "news",
+   "cat": "biz",
+   "headline": "오픈AI·앤트로픽과 맞붙는 AI 창업자 5가지 교훈",
+   "tag": "창업",
+   "detail": {
+    "points": [
+     "대형 AI 연구소와 같은 분야에서도 팀과 실행력이 좋으면 스타트업이 살아남을 수 있습니다.",
+     "경쟁 우위는 영원하지 않으니, 잠시 벌어 둔 시간 동안 다음 강점을 만들어야 합니다.",
+     "전용 데이터만 믿지 말고, 위협이 보이면 스스로 사업을 뒤엎을 준비를 해야 합니다."
+    ],
+    "steps": [
+     "내 서비스가 AI 모델이 좋아질수록 강해지는지, 아니면 기능 하나로 흡수될지 점검합니다.",
+     "대형 연구소가 놓치는 좁은 고객층을 정해 그들에게 맞춘 제품에 집중합니다.",
+     "업무 흐름 연동, 보안·규정 대응, 전환 비용 같은 임시 강점을 쌓습니다.",
+     "고객 정보가 다른 AI 학습에 쓰이지 않는다는 점을 분명히 약속합니다.",
+     "연구소의 인수·연구·투자 소식을 꾸준히 보고, 위협에 대응하는 체계를 회사에 만들어 둡니다."
+    ],
+    "extra": "2026년 10월 테크크런치 디스럽트 대담에서 나온 이야기입니다. 발언자는 래디컬 벤처스의 롭 토위스, 웹플로우의 린다 통, 에어바이트의 미셸 트리코입니다.",
+    "figure": {
+     "type": "flow",
+     "title": null,
+     "steps": [
+      "제품인지 점검",
+      "틈새 집중",
+      "임시 강점 구축",
+      "데이터·신뢰 확보",
+      "스스로 혁신"
+     ]
+    },
+    "terms": [
+     {
+      "term": "해자(moat)",
+      "meaning": "성을 둘러싼 물길처럼, 경쟁사가 쉽게 넘어오지 못하게 하는 강점입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-28T22:58:02Z",
+   "origin": "techcrunch.com",
+   "why": "큰 AI 회사와 겹치지 않는 사업 방향을 잡는 데 참고돼요.",
+   "pick": 5
+  },
+  {
+   "id": "threads-DhgJrsdAmjT",
+   "title": "제프리 힌튼(Geoffrey Hinton)은 AI를 단순한 소프트웨어가 아닌, 우리가 ‘길러내고 있는 외계",
+   "url": "https://www.threads.com/@choi.openai/post/DhgJrsdAmjT",
+   "source": "threads",
+   "cat": "voice",
+   "headline": "힌튼 \"AI는 우리가 길러내는 외계 존재와 같다\"",
+   "tag": "인터뷰",
+   "detail": {
+    "points": [
+     "힌튼은 AI를 단순한 소프트웨어가 아니라 우리가 길러내는 외계 존재에 비유했습니다.",
+     "신경망은 배우는 방법만 설계할 뿐, 무엇을 배웠는지는 만든 사람도 정확히 모릅니다.",
+     "핵심 질문은 AI를 똑똑하게 만드는 것을 넘어 친절한 존재로 키울 수 있느냐입니다."
+    ],
+    "steps": [
+     "AI를 정해진 규칙대로 움직이는 도구가 아니라, 데이터로 스스로 배운 존재로 이해해 보세요.",
+     "업무에 AI를 쓸 때 결과를 그대로 믿지 말고 사람이 확인하는 단계를 두세요.",
+     "AI 기업의 발표를 볼 때 성능뿐 아니라 안전과 가치 방향을 어떻게 다루는지도 살펴보세요."
+    ],
+    "extra": "힌튼의 발언은 영상 인터뷰를 요약한 글에서 확인한 내용입니다. 초지능이 오면 멸종하거나 공존하게 된다는 말은 그의 경고이지 확정된 예측이 아닙니다.",
+    "figure": {
+     "type": "compare",
+     "title": "기존 프로그램과 신경망",
+     "before": "작성자가 코드가 어떻게 작동하는지 파악하고 있습니다.",
+     "after": "배우는 방법만 설계하고, 무엇을 배웠는지는 정확히 모릅니다.",
+     "before_label": "기존 프로그램",
+     "after_label": "신경망 AI"
+    },
+    "terms": [
+     {
+      "term": "신경망",
+      "meaning": "사람 뇌의 연결 방식을 본뜬 AI로, 많은 예시를 보며 스스로 규칙을 익힙니다."
+     },
+     {
+      "term": "초지능",
+      "meaning": "거의 모든 면에서 사람보다 훨씬 똑똑한 AI를 뜻합니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-28T22:58:02Z",
+   "origin": "threads.com",
+   "why": "AI 대부의 시각으로 AI가 왜 예측하기 어려운지 쉽게 알 수 있어요.",
+   "pick": 5
+  },
+  {
+   "id": "pod-f124b0f015",
+   "title": "AI Media in 2026: The Rise of AI Entertainment and Interactive Worlds",
+   "url": "https://latent.space/p/ai-media-2026/",
+   "source": "pod",
+   "cat": "voice",
+   "headline": "2026년 AI 음악·숏드라마·체험형 영상 세계 총정리",
+   "tag": "팟캐스트",
+   "detail": {
+    "seen": {
+     "title": "2026년 AI 미디어: AI 엔터테인먼트와 체험형 세계의 부상",
+     "summary": "2026년에는 AI가 만든 노래가 화제가 됐고, AI 숏드라마가 시청 순위를 차지했습니다. 영상 모델은 실시간으로 돌아다닐 수 있는 세계까지 만들어 냈습니다.",
+     "body": "AI 노래 \"GG EZ\"는 K-팝 댄스 챌린지로 퍼졌고 빌보드 재팬 연말 차트 6위에 올랐습니다. 3분기 유료 숏드라마 앱 인기작 20편 중 18편이 AI 제작이었습니다. Netflix는 AI 영화 제작 스타트업을 약 5억 8,700만 달러에 인수했다고 전해집니다. Deezer·Spotify·Apple Music은 AI 음악을 걸러내거나 표시하고, Bandcamp는 금지했습니다."
+    },
+    "points": [],
+    "steps": [],
+    "extra": "Suno, Seedance, Nano Banana, Kling 같은 도구가 거론됩니다. 짧고, 연재되고, 리믹스하기 쉬운 형식이 AI 제작과 잘 맞는다는 것이 글의 시각입니다. 이 정리는 원문 전체가 아니라 일부와 요약을 바탕으로 했습니다.",
+    "figure": null,
+    "terms": [
+     {
+      "term": "숏드라마",
+      "meaning": "1~2분 안팎의 짧은 회차를 이어 보는 드라마로, 웹툰의 영상판 같은 형식입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-28T22:58:02Z",
+   "origin": "latent.space",
+   "why": "올해 AI 콘텐츠가 어디까지 왔는지 한 번에 훑어볼 수 있어요.",
+   "pick": 4
+  },
+  {
+   "id": "hn-51093131",
+   "title": "The Mind of a DeepSeek Engineer",
+   "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+   "source": "hn",
+   "cat": "voice",
+   "headline": "딥시크 엔지니어가 쓴 연말 에세이, AI 경쟁 속 고민",
+   "tag": "에세이",
+   "detail": {
+    "seen": {
+     "title": "딥시크 엔지니어의 속마음",
+     "summary": "딥시크 연구원 류성위가 연말 에세이에서 미중 AI 경쟁, 인류의 미래, 오픈소스와 폐쇄형 모델 논쟁, 자신의 자리에 대한 생각을 풀어냅니다.",
+     "body": "류성위는 커널(AI 연산 속도를 끌어올리는 핵심 코드) 개발을 맡은 연구원입니다. 앞으로 나올 AI가 지금 자기 일을 쓸모없게 만들 걸 알지만, 지금 일을 멈추면 그 AI도 나오지 않는다고 봅니다. AI 발전이 일반인의 삶을 실제로 낫게 하길 바라서 딥시크에 남았다고 합니다."
+    },
+    "points": [],
+    "steps": [],
+    "extra": "이 글은 필자 소개와 에세이 앞부분, 일부 요약만 확인해 정리했습니다. 폐쇄형 AI 기업에 대한 강한 비판은 필자 개인의 주장입니다.",
+    "figure": null,
+    "terms": [
+     {
+      "term": "커널",
+      "meaning": "AI 칩이 계산을 빠르게 하도록 짜는 핵심 코드로, 엔진 튜닝과 비슷합니다."
+     },
+     {
+      "term": "대수면 이론",
+      "meaning": "AI가 곧 더 좋아질 테니 쉬며 기다리자는 생각입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-28T22:58:02Z",
+   "score": 166,
+   "comments": 67,
+   "origin": "fredgao.com",
+   "why": "저렴한 모델로 주목받는 딥시크 내부 시각을 엿볼 수 있어요.",
+   "pick": 4
+  },
+  {
+   "id": "news-4489be778a",
+   "title": "6 ways to stick to your 2027 resolutions with Search",
+   "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+   "source": "news",
+   "cat": "tip",
+   "headline": "구글 검색 AI로 2027 새해 목표 이루는 6가지 방법",
+   "tag": "새해",
+   "detail": {
+    "points": [
+     "구글은 AI 모드 등으로 돈 관리·운동·언어·여행·식단 목표를 돕는 방법 6가지를 소개합니다.",
+     "Google Wallet, Google Calendar, YouTube Music 같은 구글 서비스와 연결해 쓰는 것이 핵심입니다.",
+     "목표를 말로 구체적으로 적어 AI에 요청하면 계획표와 목록을 바로 받을 수 있습니다."
+    ],
+    "steps": [
+     "돈 관리: AI 모드의 Personal Intelligence에 Google Wallet을 연결하고 재정 목표와 줄일 지출을 물어봅니다.",
+     "운동: AI 모드의 Canvas로 `하프 마라톤 훈련 계획`을 만들고 YouTube Music 운동 플레이리스트를 붙입니다.",
+     "취미 찾기: 동네 테니스 교실이나 요리 강좌를 검색해 Google Calendar에 일정으로 추가합니다.",
+     "언어 학습: Google Translate 앱의 Practice 탭에서 내 수준에 맞는 대화로 듣기·말하기를 연습합니다.",
+     "여행: Google Flights로 저렴한 목적지를 찾고 가격 추적을 켠 뒤, Canvas로 일정을 짭니다.",
+     "식단: AI 모드에 `예산에 맞는 건강한 3일 도시락 계획과 장보기 목록`을 요청합니다."
+    ],
+    "extra": "일부 기능은 국가·언어·기기에 따라 아직 쓸 수 없을 수 있습니다. Wallet 같은 개인 정보 연결은 내용을 확인한 뒤 직접 허용하세요.",
+    "figure": {
+     "type": "flow",
+     "title": "목표별로 연결하는 구글 서비스",
+     "steps": [
+      "목표 정하기",
+      "AI 모드에 요청",
+      "계획·목록 받기",
+      "캘린더·앱 연결"
+     ]
+    },
+    "terms": [
+     {
+      "term": "AI 모드",
+      "meaning": "구글 검색 안에서 질문에 AI가 대화하듯 답해 주는 기능입니다."
+     },
+     {
+      "term": "Canvas",
+      "meaning": "계획표나 일정을 AI와 함께 작성·수정하는 작업 공간입니다."
+     },
+     {
+      "term": "Personal Intelligenc",
+      "meaning": "내 구글 서비스 정보를 바탕으로 맞춤 답을 주는 기능입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-28T22:58:02Z",
+   "origin": "blog.google",
+   "why": "AI 모드와 구글 항공편으로 새해 계획을 챙기는 법이에요.",
+   "pick": 4
+  },
+  {
+   "id": "gn-39883",
+   "title": "Show GN: AI에 붙여 쓰는 한국 데이터 API 3개 (키워드 트렌드, 화장품 랭킹, 쇼핑 순위)",
+   "url": "https://news.hada.io/topic?id=39883&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "gn",
+   "cat": "tool",
+   "headline": "클로드에 붙여 쓰는 한국 데이터 API 3종",
+   "tag": "유료 도구",
+   "detail": {
+    "points": [
+     "네이버 검색어 추이와 자동완성어를 AI나 자동화 코드로 바로 불러올 수 있습니다.",
+     "화해 화장품 랭킹과 네이버 쇼핑 베스트도 같은 방식으로 제공됩니다.",
+     "쓴 만큼만 내는 방식이고, 무료 계정에 매달 5달러가 주어집니다."
+    ],
+    "steps": [
+     "Apify에 무료 계정을 만듭니다. 매달 5달러 한도 안에서는 무료로 쓸 수 있습니다.",
+     "네이버 키워드 트렌드 도구를 열어 보고 싶은 검색어를 넣습니다.",
+     "결과로 나온 검색 추이와 자동완성어를 확인합니다.",
+     "클로드 같은 AI에는 JSON이나 MCP 방식으로 연결해 질문하며 씁니다.",
+     "화해 랭킹이나 쇼핑 베스트도 같은 방식으로 불러와 비교합니다."
+    ],
+    "extra": "비공식 도구라 각 사이트의 약관을 지켜서 써야 합니다. 쇼핑 베스트는 상품 검색이나 최저가 비교는 지원하지 않습니다.",
+    "figure": {
+     "type": "bars",
+     "title": "검색어별 작년 같은 때 대비 배수(9~11월)",
+     "unit": "배",
+     "bars": [
+      {
+       "label": "클로드",
+       "value": 14
+      },
+      {
+       "label": "챗지피티",
+       "value": 2.4
+      },
+      {
+       "label": "챗GPT",
+       "value": 0.5
+      }
+     ]
+    },
+    "terms": [
+     {
+      "term": "MCP",
+      "meaning": "AI가 외부 도구나 데이터를 꺼내 쓰게 해 주는 연결 규격입니다. 콘센트 같은 표준입니다."
+     },
+     {
+      "term": "API",
+      "meaning": "프로그램끼리 데이터를 주고받는 창구입니다. 식당 주문 창구와 비슷합니다."
+     },
+     {
+      "term": "JSON",
+      "meaning": "데이터를 정리해 담는 글자 형식입니다. 표를 글로 적은 것과 같습니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-28T22:58:02Z",
+   "origin": "news.hada.io",
+   "why": "한국 검색 추이를 AI가 바로 불러와 분석해요. 1,000건에 2달러입니다.",
+   "pick": 3
   }
  ]
 }
