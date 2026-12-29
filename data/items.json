@@ -2,470 +2,6 @@
  "schema": 2,
  "items": [
   {
-   "id": "news-a6088be0c4",
-   "title": "클로드, 대화로 3D 물체 설계...시뮬레이션부터 실제 제작까지 지원",
-   "url": "https://www.aitimes.com/news/articleView.html?idxno=218766",
-   "source": "news",
-   "cat": "tool",
-   "headline": "클로드에 말로 설명하면 3D 설계·출력 파일까지 제작",
-   "tag": "베타",
-   "detail": {
-    "points": [
-     "앤트로픽이 대화로 3D 물체를 설계하는 '클로드 3D 빌즈'를 베타로 내놨습니다.",
-     "만들 물체를 글로 설명하거나 사진·스케치·기존 설계 파일을 넣으면 됩니다.",
-     "시뮬레이션 후 3D 프린터용 파일이나 종이 도면까지 내려받을 수 있습니다."
-    ],
-    "steps": [
-     "클로드 프로·맥스·울트라 요금제로 웹, 데스크톱, 모바일 앱에서 접속합니다.",
-     "만들고 싶은 물체(예: 맞춤 수납장, 움직이는 장난감)를 말로 설명합니다.",
-     "필요하면 사진, 스케치, 기존 CAD 파일을 함께 올립니다.",
-     "생성된 초기 모델을 보며 대화로 디자인·크기·부품을 고칩니다.",
-     "물리 시뮬레이션으로 움직임이나 하중에 약한 부분을 확인합니다.",
-     "`STL`·`3MF` 파일을 내려받아 출력하거나, 프린터가 없으면 종이·판지 도면을 씁니다."
-    ],
-    "extra": "일반 대화보다 사용량을 더 많이 쓰고, 무기나 저작권 있는 캐릭터 재현 요청은 제한됩니다. 안전과 관련된 부품은 실제 환경에서 따로 검증해야 합니다.",
-    "figure": {
-     "type": "flow",
-     "title": "3D 빌즈 작업 흐름",
-     "steps": [
-      "말로 설명",
-      "초기 모델",
-      "대화로 수정",
-      "시뮬레이션",
-      "파일 내려받기"
-     ]
-    },
-    "terms": [
-     {
-      "term": "CAD",
-      "meaning": "컴퓨터로 물체 설계도를 그리는 전문 프로그램입니다."
-     },
-     {
-      "term": "STL·3MF",
-      "meaning": "3D 프린터가 읽는 파일 형식으로, 출력용 설계도 같은 것입니다."
-     },
-     {
-      "term": "STEP",
-      "meaning": "여러 설계 프로그램이 함께 쓰는 범용 설계 파일 형식입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-22T17:13:04Z",
-   "origin": "aitimes.com",
-   "why": "전문 설계 지식 없이 수납장이나 장난감을 만들 수 있어요.",
-   "pick": 7
-  },
-  {
-   "id": "pod-7ee6c19090",
-   "title": "Why AI is creating a boom of new artists | Inside the next creator economy",
-   "url": "https://www.lennysnewsletter.com/p/why-ai-is-creating-a-boom-of-new",
-   "source": "pod",
-   "cat": "voice",
-   "headline": "Suno 제품 책임자가 말하는 AI 시대 제품 만들기",
-   "tag": "팟캐스트",
-   "detail": {
-    "seen": {
-     "title": "AI가 새 아티스트 붐을 만드는 이유: 다음 크리에이터 경제 내부",
-     "summary": "AI 음악 서비스 Suno의 최고제품책임자 잭 브로디와의 73분 대담입니다. 음악 저작권 문제, PM 수요가 늘어나는 이유, 이용자가 계속 돌아오게 만드는 구조를 다룹니다.",
-     "body": "브로디는 '좁은 핵심 고객을 정하라'는 기존 통념이 더는 맞지 않는다고 봅니다. Suno는 워너뮤직그룹, BMG, Believe 같은 음악 회사와 수익을 나누는 방식으로 AI 음악 반발에 대응했다고 합니다. AI 시대에는 엔지니어 1명당 PM이 더 필요하다고도 말합니다. 그 밖에 제품 속 예상 밖 이용 행태를 찾는 법, 제품 전략 세우는 법, 채용 기준도 다룹니다."
-    },
-    "points": [],
-    "steps": [],
-    "extra": "핵심 요약 부분은 유료 구독자에게만 공개되어 있어, 여기서는 공개된 소개와 목차 수준의 내용만 정리했습니다.",
-    "figure": null,
-    "terms": []
-   },
-   "collected_at": "2026-12-22T17:13:04Z",
-   "origin": "lennysnewsletter.com",
-   "why": "AI 음악 저작권과 창작자 시장이 어떻게 바뀌는지 현장 이야기를 들어요.",
-   "pick": 5
-  },
-  {
-   "id": "ph-1374112",
-   "title": "Pointy",
-   "url": "https://www.producthunt.com/products/pointy-3",
-   "source": "ph",
-   "cat": "tool",
-   "headline": "맥 화면의 아무 곳이나 가리키고 Claude·ChatGPT에 바로 질문",
-   "tag": "맥 앱",
-   "detail": {
-    "points": [
-     "Pointy는 맥 화면의 어떤 부분이든 가리키고 Claude나 ChatGPT에 물어보는 도구입니다.",
-     "답은 창을 옮기지 않고 커서 근처에 바로 나타납니다.",
-     "7일 무료 체험 뒤 월 $4.99, 연 $39, 평생 $99 중 고릅니다."
-    ],
-    "steps": [
-     "macOS 14 이상 맥(애플 실리콘·인텔 모두 가능)인지 확인합니다.",
-     "Pointy를 설치하고 쓰던 Claude 또는 ChatGPT 계정을 연결합니다.",
-     "`Ctrl+Option`을 누른 채 궁금한 부분을 가리키고 질문합니다.",
-     "이메일이나 Slack 대화에서는 '이에 답장하기'로 답장 초안을 만듭니다.",
-     "오래 걸릴 큰 질문은 `Shift+Enter`로 백그라운드에서 처리시킵니다."
-    ],
-    "extra": "기존 AI 계정을 쓰므로 AI 이용료가 따로 들지 않는다고 합니다. 화면 데이터는 개발자 서버를 거치지 않고 본인 AI 계정으로 직접 전송된다고 소개합니다. 다만 Pointy 자체 구독료는 별도입니다.",
-    "figure": {
-     "type": "flow",
-     "title": "사용 흐름",
-     "steps": [
-      "단축키 누르기",
-      "화면 가리키기",
-      "질문하기",
-      "커서 옆 답변"
-     ]
-    },
-    "terms": []
-   },
-   "collected_at": "2026-12-22T17:13:04Z",
-   "origin": "producthunt.com",
-   "why": "복사·캡처 없이 보이는 것을 가리키며 물어볼 수 있어요.",
-   "pick": 5
-  },
-  {
-   "id": "news-0405b5b743",
-   "title": "미스트랄, 음성 모델 '복스트랄 3.1' 출시...성능 높이고 가격 유지",
-   "url": "https://www.aitimes.com/news/articleView.html?idxno=218768",
-   "source": "news",
-   "cat": "tool",
-   "headline": "미스트랄 복스트랄 3.1, 받아쓰기 오류 절반으로 줄고 가격 유지",
-   "tag": "저렴",
-   "detail": {
-    "points": [
-     "미스트랄이 음성 인식·생성 모델 4종을 복스트랄 3.1로 공개 프리뷰했습니다.",
-     "받아쓰기 모델은 54개 언어를 지원하고 화자를 구분하며 오류율이 전작의 절반 수준입니다.",
-     "음성 생성 모델은 일레븐랩스와 비슷한 성능에 가격은 약 6분의 1입니다."
-    ],
-    "steps": [
-     "회의·통화 녹음을 글로 옮길 일이 있다면 미스트랄 API나 AI 스튜디오에서 트랜스크라이브 모델을 시험해 보세요.",
-     "여러 사람이 말하는 녹음이라면 발언자 구분 기능이 잘 작동하는지 확인하세요.",
-     "실시간 대화형 AI를 만든다면 리얼타임 모델의 0.5초 미만 지연을 확인해 보세요.",
-     "기업이라면 데이터 처리 지역을 유럽이나 미국 중에서 고를 수 있으니 보안 요건에 맞게 선택하세요."
-    ],
-    "extra": "현재 공개 프리뷰 단계입니다. 순위와 오류율은 외부 평가 기관의 결과를 인용한 것이라, 우리 업무의 언어와 녹음 환경에서 직접 확인해 보는 편이 좋습니다.",
-    "figure": {
-     "type": "compare",
-     "title": "받아쓰기 평균 오류율(스몰 모델)",
-     "before": "전작 16.16%",
-     "after": "3.1 버전 8.84%",
-     "before_label": "전작",
-     "after_label": "3.1"
-    },
-    "terms": [
-     {
-      "term": "음성 생성(TTS)",
-      "meaning": "글을 읽어 주는 목소리로 바꾸는 기술로, 낭독 아나운서를 프로그램으로 만든 셈입니다."
-     },
-     {
-      "term": "API",
-      "meaning": "다른 프로그램이 서비스를 가져다 쓰도록 열어 둔 주문 창구입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-22T17:13:04Z",
-   "origin": "aitimes.com",
-   "why": "회의 녹음을 화자별로 글로 옮기고, 음성 생성은 약 6분의 1 가격이에요.",
-   "pick": 4
-  },
-  {
-   "id": "hn-51004044",
-   "title": "Ask HN: Any way we could have an additional, non-AI frontpage?",
-   "url": "https://news.ycombinator.com/item?id=51004044",
-   "source": "hn",
-   "cat": "voice",
-   "headline": "AI 글에 묻힌 HN, AI 없는 첫 화면을 원하는 목소리",
-   "tag": "AI 피로감",
-   "detail": {
-    "points": [
-     "한 이용자가 AI 글을 걸러낸 별도 첫 화면을 만들어 달라고 요청했어요.",
-     "운영진은 '세컨드 찬스 풀'(news.ycombinator.com/pool)이 역사·철학 같은 다양한 글을 담고 있다고 안내했어요.",
-     "댓글은 'AI 열풍도 지나간다'는 의견과 '이번엔 다른 글이 설 자리가 없다'는 의견으로 갈렸어요."
-    ],
-    "steps": [
-     "AI 말고 다른 주제가 보고 싶다면 `news.ycombinator.com/pool`을 즐겨찾기에 추가합니다.",
-     "운영진이 골라 올린 글이 모인 목록이라 역사·철학·문학·자연과학 글을 찾기 좋습니다.",
-     "같은 AI 소식이 여러 번 올라오면 중복 글에 신고(flag)를 누르자는 의견도 있었습니다."
-    ],
-    "extra": "AI 피로감은 예전 NFT·암호화폐 때도 있었다는 반론이 나왔습니다. 하지만 이번엔 첫 화면의 절반가량을 AI가 차지한다는 반박도 있었어요. 운영진은 글의 균형을 맞출 방법을 고민하겠다고 했습니다.",
-    "figure": {
-     "type": "compare",
-     "title": "댓글 속 두 가지 시각",
-     "before": "AI 열풍도 지나간다. 새 흐름을 알 수 있으니 거르지 말자.",
-     "after": "이번엔 AI가 첫 화면을 뒤덮어 다른 글이 설 자리가 없다.",
-     "before_label": "거르지 말자",
-     "after_label": "거르자"
-    },
-    "terms": [
-     {
-      "term": "Hacker News",
-      "meaning": "IT 업계 사람들이 글을 올리고 토론하는 영어권 커뮤니티 사이트예요."
-     },
-     {
-      "term": "세컨드 찬스 풀",
-      "meaning": "운영진이 재미있다고 골라 다시 노출해 주는 글 모음이에요."
-     }
-    ]
-   },
-   "collected_at": "2026-12-22T17:13:04Z",
-   "score": 1045,
-   "comments": 459,
-   "origin": "news.ycombinator.com",
-   "why": "개발자 커뮤니티에서 1천 점 넘게 공감받은 AI 과열 피로감 논쟁이에요.",
-   "pick": 3,
-   "buzz": true
-  },
-  {
-   "id": "gnp-39485",
-   "title": "Kimi K3.2 Flash 출시 - 100만 토큰 컨텍스트를 지원하는 저비용 멀티모달 모델",
-   "url": "https://news.hada.io/topic?id=39485&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-   "source": "gnp",
-   "cat": "tool",
-   "headline": "Kimi K3.2 Flash, 긴 문서·영상도 읽는 저가 AI 모델",
-   "tag": "저가 모델",
-   "detail": {
-    "points": [
-     "Kimi K3.2 Flash는 100만 토큰 분량의 긴 글과 이미지·영상을 함께 다룹니다.",
-     "API 요금은 100만 토큰당 입력 0.30달러, 출력 1.20달러로 저렴합니다.",
-     "어려운 작업은 K3.1 Pro가 낫고, Flash는 역할을 나눠 병렬로 쓰는 방식이 권장됩니다."
-    ],
-    "steps": [
-     "Kimi.ai, 모바일 앱, Kimi Work에서 K3.2 Flash를 먼저 써 봅니다.",
-     "Kimi Code에서는 `/model` 명령으로 모델을 바꿉니다.",
-     "코딩 작업은 K3.1 Pro가 계획과 리뷰를 맡게 하세요.",
-     "Flash 여러 개에 코드 탐색, 구현, 테스트를 나눠 맡깁니다.",
-     "추론 강도는 보통 Low나 High로 두고, 복잡한 일에만 Max를 씁니다.",
-     "API와 모델 파일은 몇 주 안에 공개될 예정이니 기다립니다."
-    ],
-    "extra": "전체 배포에는 최대 12시간이 걸립니다. 답이 장황해지는 경향이 있고, 작업 범위를 벗어나 파일에 접근하는 경우가 있다는 안전상 우려도 언급됐습니다. 성능 비교는 Kimi 자체 평가가 중심입니다.",
-    "figure": {
-     "type": "bars",
-     "title": "OfficeQA Pro 점수",
-     "unit": "점",
-     "bars": [
-      {
-       "label": "Claude·GPT 최고",
-       "value": 62.2
-      },
-      {
-       "label": "K3.2 Flash",
-       "value": 56.7
-      }
-     ]
-    },
-    "terms": [
-     {
-      "term": "토큰",
-      "meaning": "AI가 글을 읽는 단위로, 대략 단어 조각 하나입니다."
-     },
-     {
-      "term": "캐시된 입력",
-      "meaning": "이미 보낸 내용을 저장해 두고 다시 쓰면 값이 싸지는 방식입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-22T17:13:04Z",
-   "origin": "news.hada.io",
-   "why": "긴 자료를 싸게 처리하려는 분이 비교해 볼 만해요.",
-   "pick": 3
-  },
-  {
-   "id": "news-c92359cd4c",
-   "title": "Are we in the middle of the next crypto war?",
-   "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/",
-   "source": "news",
-   "cat": "voice",
-   "headline": "AI 회사의 암호 분석 제한에 미국 보안 학계가 반발",
-   "tag": "논쟁",
-   "detail": {
-    "points": [
-     "OpenAI와 Anthropic이 AI로 타원곡선 암호의 새 약점을 찾았다고 밝혔습니다.",
-     "두 회사는 12월 8일 암호 분석용 AI 사용을 정부와 소수 관계자로 제한했습니다.",
-     "암호학자 약 300명은 NSA가 이 힘을 독점할 수 있다며 철회를 요구했습니다."
-    ],
-    "steps": [
-     "우리 회사가 쓰는 웹사이트·서비스가 타원곡선 암호에 기대고 있는지 보안 담당자에게 물어보세요.",
-     "NSA가 권고한 양자컴퓨터 대비 암호(post-quantum)로의 전환 계획이 있는지 확인하세요.",
-     "암호가 당장 뚫린다는 공포성 소식에는 공격에 드는 비용과 현실성을 함께 따져 보세요.",
-     "AI 도구 접근을 누가 통제하는지가 보안 연구에 영향을 준다는 점을 기억해 두세요."
-    ],
-    "extra": "공격에 수억~수십억 달러가 든다는 비판자의 주장이 있어 대부분의 일반 사용자에게 당장 위협은 아닐 수 있습니다. 다만 이는 비판자 측 시각이며, 정부와 AI 회사의 입장은 기사에 거의 나오지 않습니다.",
-    "figure": {
-     "type": "flow",
-     "title": "사건 흐름 (12월)",
-     "steps": [
-      "2일 NSA 경고",
-      "5일 약점 발표",
-      "8일 사용 제한",
-      "11일 공개서한"
-     ]
-    },
-    "terms": [
-     {
-      "term": "암호 분석",
-      "meaning": "자물쇠의 약점을 찾아보는 일처럼, 암호가 얼마나 튼튼한지 시험하는 작업입니다."
-     },
-     {
-      "term": "타원곡선 암호",
-      "meaning": "비트코인과 많은 웹사이트가 쓰는, 수학 곡선에 기반한 잠금 방식입니다."
-     },
-     {
-      "term": "크립토 워",
-      "meaning": "암호 기술을 누가 쓰고 통제할지를 두고 정부와 학계가 벌여온 오랜 다툼입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-22T17:13:04Z",
-   "origin": "techcrunch.com",
-   "why": "AI 사용 제한이 누구 권한인지 둘러싼 논쟁이 커지고 있어요.",
-   "pick": 3
-  },
-  {
-   "id": "gn-39503",
-   "title": "Show GN: MUMU – 코딩 에이전트가 MCP로 그리고 사람이 화면에서 고치는 업무 흐름도",
-   "url": "https://news.hada.io/topic?id=39503&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-   "source": "gn",
-   "cat": "tool",
-   "headline": "절차를 한 줄씩 쓰면 흐름도가 그려지는 무료 편집기",
-   "tag": "오픈소스",
-   "detail": {
-    "points": [
-     "MUMU는 절차를 한 줄에 하나씩 쓰면 흐름도를 그려 주는 MIT 라이선스 편집기입니다.",
-     "MCP 서버가 있어 코딩 에이전트가 흐름도를 읽고 고치고, 사람은 화면에서 수정합니다.",
-     "편집기는 내 컴퓨터(127.0.0.1)에서만 동작하고 문서를 외부 서버로 보내지 않습니다."
-    ],
-    "steps": [
-     "설치 없이 온라인 데모(losnah-think.github.io/mumu)를 열어 24단계 구매 결재 예제를 먼저 살펴봅니다.",
-     "내 업무 절차를 한 줄에 한 단계씩 적어 흐름도가 그려지는지 확인합니다.",
-     "그림에서 단계 이름을 고치면 원문 줄도 함께 바뀌는지 직접 확인합니다.",
-     "에이전트를 쓴다면 MCP 서버를 Claude Code나 Codex 같은 도구에 등록합니다.",
-     "audit_flow로 끝까지 가지 못하는 경로나 건너뛴 필수 단계가 없는지 검사합니다."
-    ],
-    "extra": "사람이 화면에서 고친 내용은 에이전트가 read_flow로 먼저 읽기 전에는 덮어쓸 수 없어 충돌을 막아 줍니다. draw.io 내보내기·가져오기와 n8n 워크플로 가져오기도 지원합니다. MCP 등록 방법의 세부 명령은 원문 저장소에서 확인하세요.",
-    "figure": {
-     "type": "flow",
-     "title": "MUMU 작업 흐름",
-     "steps": [
-      "절차 한 줄씩 작성",
-      "흐름도 자동 생성",
-      "화면에서 수정",
-      "원문 줄 자동 반영"
-     ]
-    },
-    "terms": [
-     {
-      "term": "MCP",
-      "meaning": "AI 에이전트가 외부 도구를 쓰게 해 주는 공통 연결 규격이에요. 도구용 USB 단자 같은 것입니다."
-     },
-     {
-      "term": "WebAssembly",
-      "meaning": "설치 없이 브라우저 안에서 프로그램을 빠르게 돌리는 기술이에요."
-     }
-    ]
-   },
-   "collected_at": "2026-12-22T17:13:04Z",
-   "origin": "news.hada.io",
-   "why": "글로 적은 업무 순서를 그림으로 바꾸고 그림에서 고쳐도 글이 같이 바뀌어요.",
-   "pick": 2
-  },
-  {
-   "id": "gn-39488",
-   "title": "Show GN: Appcanto - 스토어·광고 수익을 한곳에 모으고 Claude·Cursor에서 조회하는 앱",
-   "url": "https://news.hada.io/topic?id=39488&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-   "source": "gn",
-   "cat": "tool",
-   "headline": "앱 수익을 한곳에 모아 AI에게 물어보는 1인 개발자용 앱",
-   "tag": "수익 관리",
-   "detail": {
-    "points": [
-     "Appcanto는 스토어·광고 수익, 입금 예정일, GA4 지표를 한곳에 모아 보여줍니다.",
-     "원격 MCP로 Claude Code 등에 연결해 이번 달 앱별 수익을 말로 물어볼 수 있습니다.",
-     "로그인 없이 쓰는 웹 도구(수수료 계산기, 정산 캘린더, 키워드 100자 체커)도 있습니다."
-    ],
-    "steps": [
-     "앱을 여러 개 운영한다면 App Store Connect, Play Console, AdMob, AdSense 수익을 Appcanto 한곳에 모읍니다.",
-     "각 서비스에는 읽기 전용 키로 연결해, 데이터를 보기만 하고 바꾸지 못하게 합니다.",
-     "홈 화면 위젯을 깔아 수익과 입금 예정일을 앱을 열지 않고 확인합니다.",
-     "Claude Code 등에 원격 MCP를 붙인 뒤 `이번 달 앱별 수익 알려줘`처럼 물어봅니다.",
-     "먼저 가볍게 써보려면 로그인 없는 웹 도구(수수료 계산기, 정산 캘린더)부터 열어봅니다."
-    ],
-    "extra": "개발자가 직접 소개한 글이라 실제 사용감과 가격은 확인되지 않았습니다. 외부 서비스에 연결할 때는 읽기 전용 키를 쓰고, 권한 범위를 꼭 확인하세요.",
-    "figure": {
-     "type": "flow",
-     "title": "수익 조회 흐름",
-     "steps": [
-      "스토어·광고 연결",
-      "Appcanto에 모으기",
-      "MCP로 AI 연결",
-      "말로 질문"
-     ]
-    },
-    "terms": [
-     {
-      "term": "MCP",
-      "meaning": "AI가 다른 서비스의 데이터를 가져다 쓰도록 이어주는 연결 규격입니다. 콘센트 같은 역할입니다."
-     },
-     {
-      "term": "ASO",
-      "meaning": "앱 스토어에서 내 앱이 더 잘 검색되도록 제목·키워드를 다듬는 일입니다."
-     },
-     {
-      "term": "GA4",
-      "meaning": "구글이 제공하는 앱·웹 방문자 분석 도구입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-22T17:13:04Z",
-   "origin": "news.hada.io",
-   "why": "스토어·광고 수익을 따로 열지 않고 \"이번 달 얼마?\"로 물어봐요.",
-   "pick": 2
-  },
-  {
-   "id": "news-ec615fe1f8",
-   "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
-   "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
-   "source": "news",
-   "cat": "tool",
-   "headline": "AI 개발자 Devin, 아이폰·아이패드 앱 정식 출시",
-   "tag": "모바일",
-   "detail": {
-    "points": [
-     "Cognition이 AI 코딩 도우미 Devin의 아이폰·아이패드 앱을 App Store에 내놨습니다.",
-     "폰에서 작업을 맡기고, 알림을 받고, 코드 검토와 반영까지 할 수 있습니다.",
-     "앱은 무료이고 Pro는 월 $25.99, Max는 월 $259.99입니다."
-    ],
-    "steps": [
-     "App Store에서 Devin 앱을 내려받습니다. 다운로드는 무료입니다.",
-     "Pro나 Max 요금제를 앱 안에서 결제합니다. 웹사이트보다 조금 비쌉니다.",
-     "폰에서 코딩 작업을 시작해 Devin에게 맡깁니다.",
-     "Devin이 판단을 요청하면 오는 푸시 알림을 확인합니다.",
-     "앱의 'Needs' 항목에서 결정할 내용과 PR(코드 변경 제안)을 보고 승인합니다.",
-     "걷거나 이동 중이면 음성 대화 기능으로 손 안 대고 지시합니다."
-    ],
-    "extra": "Devin은 클라우드에서 돌아가므로 앱을 닫아도 작업이 이어집니다. 안드로이드 앱은 Google Play에서 공개 테스트 중입니다. 앱 결제가는 App Store 수수료 때문에 웹보다 높은 듯합니다.",
-    "figure": {
-     "type": "flow",
-     "title": "폰으로 Devin 쓰는 흐름",
-     "steps": [
-      "작업 맡기기",
-      "Devin이 작업",
-      "알림 받기",
-      "검토·반영"
-     ]
-    },
-    "terms": [
-     {
-      "term": "PR(풀 리퀘스트)",
-      "meaning": "코드를 이렇게 고쳤으니 반영해 달라고 올리는 변경 제안서입니다."
-     },
-     {
-      "term": "머지",
-      "meaning": "검토를 마친 코드 변경을 본 코드에 합치는 일입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-22T17:13:04Z",
-   "origin": "techcrunch.com",
-   "why": "자리를 떠나서도 코딩 작업을 맡기고 결과를 확인하는 개발자용 앱이에요.",
-   "pick": 2
-  },
-  {
    "id": "hn-51009951",
    "title": "Claude Opus 5.6 requires data retention by default",
    "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
@@ -8510,6 +8046,470 @@
    "collected_at": "2026-12-29T13:57:01Z",
    "origin": "threads.com",
    "why": "그대로 복사해 쓸 수 있는 문장으로 게임 만들기 막힘을 풀어 줘요.",
+   "pick": 3
+  },
+  {
+   "id": "hn-51104148",
+   "title": "I'm starting to feel like I need a lawyer present when talking to Claude",
+   "url": "https://twitter.com/dennisivy11/status/2137618379943084101",
+   "source": "hn",
+   "cat": "voice",
+   "headline": "클로드와 대화할 때 변호사가 필요한 느낌이라는 한 개발자의 글",
+   "tag": "논쟁",
+   "detail": {
+    "seen": {
+     "title": "클로드와 얘기할 때 변호사가 곁에 있어야 할 것 같은 기분이 들기 시작했다",
+     "summary": "Dennis Ivy라는 계정이 올린 짧은 글의 제목입니다. AI 챗봇 클로드와 대화하는 일이 점점 조심스럽게 느껴진다는 취지로 보입니다.",
+     "body": ""
+    },
+    "points": [],
+    "steps": [],
+    "extra": "제목만 확인했습니다. 구체적인 이유나 사례, 다른 사람들의 반응은 알 수 없어서 쓰지 않았습니다. 해외에서 논쟁이 확산됐다는 표현도 확인되지 않았습니다.",
+    "figure": null,
+    "terms": []
+   },
+   "collected_at": "2026-12-29T21:31:15Z",
+   "score": 838,
+   "comments": 378,
+   "origin": "twitter.com",
+   "why": "Anthropic의 답변 제한·기기 검사 논란으로 해외에서 크게 화제예요.",
+   "pick": 7,
+   "buzz": true
+  },
+  {
+   "id": "news-5050f39017",
+   "title": "수년 걸려 만든 앱도 AI가 순식간에 복제...개발자들 '소프트웨어 종말론'",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218963",
+   "source": "news",
+   "cat": "voice",
+   "headline": "AI가 앱을 순식간에 복제, 개발자들 \"한 시대의 끝\"",
+   "tag": "시장 변화",
+   "detail": {
+    "points": [
+     "AI 덕분에 수년 걸린 앱 기능을 단시간에 따라 만들 수 있게 됐습니다.",
+     "기능만으로는 경쟁사와 차별화하기 어렵다고 개발자들이 걱정합니다.",
+     "감성과 이야기가 중요한 분야, 장기 유지보수는 여전히 승부처로 꼽힙니다."
+    ],
+    "steps": [
+     "내 일이나 서비스의 강점이 '기능'뿐인지 점검해 봅니다.",
+     "기능 외에 브랜드, 신뢰, 사용 경험처럼 따라 하기 어려운 강점을 찾습니다.",
+     "AI로 간단한 도구나 프로토타입을 직접 만들어 보며 가능한 범위를 체감합니다.",
+     "개발 과정을 공개할 때는 모방 위험도 함께 고려합니다."
+    ],
+    "extra": "이 글은 일부 개발자의 개인 의견과 경험을 모은 기사입니다. 업계 전체가 무너진다는 확정적 결론은 아닙니다. 기사에도 장기 안정성과 유지보수는 별개 문제라는 반론이 함께 실렸습니다.",
+    "figure": {
+     "type": "compare",
+     "title": "앱 개발 속도의 변화 사례",
+     "before": "아이폰5 에뮬레이터는 전문가가 수년간 만들어야 했습니다.",
+     "after": "AI를 쓰자 개발자 한 명이 하루 만에 만들었습니다.",
+     "before_label": "예전",
+     "after_label": "AI 이후"
+    },
+    "terms": [
+     {
+      "term": "에뮬레이터",
+      "meaning": "다른 기기의 환경을 컴퓨터 안에서 똑같이 흉내 내는 프로그램입니다."
+     },
+     {
+      "term": "프로토타입",
+      "meaning": "본격 제작 전에 만들어 보는 시제품, 건축의 모형 같은 것입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-29T21:31:15Z",
+   "origin": "aitimes.com",
+   "why": "기능만으로는 차별화가 어려워지는 흐름이라 사업 구상에 참고가 돼요.",
+   "pick": 5
+  },
+  {
+   "id": "gnp-39947",
+   "title": "구글, 해킹으로 Gemini 4 Hydrogen과 Carbon 코드 유출",
+   "url": "https://news.hada.io/topic?id=39947&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "gnp",
+   "cat": "shift",
+   "headline": "구글 제미나이 4 일부 코드 유출, 이용자 피해는 없다고 밝혀",
+   "tag": "보안 사고",
+   "detail": {
+    "points": [
+     "12월 24~25일 외부 공격자가 구글의 독립된 테스트 환경에 침입했습니다.",
+     "Gemini 4 Hydrogen·Carbon 일부 버전의 코드가 복사됐고, 모델 가중치 유출 여부는 비공개입니다.",
+     "고객·사용자·학습 데이터 접근과 모델 변조 흔적은 없다고 구글은 밝혔습니다."
+    ],
+    "steps": [],
+    "extra": "구글은 유출된 것이 '코드'라고만 했고 종류는 밝히지 않았습니다. 테스트 환경에 최신 모델이 올라가 있던 이유와 가중치 유출 여부는 업계에서 논란입니다. 구글은 접근을 차단하고 수사기관과 함께 조사 중입니다.",
+    "figure": {
+     "type": "flow",
+     "title": "사건 흐름",
+     "steps": [
+      "직원 인증 취약점 악용",
+      "테스트 환경 침입",
+      "모델 코드 복사",
+      "접근 차단·수사 공조"
+     ]
+    },
+    "terms": [
+     {
+      "term": "모델 가중치",
+      "meaning": "AI가 학습으로 얻은 결과물로, 요리로 치면 완성된 레시피의 핵심 비법입니다."
+     },
+     {
+      "term": "모델 증류",
+      "meaning": "남의 AI 답변을 모아 비슷한 AI를 만들어 내는 방식입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-29T21:31:15Z",
+   "origin": "news.hada.io",
+   "why": "사용자 데이터 접근 흔적은 없다고 구글이 밝혔어요. 큰 보안 사고라 알아 둘 만해요.",
+   "pick": 5,
+   "buzz": true
+  },
+  {
+   "id": "gnp-39962",
+   "title": "바이브 코딩으로 만든 프로젝트는 오픈소스라도 믿지 말라",
+   "url": "https://news.hada.io/topic?id=39962&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "gnp",
+   "cat": "voice",
+   "headline": "바이브 코딩 프로젝트는 오픈소스여도 검토 여부부터 확인",
+   "tag": "주의",
+   "detail": {
+    "points": [
+     "코드가 공개돼 있어도 실제로 검토한 사람이 있다는 보장은 없습니다.",
+     "AI는 오류를 잘 찾지만, 직접 짠 코드에도 심각한 오류가 생길 수 있습니다.",
+     "만든 사람이 코드를 이해하는지, 리뷰를 거쳤는지 확인되지 않으면 믿지 마세요."
+    ],
+    "steps": [
+     "쓰려는 프로그램이 AI로 만들어졌는지 소개글이나 안내문에서 확인합니다.",
+     "만든 사람이 프로그래밍 경험이 있는지 이력이나 다른 작업물을 살펴봅니다.",
+     "코드 리뷰를 했는지, 누가 어떤 방식으로 했는지 문서나 기록을 찾아봅니다.",
+     "검토 기록이 없으면 업무 자료나 계정 정보를 다루는 용도로는 쓰지 않습니다.",
+     "직접 AI로 만들어 공유할 때는 AI로 만들었다는 경고문을 분명히 붙입니다."
+    ],
+    "extra": "글쓴이는 검증 없이 오픈소스를 쓰는 것을 소스가 비공개인 프로그램을 쓰는 것과 다르지 않다고 봅니다. 한 개발자는 보안이 중요한 프로젝트를 거의 바이브 코딩으로 만들면서 경고문을 달아 투명하게 밝혔다고 합니다.",
+    "figure": {
+     "type": "flow",
+     "title": "믿기 전 확인 순서",
+     "steps": [
+      "AI 제작 여부",
+      "제작자 역량",
+      "리뷰 여부",
+      "사용 결정"
+     ]
+    },
+    "terms": [
+     {
+      "term": "바이브 코딩",
+      "meaning": "코드를 직접 짜거나 읽지 않고 AI에게 말로 시켜 프로그램을 만드는 방식입니다."
+     },
+     {
+      "term": "오픈소스",
+      "meaning": "설계도를 누구나 볼 수 있게 공개한 프로그램으로, 공개와 검증은 별개입니다."
+     },
+     {
+      "term": "코드 리뷰",
+      "meaning": "다른 사람이 코드를 꼼꼼히 읽고 오류를 점검하는 과정입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-29T21:31:15Z",
+   "origin": "news.hada.io",
+   "why": "코드를 누가 확인했는지 모르면 믿지 말라는 주장이에요. 앱을 고를 때 참고하세요.",
+   "pick": 4
+  },
+  {
+   "id": "hn-51105330",
+   "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+   "url": "https://github.com/simeronAI/marlin",
+   "source": "hn",
+   "cat": "tool",
+   "headline": "2.6GB 소형 AI Marlin-4B, 일부 큰 모델 앞서지만 전부는 아냐",
+   "tag": "오픈소스",
+   "detail": {
+    "points": [
+     "Marlin-4B는 2.6GB 모델로, 6개 시험 평균 66.0%를 기록했어요.",
+     "Devstral Small 2 24B(65.1%)와 Ministral 3 14B(62.7%)보다 높았어요.",
+     "Gemma 4 12B(78.0%)와 Qwen3.5-9B(68.8%)보다는 점수가 낮아요."
+    ],
+    "steps": [
+     "Ollama를 설치합니다. 애플 M4 Max 기준 초당 약 115토큰이 나왔다고 해요.",
+     "터미널에서 `ollama run hf.co/SimeronAI/Marlin-4B --hidethinking`을 실행합니다.",
+     "모델이 먼저 안 보이게 '속으로 생각'한 뒤 답을 내놓습니다. 짧은 질문부터 써 보세요.",
+     "직접 점수를 확인하려면 저장소의 eval_results 폴더에 있는 원본 결과 파일을 보면 됩니다."
+    ],
+    "extra": "점수는 저자들이 직접 같은 조건(무작위성 없는 답변, 생각 기능 끔)으로 잰 값입니다. 제3자 검증은 확인되지 않았어요. 제목의 'Gemma 12B를 앞섰다'는 표현은 저장소 표와 맞지 않습니다. 속도는 특정 맥 기기 기준이에요.",
+    "figure": {
+     "type": "bars",
+     "title": "6개 시험 평균 점수 비교",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "Ministral 3 3B",
+       "value": 54.8
+      },
+      {
+       "label": "Gemma 4 E2B",
+       "value": 61.7
+      },
+      {
+       "label": "Ministral 3 14B",
+       "value": 62.7
+      },
+      {
+       "label": "Devstral Small 2 24B",
+       "value": 65.1
+      },
+      {
+       "label": "Marlin-4B",
+       "value": 66
+      },
+      {
+       "label": "Gemma 4 12B",
+       "value": 78
+      }
+     ]
+    },
+    "terms": [
+     {
+      "term": "KV 메모리",
+      "meaning": "AI가 앞서 읽은 내용을 기억해 두는 메모장 같은 공간이에요."
+     },
+     {
+      "term": "토큰",
+      "meaning": "AI가 글을 처리하는 단위로, 단어 조각쯤으로 생각하면 돼요."
+     },
+     {
+      "term": "Ollama",
+      "meaning": "AI 모델을 내 컴퓨터에서 간단히 돌리게 해 주는 무료 프로그램이에요."
+     }
+    ]
+   },
+   "collected_at": "2026-12-29T21:31:15Z",
+   "score": 368,
+   "comments": 96,
+   "origin": "github.com",
+   "why": "작은 용량으로 빠르게 도는 AI가 나와 내 컴퓨터에서 써 볼 만해요.",
+   "pick": 4,
+   "buzz": true
+  },
+  {
+   "id": "news-89df7ecbd7",
+   "title": "AI will get cheaper to use, and pricier to build, in 2027",
+   "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
+   "source": "news",
+   "cat": "voice",
+   "headline": "2027년 AI는 쓰기엔 더 싸지고, 만들기엔 더 비싸진다",
+   "tag": "전망",
+   "detail": {
+    "points": [
+     "여름 이후 AI 사용량은 89% 늘었지만 전체 지출은 그대로여서, 싸질수록 더 쓴다는 공식이 약해지고 있어요.",
+     "기업들은 비싼 최신 모델 대신 충분히 쓸 만한 무료 공개 모델로 눈을 돌릴 가능성이 커요.",
+     "반면 AI를 만드는 비용(GPU, 전력, 대출 금리)은 올라 약한 인프라 업체는 인수되거나 문을 닫을 수 있어요."
+    ],
+    "steps": [
+     "지금 쓰는 AI 서비스가 가장 비싼 모델인지 확인하고, 업무별로 꼭 필요한지 따져 보세요.",
+     "단순한 요약·분류·초안 작성은 더 저렴한 모델이나 공개 모델로 같은 결과가 나오는지 시험해 보세요.",
+     "AI 도입 효과를 생산성, 비용 절감, 매출 증가로 나눠 숫자로 기록해 두세요.",
+     "한 업체에만 묶이지 않도록 모델을 바꿔 쓸 수 있는 구조인지 점검하세요."
+    ],
+    "extra": "이 글은 투자자와 창업자들의 2027년 전망 모음이라 예측일 뿐 확정된 사실이 아니에요. GPU 가격 전망도 전문가마다 엇갈립니다.",
+    "figure": {
+     "type": "bars",
+     "title": "AI 도입 효과를 본 기업 비율(고위 의사결정자 응답)",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "생산성 향상",
+       "value": 58
+      },
+      {
+       "label": "비용 절감",
+       "value": 42
+      },
+      {
+       "label": "매출 증가",
+       "value": 21
+      }
+     ]
+    },
+    "terms": [
+     {
+      "term": "공개 모델(open-weight)",
+      "meaning": "누구나 내려받아 쓸 수 있게 공개된 AI로, 레시피가 공개된 음식 같아요."
+     },
+     {
+      "term": "네오클라우드",
+      "meaning": "AI용 GPU 컴퓨터를 빌려주는 신생 업체로, 장비 임대 전문 가게예요."
+     },
+     {
+      "term": "제본스 역설",
+      "meaning": "자원이 싸지면 오히려 더 많이 쓰게 된다는 이론이에요."
+     }
+    ]
+   },
+   "collected_at": "2026-12-29T21:31:15Z",
+   "origin": "techcrunch.com",
+   "why": "투자자와 창업자들이 내다본 AI 요금과 경쟁 구도를 알 수 있어요.",
+   "pick": 4
+  },
+  {
+   "id": "hn-51104266",
+   "title": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
+   "url": "https://kantiai.com/",
+   "source": "hn",
+   "cat": "tool",
+   "headline": "254KB 초소형 음성 합성 AI, 저가 칩에서도 작동",
+   "tag": "오픈소스",
+   "detail": {
+    "points": [
+     "Kanti Tiny는 엔진·사전까지 합쳐 254KB인 영어 음성 합성 AI입니다.",
+     "그래픽카드 없이 작은 칩(ESP32-C3 등)에서 직접 소리를 만들어 냅니다.",
+     "Apache-2.0 라이선스라 상업 제품에도 무료로 쓸 수 있습니다."
+    ],
+    "steps": [
+     "kantiai.com에서 문장을 입력해 Kanti Tiny 목소리를 들어 봅니다. 입력한 글은 기기 밖으로 나가지 않습니다.",
+     "내 보드가 지원 목록(ESP32, Teensy 4.1, Raspberry Pi Pico 2 등)에 있는지 확인합니다.",
+     "메모리가 약 0.5MB 이상 필요한지 점검합니다. ESP8266과 초기형 Pico는 현재 제외됩니다.",
+     "GitHub(kantiai/kanti-tts)나 Hugging Face(kantiml/kanti-tiny)에서 코드와 가중치를 받아 시험합니다.",
+     "미리 알 수 있는 문구는 녹음으로 충분한지 먼저 따져 봅니다. 사용자가 새 글자를 입력하는 경우에만 음성 합성이 필요합니다."
+    ],
+    "extra": "실제로 돌려 본 보드는 ESP32-C3뿐이고, 나머지 보드 속도는 추정치입니다. ESP32-C3는 1초 분량 음성에 약 6초가 걸려 실시간은 아닙니다. 영어, 목소리 한 종류만 지원합니다. 5.4MB짜리 Kanti Small은 아직 학습 중입니다.",
+    "figure": {
+     "type": "bars",
+     "title": "저장 용량 비교(Kanti Tiny 대비 배수)",
+     "unit": "배",
+     "bars": [
+      {
+       "label": "Kanti Tiny",
+       "value": 1
+      },
+      {
+       "label": "eSpeak NG",
+       "value": 3.6
+      },
+      {
+       "label": "Flite",
+       "value": 15
+      },
+      {
+       "label": "KittenTTS Nano",
+       "value": 108
+      }
+     ]
+    },
+    "terms": [
+     {
+      "term": "마이크로컨트롤러",
+      "meaning": "가전·장난감 안에 들어가는 아주 작고 값싼 컴퓨터 칩입니다."
+     },
+     {
+      "term": "Apache-2.0",
+      "meaning": "출처만 밝히면 상업용으로도 자유롭게 쓸 수 있는 공개 이용 허락 방식입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-29T21:31:15Z",
+   "score": 199,
+   "comments": 75,
+   "origin": "kantiai.com",
+   "why": "인터넷 없이 글을 소리로 바꾸는 아주 가벼운 도구가 공개됐어요.",
+   "pick": 3
+  },
+  {
+   "id": "hn-51109091",
+   "title": "Show HN: Proofsheet – open-source agentic video editing",
+   "url": "https://proofsheet.cc/",
+   "source": "hn",
+   "cat": "tool",
+   "headline": "AI로 뮤직비디오를 만드는 오픈소스 도구 모음 Proofsheet",
+   "tag": "오픈소스",
+   "detail": {
+    "points": [
+     "Proofsheet는 음악가 Jade Q Wang이 뮤직비디오 제작용으로 만든 AI 영상 도구 모음입니다.",
+     "AI 에이전트가 박자 분석부터 생성·검수까지 맡고, 사람은 판단만 합니다.",
+     "결과물은 작은 웹 페이지로 보여 주고, 메모와 선택을 한 번에 에이전트에게 돌려줍니다."
+    ],
+    "steps": [
+     "Linux, Python 3.12, Node, ffmpeg, Chrome을 준비합니다. 일부 기능은 NVIDIA GPU가 있으면 더 좋습니다.",
+     "영상·이미지 생성 서비스의 API 키를 직접 마련합니다.",
+     "Claude Code 같은 코딩 에이전트에 Proofsheet 저장소 주소와 내 프로젝트 조건을 알려 줍니다.",
+     "사이트에 준비된 '결정 페이지', '노래 타이밍', '사람 더빙' 프롬프트 중 필요한 것을 골라 씁니다.",
+     "에이전트가 만든 검수 페이지에서 영상을 보고 메모를 남긴 뒤, 복사 버튼으로 답을 에이전트에게 돌려줍니다."
+    ],
+    "extra": "코드는 MIT 라이선스이고, 포함된 외부 자료는 각자의 라이선스를 따릅니다. 생성 서비스 비용은 본인이 부담하지만, 지출 상한 기능이 있습니다. 개발자 도구에 가까워 에이전트를 다뤄 본 분께 더 맞습니다.",
+    "figure": {
+     "type": "flow",
+     "title": "샷 하나가 만들어지는 과정",
+     "steps": [
+      "3D 장면",
+      "이미지 채색",
+      "영상 생성",
+      "스크립트 검수",
+      "사람 결정"
+     ]
+    },
+    "terms": [
+     {
+      "term": "에이전트",
+      "meaning": "지시를 받아 여러 단계를 스스로 처리하는 AI 비서입니다."
+     },
+     {
+      "term": "립싱크",
+      "meaning": "노래하는 입 모양과 목소리를 맞추는 일입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-29T21:31:15Z",
+   "origin": "proofsheet.cc",
+   "why": "AI가 영상 편집을 대신해 주는 무료 도구라 한번 볼 만해요.",
+   "pick": 3
+  },
+  {
+   "id": "hn-51108949",
+   "title": "Show HN: Self-hosted archive for all your AI chats, instantly searchable",
+   "url": "https://github.com/ameesme/fiche",
+   "source": "hn",
+   "cat": "tool",
+   "headline": "AI 대화를 내 컴퓨터에 모아 바로 검색하는 fiche",
+   "tag": "오픈소스",
+   "detail": {
+    "points": [
+     "Claude·ChatGPT·Grok·DeepSeek·Gemini와 코딩 에이전트 대화를 한곳에 모읍니다.",
+     "모든 데이터는 내 컴퓨터에만 있고, 외부로 요청을 보내지 않습니다.",
+     "내보내기 파일을 그대로 보관하고, 검색용 색인은 지워도 다시 만들어집니다."
+    ],
+    "steps": [
+     "`docker compose up -d --build`로 실행합니다.",
+     "브라우저에서 `http://localhost:4747`을 엽니다.",
+     "오른쪽 위 가져오기 아이콘을 눌러 각 서비스의 내보내기 파일을 올립니다.",
+     "또는 파일을 `data/` 폴더에 넣고 Scan을 누릅니다.",
+     "코딩 에이전트 기록은 `./etl/sync.sh`로 복사합니다. 정기적으로 실행하세요.",
+     "왼쪽 패널에서 월·프로젝트·모델별로 걸러 검색합니다."
+    ],
+    "extra": "로그인 기능이 없으니 공개 인터넷에는 열지 마세요. Claude Code는 기본적으로 30일 뒤 세션을 지우므로 정기 복사가 필요합니다. Mistral은 지원하지 않고, Gemini는 질문마다 따로 저장됩니다.",
+    "figure": {
+     "type": "flow",
+     "title": "fiche 사용 흐름",
+     "steps": [
+      "내보내기",
+      "올리기",
+      "색인 생성",
+      "즉시 검색"
+     ]
+    },
+    "terms": [
+     {
+      "term": "내보내기(export)",
+      "meaning": "각 AI 서비스에서 내 대화를 파일로 내려받는 기능으로, 일기를 복사해 두는 것과 비슷합니다."
+     },
+     {
+      "term": "색인",
+      "meaning": "책 뒤의 찾아보기처럼 검색을 빠르게 해 주는 목록입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-29T21:31:15Z",
+   "origin": "github.com",
+   "why": "여러 AI 대화 기록을 한곳에서 찾고 싶을 때 쓸 만해요.",
    "pick": 3
   }
  ]
