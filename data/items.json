@@ -2,525 +2,6 @@
  "schema": 2,
  "items": [
   {
-   "id": "hn-50995718",
-   "title": "Opus 5.6 and Sonnet 5.6",
-   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-   "source": "hn",
-   "cat": "shift",
-   "headline": "Claude Opus 5.6·Sonnet 5.6 출시, 무료 기본 모델도 교체",
-   "tag": "새 모델",
-   "detail": {
-    "points": [
-     "Opus 5.6은 5.5보다 꼼꼼해졌고 시각·공간 능력이 크게 나아졌습니다.",
-     "Sonnet 5.6은 가격 그대로 똑똑해졌고 claude.ai 무료 요금제의 새 기본 모델이 됐습니다.",
-     "생물·보안·암호 등 고위험 분야는 안전장치가 걸려 일부 요청이 이전 모델로 넘어갑니다."
-    ],
-    "steps": [
-     "claude.ai 무료 계정이면 별도 설정 없이 Sonnet 5.6을 바로 쓸 수 있습니다.",
-     "유료 요금제라면 12월 21일~1월 3일에 사용 한도가 최대 2배로 늘어나니 이 기간에 무거운 작업을 해 보세요.",
-     "도표가 많은 문서 읽기, 시뮬레이션·시각화, 웹 화면 작업은 Opus 5.6로 맡겨 보세요.",
-     "3D 모델이 필요하면 Claude 3D Builds에서 말로 지시해 만들고 고쳐 보세요.",
-     "생물·보안·암호 관련 작업이 막히면 안전장치 때문일 수 있다는 점을 알아 두세요."
-    ],
-    "extra": "안전장치는 일부러 보수적으로 시작해, 정상적인 작업도 막힐 수 있다고 합니다. 보안 전문가는 별도 인증 프로그램으로 접근할 수 있습니다. 벤치마크 수치는 회사가 발표한 값입니다.",
-    "figure": {
-     "type": "bars",
-     "title": "Opus 5.5 대비 Opus 5.6 점수(%)",
-     "unit": "%",
-     "bars": [
-      {
-       "label": "코딩 5.5",
-       "value": 47.3
-      },
-      {
-       "label": "코딩 5.6",
-       "value": 57.6
-      },
-      {
-       "label": "시각추론 5.5",
-       "value": 65.3
-      },
-      {
-       "label": "시각추론 5.6",
-       "value": 91.4
-      }
-     ]
-    },
-    "terms": [
-     {
-      "term": "Claude Duet",
-      "meaning": "사용자가 시키기 전에 먼저 일을 챙겨 주는 비서 같은 Claude 에이전트입니다."
-     },
-     {
-      "term": "토큰",
-      "meaning": "AI가 글을 읽고 쓰는 단위로, 사용료를 매기는 기준입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-22T02:23:18Z",
-   "score": 997,
-   "comments": 1160,
-   "origin": "anthropic.com",
-   "why": "요금은 그대로인데 성능이 올랐고 무료 플랜 모델도 바뀌어 바로 써 볼 수 있어요.",
-   "pick": 9,
-   "buzz": true
-  },
-  {
-   "id": "news-7bf8937b38",
-   "title": "70 of our most helpful tips and prompts of 2026",
-   "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
-   "source": "news",
-   "cat": "tip",
-   "headline": "구글이 꼽은 2026년 AI 활용 팁·프롬프트 70가지",
-   "tag": "팁 모음",
-   "detail": {
-    "points": [
-     "구글이 2026년 제미나이와 검색 AI 모드 등에서 유용했던 팁 70가지를 모았습니다.",
-     "글쓰기, 검색, 개발, 창작, 여행·쇼핑, 소통, 보안 분야로 나뉩니다.",
-     "사진 편집, 항공권 할인 찾기, 회의 실시간 번역 등 바로 써볼 기능이 많습니다."
-    ],
-    "steps": [
-     "이력서 다듬기, 문서 초안, 메일 정리는 제미나이에 맡겨 보세요.",
-     "검색 AI 모드로 내 상황에 맞는 질문을 하거나 지켜볼 주제를 설정해 보세요.",
-     "구글 포토의 Video Remix, Video Maker, Ask Photos로 영상·사진 편집을 시도해 보세요.",
-     "여행 전에는 Flight Deals와 Ask Maps로 싼 항공권과 식당 정보를 찾아보세요.",
-     "구글 미트의 실시간 번역(63개 언어)을 해외 회의에 써 보세요.",
-     "Security Checkup과 패스키 설정으로 계정 보안을 점검해 보세요."
-    ],
-    "extra": "이 정리는 원문 요약에 기반해 분야별 대표 기능만 담았습니다. 70가지 각각의 프롬프트 문구는 원문에서 확인하세요. 일부 기능은 기기나 지역에 따라 쓸 수 없을 수 있습니다.",
-    "figure": null,
-    "terms": [
-     {
-      "term": "패스키",
-      "meaning": "비밀번호 대신 기기 잠금(지문 등)으로 로그인하는 열쇠 같은 방식입니다."
-     },
-     {
-      "term": "SynthID Detector",
-      "meaning": "글·이미지가 구글 AI로 만들어졌는지 찾아주는 감별 도구입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-22T02:23:18Z",
-   "origin": "blog.google",
-   "why": "제미나이, 검색, 사진 앱에서 바로 따라 할 질문 예시가 모여 있어요.",
-   "pick": 7
-  },
-  {
-   "id": "hn-50999227",
-   "title": "Opus 5.6 can't write a tokenizer",
-   "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
-   "source": "hn",
-   "cat": "shift",
-   "headline": "Opus 5.6이 토크나이저를 못 짠다는 공유 글",
-   "tag": "주의",
-   "detail": {
-    "seen": {
-     "title": "Opus 5.6은 토크나이저를 작성하지 못한다",
-     "summary": "Claude 대화 공유 페이지로, 제목은 Opus 5.6이 토크나이저(글을 잘게 나누는 프로그램) 코드를 못 쓴다는 주장입니다.",
-     "body": ""
-    },
-    "points": [],
-    "steps": [],
-    "extra": "대화 내용은 확인되지 않아, 안전장치가 막았다는 헤드라인의 근거는 확인되지 않았습니다.",
-    "figure": null,
-    "terms": [
-     {
-      "term": "토크나이저",
-      "meaning": "글을 AI가 읽는 작은 조각으로 나누는 도구로, 문장을 단어 단위로 자르는 가위와 비슷합니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-22T02:23:18Z",
-   "score": 837,
-   "comments": 285,
-   "origin": "claude.ai",
-   "why": "새 모델이 평범한 요청을 오탐으로 거절한 사례가 큰 화제예요.",
-   "pick": 5,
-   "buzz": true
-  },
-  {
-   "id": "news-ea09820d63",
-   "title": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
-   "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
-   "source": "news",
-   "cat": "voice",
-   "headline": "MS 나델라, AI 회사들이 보안 위기를 만들고 돈 번다 비판",
-   "tag": "에세이",
-   "detail": {
-    "points": [
-     "나델라는 개인 블로그에서 AI 연구소가 보안 위기를 만들고 그걸로 돈도 번다고 비판했어요.",
-     "새 모델이 나올 때마다 기업이 같은 보안 수준을 위해 더 내야 하는 구조를 경계했어요.",
-     "방어에 쓰는 AI는 토큰 대신 사용한 컴퓨팅 비용 수준으로 싸게 제공하자고 제안했어요."
-    ],
-    "steps": [
-     "우리 회사가 쓰는 AI 서비스의 보안 관련 요금이 모델이 바뀔 때마다 오르는지 확인해 보세요.",
-     "AI 도구를 고를 때 공격 기능보다 방어 기능을 얼마나 강화하는지 따져 보세요.",
-     "클라우드·AI 공급사에 자사 인프라에서 나오는 공격을 어떻게 탐지·차단하는지 물어보세요.",
-     "보안 담당자와 AI를 이용한 공격에 대비한 점검 일정을 정해 두세요."
-    ],
-    "extra": "나델라가 내놓은 해법 대부분은 업계 표준과 시장 유인이 있어야 가능하다고 본인도 인정했어요. 마이크로소프트는 OpenAI와의 협력으로 큰 수익을 얻고 있어서, 입장이 모순적이라는 지적도 있어요.",
-    "figure": {
-     "type": "compare",
-     "title": "AI 보안 비용 구조",
-     "before": "새 모델이 나올 때마다 기업이 같은 보안 수준을 위해 더 큰 비용을 냄",
-     "after": "방어자는 컴퓨팅 원가 수준 가격으로 최신 모델을 사용",
-     "before_label": "현재 구조",
-     "after_label": "나델라 제안"
-    },
-    "terms": [
-     {
-      "term": "토큰",
-      "meaning": "AI가 글을 처리하는 단위로, 이 양만큼 요금을 매기는 택시 미터기 같은 것이에요."
-     },
-     {
-      "term": "verification by desi",
-      "meaning": "만들 때부터 안전한지 검증할 수 있게 설계하는 것으로, 집을 지을 때 안전검사를 넣는 것과 같아요."
-     },
-     {
-      "term": "프런티어 랩",
-      "meaning": "가장 앞선 AI 모델을 만드는 대형 연구 회사를 말해요."
-     }
-    ]
-   },
-   "collected_at": "2026-12-22T02:23:18Z",
-   "origin": "techcrunch.com",
-   "why": "마이크로소프트 CEO가 직접 쓴 글이라 업계 시각을 알 수 있어요.",
-   "pick": 5,
-   "buzz": true
-  },
-  {
-   "id": "gnp-39470",
-   "title": "스콧 갤러웨이의 2027년 전망 - AI 쇼핑 에이전트는 과대평가됐고, 이미 지은 데이터센터가 가장 귀하다",
-   "url": "https://news.hada.io/topic?id=39470&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-   "source": "gnp",
-   "cat": "voice",
-   "headline": "갤러웨이 2027 전망: 쇼핑 AI는 이르고 데이터센터가 귀하다",
-   "tag": "전망",
-   "detail": {
-    "points": [
-     "이미 가동 중인 데이터센터가 2027년 가장 값진 자산이라고 봅니다.",
-     "AI 쇼핑 에이전트는 식료품·여행부터 퍼지겠지만 소비 습관 전반을 바꾸기엔 이릅니다.",
-     "우버는 여러 로보택시를 모은 자율주행차의 앱스토어가 될 것으로 전망합니다."
-    ],
-    "steps": [
-     "AI 쇼핑 비서는 가격 비교가 중요한 식료품·여행 구매에 먼저 시험해 봅니다.",
-     "AI가 추천한 상품은 구매 전에 판매처 가격을 직접 한 번 더 확인합니다.",
-     "AI 관련 투자·사업 뉴스를 볼 때 모델보다 데이터센터 같은 기반 설비의 공급 상황도 함께 봅니다.",
-     "출장이나 이동 때 우버 앱에서 로보택시 호출이 가능한 지역인지 살펴봅니다."
-    ],
-    "extra": "갤러웨이의 전망은 개인 의견이며 투자 권유가 아닙니다. 본인은 2026년 예측 13개 중 11개가 맞았고, 10년 예측의 평균 적중률은 52%라고 밝혔습니다.",
-    "figure": {
-     "type": "bars",
-     "title": "AI 쇼핑 에이전트와 데이터센터 수치",
-     "unit": "%",
-     "bars": [
-      {
-       "label": "에이전트 써본 미국 AI 이용자",
-       "value": 41
-      },
-      {
-       "label": "정기적으로 쓰는 이용자",
-       "value": 24
-      },
-      {
-       "label": "데이터센터 공급 증가(1년)",
-       "value": 34
-      },
-      {
-       "label": "데이터센터 공실률",
-       "value": 1.4
-      }
-     ]
-    },
-    "terms": [
-     {
-      "term": "공실률",
-      "meaning": "빈방 비율처럼, 지어 놓고 쓰이지 않는 공간이 차지하는 비율입니다."
-     },
-     {
-      "term": "로보택시",
-      "meaning": "운전사 없이 스스로 달리는 택시입니다."
-     },
-     {
-      "term": "AI 에이전트",
-      "meaning": "사람 대신 검색하고 비교하고 주문까지 해 주는 AI 비서입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-22T02:23:18Z",
-   "origin": "news.hada.io",
-   "why": "AI 쇼핑·데이터센터·자율주행 흐름을 한 번에 훑어볼 수 있어요.",
-   "pick": 4
-  },
-  {
-   "id": "news-3359e995e6",
-   "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
-   "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
-   "source": "news",
-   "cat": "voice",
-   "headline": "오픈AI, 미공개 모델 GPT-Ada를 쓰는 '보이저' 프로그램 공개",
-   "tag": "신모델",
-   "detail": {
-    "points": [
-     "오픈AI가 아직 출시하지 않은 GPT-Ada를 협력사에 열어주는 '보이저'를 시작했어요.",
-     "AMD, 쇼피파이, 에픽게임즈가 초기 파트너로 참여해요.",
-     "반도체 설계와 연구 같은 어려운 과제에서 성과가 있다고 하지만, 외부 검증은 아직 없어요."
-    ],
-    "steps": [
-     "우리 조직에 시간이나 비용 때문에 미뤄 둔 어려운 프로젝트가 있는지 목록으로 정리해 보세요.",
-     "그중 다른 곳에 없는 자체 데이터가 있는 과제를 우선 고르세요. 오픈AI가 원하는 조건이에요.",
-     "기업은 사용한 만큼(토큰 단위) 비용을 내요. 가격은 공개되지 않았으니 예산 범위를 미리 정하세요.",
-     "협력 중 만든 결과물의 지식재산권이 어떻게 되는지 계약에서 꼭 확인하세요."
-    ],
-    "extra": "지원 방법은 기사에 나오지 않았어요. 지식재산권 조건도 알려지지 않았고, 모델의 안전성은 외부 기관이 따로 평가하지 않았다고 해요. 성능 수치는 오픈AI가 밝힌 내용이에요.",
-    "figure": {
-     "type": "compare",
-     "title": "칩 소프트웨어 개선 시 하드웨어 비용 (오픈AI 시험)",
-     "before": "1억 달러 (같은 처리량 기준)",
-     "after": "최대 2,800만 달러까지 절감 (목표 생성 속도에 따라 다름)",
-     "before_label": "개선 전",
-     "after_label": "개선 후"
-    },
-    "terms": [
-     {
-      "term": "토큰",
-      "meaning": "AI가 글을 읽고 쓸 때 쪼개 세는 단위예요. 택시 요금의 거리처럼 사용량 기준이 돼요."
-     },
-     {
-      "term": "벤치마크",
-      "meaning": "AI 성능을 재는 표준 시험 문제예요. 모의고사 같은 것이에요."
-     },
-     {
-      "term": "커널 프로그래밍",
-      "meaning": "칩이 계산을 빠르게 하도록 아주 밑바닥 수준에서 짜는 코드예요."
-     }
-    ]
-   },
-   "collected_at": "2026-12-22T02:23:18Z",
-   "origin": "techcrunch.com",
-   "why": "일반 공개 전 단계라 아직 못 쓰지만, 다음 모델 흐름을 알 수 있어요.",
-   "pick": 4,
-   "buzz": true
-  },
-  {
-   "id": "gn-39466",
-   "title": "sherpa-onnx - 인터넷 없이 기기에서 실행하는 올인원 음성 AI 라이브러리",
-   "url": "https://news.hada.io/topic?id=39466&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-   "source": "gn",
-   "cat": "tool",
-   "headline": "인터넷 없이 기기에서 음성 인식·합성까지 하는 sherpa-onnx",
-   "tag": "오픈소스",
-   "detail": {
-    "points": [
-     "sherpa-onnx는 음성 인식·합성·화자 구분을 인터넷 없이 처리하는 오픈소스 도구입니다.",
-     "한국어·영어·중국어·일본어·프랑스어 등을 지원하고, 용도별로 모델을 골라 씁니다.",
-     "Windows·macOS·Linux·Android·iOS와 Raspberry Pi 등 여러 기기에서 돌아갑니다."
-    ],
-    "steps": [
-     "회의 녹음이나 음성 메모를 외부 서버에 올리기 부담스러운 업무를 먼저 골라 보세요.",
-     "한국어 실시간 받아쓰기는 Zipformer, 여러 언어는 SenseVoice 모델을 후보로 삼으세요.",
-     "음성 합성이 필요하면 Piper나 Kokoro 같은 모델을 후보에 넣어 보세요.",
-     "쓰는 개발 환경(Python, Java, Swift 등)에 맞는 연동 방식이 있는지 확인하세요.",
-     "상업적으로 쓰기 전에 라이브러리(Apache-2.0)와 모델별 라이선스를 각각 확인하세요."
-    ],
-    "extra": "댓글에는 실제 사용 환경에서의 성능이 궁금하다는 의견이 있었습니다. 한국어 인식 품질과 속도는 직접 테스트해 보고 판단하는 편이 안전합니다. 구체적인 설치 방법은 이 글에서 확인하지 못했습니다.",
-    "figure": {
-     "type": "flow",
-     "title": "오프라인 음성 AI 처리 흐름",
-     "steps": [
-      "기기에서 음성 입력",
-      "잡음 제거·구간 감지",
-      "인식·화자 구분",
-      "텍스트 또는 합성 음성"
-     ]
-    },
-    "terms": [
-     {
-      "term": "오프라인 처리",
-      "meaning": "인터넷 연결 없이 내 기기 안에서만 계산하는 방식입니다."
-     },
-     {
-      "term": "화자 구분",
-      "meaning": "대화에서 누가 언제 말했는지 나누는 기능입니다."
-     },
-     {
-      "term": "NPU",
-      "meaning": "AI 계산을 빠르게 해 주는 기기 속 전용 칩입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-22T02:23:18Z",
-   "origin": "news.hada.io",
-   "why": "한국어도 지원하는 오프라인 음성 도구예요. 개발자용입니다.",
-   "pick": 3
-  },
-  {
-   "id": "hn-50996047",
-   "title": "Upload your agent logs to accelerate open-source LLM research",
-   "url": "https://commontraces.org/",
-   "source": "hn",
-   "cat": "tool",
-   "headline": "내 AI 코딩 작업 기록을 공개 자료로 기부하는 commontraces",
-   "tag": "참여",
-   "detail": {
-    "points": [
-     "commontraces는 실제 AI 코딩 도우미 작업 기록을 모아 누구나 쓰게 공개하는 사이트입니다.",
-     "기록은 CC0(저작권 포기)로 올라가 누구나 무료로 내려받아 AI 학습에 쓸 수 있습니다.",
-     "올리기 전 내 기기에서 키와 개인정보를 지우며, 이메일 없이 익명 기여도 됩니다."
-    ],
-    "steps": [
-     "사이트에서 안내하는 설치 명령(curl, uv, PowerShell 중 하나)으로 전용 프로그램을 설치합니다.",
-     "`commontraces login`으로 로그인합니다. 이메일 없이도 시작할 수 있습니다.",
-     "공유할 작업 기록(세션)을 직접 고르거나, Claude Code·Codex 같은 도우미에게 추천을 맡깁니다.",
-     "고른 기록은 내 기기에서 키·개인정보가 자동으로 가려집니다. 결과를 직접 확인합니다.",
-     "확인 후 게시하면 해당 기록이 퍼블릭 도메인으로 공개됩니다. 공개 전 꼭 내용을 훑어보세요."
-    ],
-    "extra": "공개된 기록은 되돌리기 어려울 수 있으니, 회사 업무나 비밀이 담긴 작업은 올리지 마세요. 설치 명령은 인터넷에서 받은 스크립트를 바로 실행하므로, 공식 주소가 맞는지 확인한 뒤 쓰세요.",
-    "figure": {
-     "type": "flow",
-     "title": "기여 과정",
-     "steps": [
-      "설치·로그인",
-      "세션 선택",
-      "내 기기서 가림",
-      "확인 후 게시"
-     ]
-    },
-    "terms": [
-     {
-      "term": "CC0",
-      "meaning": "저작권을 모두 내려놓아 누구나 자유롭게 쓰게 하는 공개 표시입니다."
-     },
-     {
-      "term": "세션",
-      "meaning": "AI 도우미와 한 번 주고받은 작업 대화 한 판을 말합니다."
-     },
-     {
-      "term": "오픈 웨이트",
-      "meaning": "AI 모델의 내부 값을 공개해 누구나 내려받아 쓰게 한 방식입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-22T02:23:18Z",
-   "score": 463,
-   "comments": 52,
-   "origin": "commontraces.org",
-   "why": "구독을 끊는 대신 쓰던 기록을 기부하는 방식이 크게 화제예요.",
-   "pick": 3,
-   "buzz": true
-  },
-  {
-   "id": "gnp-39456",
-   "title": "Google Antigravity 모바일 앱 출시 - 스마트폰에서 코딩 작업을 맡기고 변경 내역까지 검토",
-   "url": "https://news.hada.io/topic?id=39456&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-   "source": "gnp",
-   "cat": "tool",
-   "headline": "구글 Antigravity 앱, 폰으로 코딩 작업 맡기고 확인",
-   "tag": "모바일",
-   "detail": {
-    "points": [
-     "구글이 Android·iOS용 Antigravity 앱을 내놓아 폰에서 코딩 작업을 시작하고 검토할 수 있어요.",
-     "원격 에이전트는 구글 관리 환경에서 돌아가 노트북을 닫아도 작업이 이어집니다.",
-     "원격 제어를 켜면 내 PC의 개발 환경에 폰으로 추가 지시를 내릴 수 있어요."
-    ],
-    "steps": [
-     "Android 14 이상 또는 iOS 26 이상 기기에 Antigravity 앱을 설치합니다.",
-     "개인 구글 계정으로 로그인합니다. 기업용 Gemini Enterprise 계정은 지원되지 않아요.",
-     "원격 에이전트에 작업을 맡기려면 GitHub 저장소를 연결합니다. 개인 계정만 가능해요.",
-     "PC에서 하던 작업을 이어가려면 데스크톱 앱이나 CLI와 원격 제어로 연결하고, PC는 켜 둡니다.",
-     "알림이 오면 대화를 열어 변경 내역과 테스트 결과를 보고 명령 실행을 승인하거나 거절합니다."
-    ],
-    "extra": "한국은 지원 지역에 포함됩니다. 유럽경제지역(EEA)·영국·스위스에서는 모바일 앱을 쓸 수 없고, 와이파이 전용 태블릿도 제외돼요. 원격 제어 중 빌드와 테스트는 연결된 PC에서 실행됩니다.",
-    "figure": {
-     "type": "compare",
-     "title": "두 가지 작업 방식",
-     "before": "원격 에이전트: 구글 관리 환경에서 실행, 노트북을 꺼도 계속 진행",
-     "after": "원격 제어: 내 PC에서 실행, PC가 켜져 있고 온라인이어야 함",
-     "before_label": "원격 에이전트",
-     "after_label": "원격 제어"
-    },
-    "terms": [
-     {
-      "term": "원격 에이전트",
-      "meaning": "내가 자리를 비워도 대신 코딩 작업을 해 두는 구글 서버 속 AI 일꾼이에요."
-     },
-     {
-      "term": "CLI",
-      "meaning": "그림 버튼 대신 글자 명령으로 프로그램을 쓰는 방식이에요."
-     }
-    ]
-   },
-   "collected_at": "2026-12-22T02:23:18Z",
-   "origin": "news.hada.io",
-   "why": "노트북을 닫아도 작업이 이어져요. 개발자에게 유용합니다.",
-   "pick": 3
-  },
-  {
-   "id": "gn-39468",
-   "title": "Clef-2 - Qwen4 기반으로 추론 성능을 강화한 Cloudflare의 오픈소스 의사결정 모델",
-   "url": "https://news.hada.io/topic?id=39468&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-   "source": "gn",
-   "cat": "tool",
-   "headline": "Cloudflare, 선택지 점수로 판단하는 공개 모델 Clef-2 출시",
-   "tag": "오픈소스",
-   "detail": {
-    "points": [
-     "Clef-2는 글을 쓰지 않고, 선택지마다 확률과 신뢰도를 점수로 돌려주는 판단용 모델입니다.",
-     "기반 모델을 Qwen3.8-27B에서 Qwen4-35B-A3B로 바꿔 추론 성능을 끌어올렸습니다.",
-     "Apache-2.0 라이선스로 모델 가중치와 실행 코드가 공개돼 직접 돌려볼 수 있습니다."
-    ],
-    "steps": [
-     "자동화하려는 업무에서 '여러 선택지 중 하나를 고르는' 순간을 찾습니다. 예: 문의 분류, 처리 담당 배정.",
-     "텍스트, JSON, 이미지, 동영상 중 판단 근거가 될 자료와 선택지 목록을 준비합니다.",
-     "Clef-2에 질문과 선택지를 한꺼번에 넣고, 선택지별 확률·신뢰도·예상 점수를 받습니다.",
-     "신뢰도가 낮은 건은 사람이 확인하도록 기준선을 정해 둡니다.",
-     "직접 실행하려면 공개된 가중치와 추론 코드를 받아 PyTorch와 CUDA 환경에서 돌립니다."
-    ],
-    "extra": "성능 수치는 Cloudflare 측이 공개한 자료 기준입니다. 내 업무 데이터로 먼저 시험해 보고 도입하는 편이 안전합니다.",
-    "figure": {
-     "type": "bars",
-     "title": "기존 Clef 대비 행동 일치율(%)",
-     "unit": "%",
-     "bars": [
-      {
-       "label": "보안 대응 전",
-       "value": 62.9
-      },
-      {
-       "label": "보안 대응 후",
-       "value": 71.7
-      },
-      {
-       "label": "청구서 전",
-       "value": 64.7
-      },
-      {
-       "label": "청구서 후",
-       "value": 72.2
-      }
-     ]
-    },
-    "terms": [
-     {
-      "term": "가중치",
-      "meaning": "AI가 학습으로 얻은 결과물로, 요리의 숙성된 레시피 같은 것입니다."
-     },
-     {
-      "term": "Apache-2.0",
-      "meaning": "상업적 사용도 허용하는 대표적인 공개 사용 허가 조건입니다."
-     },
-     {
-      "term": "라우팅",
-      "meaning": "질문을 알맞은 AI 모델로 보내 주는 교통정리입니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-22T02:23:18Z",
-   "origin": "news.hada.io",
-   "why": "문의 분류나 판단 자동화에 쓰는 모델이 무료로 공개됐어요. 개발자용입니다.",
-   "pick": 2
-  },
-  {
    "id": "hn-51002442",
    "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
    "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
@@ -4738,40 +4219,6 @@
    "pick": 4
   },
   {
-   "id": "hn-51053188",
-   "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
-   "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
-   "source": "hn",
-   "cat": "voice",
-   "headline": "Opus 5.6의 규칙 과민 반응을 직원이 인정했다는 글",
-   "tag": "Opus 5.6",
-   "detail": {
-    "seen": {
-     "title": "Anthropic 직원, Opus 5.6이 규칙과 안전장치에 과민하다고 확인",
-     "summary": "제목에 따르면 Anthropic 직원이 Opus 5.6이 규칙과 안전장치(가드레일)에 지나치게 예민하게 반응한다는 점을 확인했다는 게시글입니다.",
-     "body": ""
-    },
-    "points": [],
-    "steps": [],
-    "extra": "",
-    "figure": null,
-    "terms": [
-     {
-      "term": "가드레일",
-      "meaning": "AI가 위험한 답을 하지 않도록 둔 안전장치예요. 도로 가장자리의 난간과 비슷합니다."
-     }
-    ]
-   },
-   "collected_at": "2026-12-25T20:50:59Z",
-   "score": 54,
-   "comments": 27,
-   "origin": "twitter.com",
-   "why": "새 모델이 왜 자꾸 거절하거나 조심스러운지 이해하는 데 도움이 돼요.",
-   "pick": 3,
-   "superseded_by": "gnp-39710",
-   "superseded_at": "2026-12-26T01:43:48Z"
-  },
-  {
    "id": "news-9728f6abac",
    "title": "관세청, AI 해킹 추정 공격에 여행자 86만명 개인정보 유출",
    "url": "https://www.aitimes.com/news/articleView.html?idxno=218874",
@@ -4917,8 +4364,7 @@
    "collected_at": "2026-12-26T01:43:48Z",
    "origin": "news.hada.io",
    "why": "새 모델이 안전 규칙에 과민해 업무를 막는다는 내부 인정이에요.",
-   "pick": 4,
-   "replaces": "hn-51053188"
+   "pick": 4
   },
   {
    "id": "gnp-39715",
@@ -8945,6 +8391,143 @@
    "origin": "news.hada.io",
    "why": "한국 검색 추이를 AI가 바로 불러와 분석해요. 1,000건에 2달러입니다.",
    "pick": 3
+  },
+  {
+   "id": "gn-39916",
+   "title": "거의 모든 인간이 영구적으로 고용 불가능한 상태가 될 것",
+   "url": "https://news.hada.io/topic?id=39916&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "gn",
+   "cat": "voice",
+   "headline": "앤트로픽 연구원 \"AI가 대부분의 일자리를 영구히 대체할 것\"",
+   "tag": "인터뷰",
+   "detail": {
+    "points": [
+     "Tao Lin은 2027년 말쯤 거의 모든 분야에서 최고 전문가 수준의 AI가 나온다고 봅니다.",
+     "장기적으로 대부분의 사람이 영구적으로 일자리를 잃고 정부 복지에 기대게 될 수 있다고 전망합니다.",
+     "멸종보다, AI가 인간을 만족시키면서 통제권을 영구히 가져가는 시나리오를 더 우려합니다."
+    ],
+    "steps": [
+     "내 업무 중 AI가 이미 잘하는 부분과 사람 판단이 필요한 부분을 나눠 적어 봅니다.",
+     "AI를 직접 써 보며 반복 업무를 맡기는 경험을 쌓습니다.",
+     "AI 대체는 시간차가 있다는 점을 기억하고, 로봇이 필요한 현장 노동은 더 늦어질 수 있음을 감안합니다.",
+     "AI 안전과 일자리 관련 정책 논의를 눈여겨보고 관심을 가집니다."
+    ],
+    "extra": "이는 한 연구원의 개인 전망이며 확정된 사실이 아닙니다. Lin도 앞으로 15개월 안에 일자리가 전면적으로 사라지지는 않는다고 선을 그었습니다. 인터뷰어는 Anthropic 자신이 개발 경쟁을 이끌고 있다는 모순도 지적했습니다.",
+    "figure": {
+     "type": "flow",
+     "title": "Lin이 그리는 변화의 흐름",
+     "steps": [
+      "최고 수준 AI 등장",
+      "AI가 더 나은 AI 개발",
+      "인간 일자리 대체",
+      "복지 의존·통제권 상실"
+     ]
+    },
+    "terms": [
+     {
+      "term": "정렬(Alignment)",
+      "meaning": "AI가 사람이 원하는 방향으로 움직이게 맞추는 일로, 자동차 바퀴 정렬과 비슷합니다."
+     },
+     {
+      "term": "초지능",
+      "meaning": "거의 모든 분야에서 사람 최고 전문가를 넘어서는 AI를 말합니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-29T04:55:55Z",
+   "origin": "news.hada.io",
+   "why": "AI 안전 연구자가 2027년 말 전문가급 AI와 일자리 전망을 직접 밝혔어요.",
+   "pick": 6
+  },
+  {
+   "id": "gn-39915",
+   "title": "Show GN: Social Bench - 실제 사용 후기로 매긴 AI 모델 순위",
+   "url": "https://news.hada.io/topic?id=39915&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "gn",
+   "cat": "tool",
+   "headline": "실제 사용 후기로 매긴 AI 모델 순위, 가입 없이 확인",
+   "tag": "무료",
+   "detail": {
+    "points": [
+     "Social Bench는 AI 모델을 써 본 사람들의 후기를 모아 점수와 순위로 보여 줍니다.",
+     "X, Reddit, Hacker News, YouTube, Bluesky의 글 중 직접 써 본 후기만 골라 씁니다.",
+     "공식 성능 시험 순위와 사용자 평가는 꽤 다르게 나옵니다."
+    ],
+    "steps": [
+     "social-bench.com에 가입 없이 들어갑니다.",
+     "지금 쓰는 모델과 고민 중인 모델의 사용자 점수를 비교해 봅니다.",
+     "작업당 비용도 함께 보고, 내 일에 맞는지 판단합니다.",
+     "궁금한 점수는 후기 원문 링크로 들어가 실제 의견을 확인합니다."
+    ],
+    "extra": "후기는 온라인 글을 모은 것이라 일종의 여론 조사에 가깝습니다. 표본이 적은 모델은 점수가 흔들릴 수 있으니, 원문 후기와 함께 참고하세요.",
+    "figure": {
+     "type": "compare",
+     "title": "Opus 5.6의 순위 차이 (12월 29일 기준)",
+     "before": "성능 시험(벤치마크)에서 1위",
+     "after": "사용자 평가에서 8개 중 7위",
+     "before_label": "공식 성능 시험",
+     "after_label": "사용자 후기"
+    },
+    "terms": [
+     {
+      "term": "벤치마크",
+      "meaning": "모델 성능을 같은 문제로 재는 시험으로, 학교 시험 점수와 비슷합니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-29T04:55:55Z",
+   "origin": "news.hada.io",
+   "why": "성능표 대신 써 본 사람들의 평가로 어떤 AI가 좋은지 볼 수 있어요.",
+   "pick": 6
+  },
+  {
+   "id": "hn-51097445",
+   "title": "Removing a fraud prevention test from Claude",
+   "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+   "source": "hn",
+   "cat": "shift",
+   "headline": "Claude 데스크톱 기기정보 수집 테스트 종료·삭제 안내",
+   "tag": "논란",
+   "detail": {
+    "points": [
+     "12월 15~27일 Claude 데스크톱에서 계정 악용 방지용 테스트가 일부 개인 계정에 실행됐습니다.",
+     "수집 대상은 기기 식별값·하드웨어·보안·네트워크 설정이며 대화·문서·입력 내용은 아닙니다.",
+     "테스트는 모두 종료됐고 수집 정보는 삭제되며, 앱 업데이트로 남은 코드도 제거됩니다."
+    ],
+    "steps": [
+     "Claude 데스크톱을 최신 버전으로 업데이트합니다. 20.3155.2 이상이어야 합니다.",
+     "대부분 자동으로 업데이트됩니다. 안 됐다면 claude.ai/download에서 받습니다.",
+     "리눅스에서 apt로 설치했다면 `sudo apt update && sudo apt upgrade`를 실행합니다.",
+     "회사가 업데이트를 관리한다면 IT팀에 설치를 요청합니다.",
+     "회사 기기에서 개인 요금제를 썼다면 테스트 대상이었을 수 있음을 알아 둡니다."
+    ],
+    "extra": "Anthropic은 코드가 테스트에 필요한 범위보다 넓었고 수집 내용에 혼란을 줬다고 인정했습니다. 앞으로 비슷한 테스트는 더 투명하게 알리겠다고 했습니다. 법적으로 필요한 경우를 제외하고 데이터를 삭제한다고 합니다.",
+    "figure": {
+     "type": "compare",
+     "title": "수집한 것 vs 수집하지 않은 것",
+     "before": "기기 식별값, 하드웨어, 보안·네트워크·지역 설정, VPN 사용 여부",
+     "after": "대화 내용, 문서, 사용자가 입력한 내용",
+     "before_label": "수집",
+     "after_label": "수집 안 함"
+    },
+    "terms": [
+     {
+      "term": "TPM",
+      "meaning": "컴퓨터 안에서 암호 열쇠를 보관하는 보안 칩으로, 금고 같은 부품입니다."
+     },
+     {
+      "term": "해시",
+      "meaning": "원래 값을 알아볼 수 없는 뒤섞인 코드로 바꾸는 처리입니다."
+     }
+    ]
+   },
+   "collected_at": "2026-12-29T04:55:55Z",
+   "score": 184,
+   "comments": 143,
+   "origin": "support.claude.com",
+   "why": "Hacker News에서 184점으로 크게 주목받는 Claude 관련 변경 소식이에요.",
+   "pick": 5,
+   "buzz": true
   }
  ]
 }
